@@ -1,8 +1,8 @@
 {
-"version": "1.5.1",
-"ref": "11da84b5caad062a47457786843d35dcebae430a",
+"version": "1.5.2",
+"ref": "498ae7ce0797e342ecf540b10cc64eceeefda969",
 "electron": "45.8.3",
-"notas": "Paredes que se trepan seg\u00fan el auto y las cubiertas, auxilio con malacate, y explosiones y fuego nuevos.",
+"notas": "Los autos trepan paredes bastante m\u00e1s empinadas.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -89,8 +89,8 @@
 "9907e3cd4976e88e7b4d8aee1a035ffa7d3ebe84993d00b6b273f716c74b794c"
 ],
 "app/js/auto.js": [
-36807,
-"eaa15351003cd01d1cb9f9de60e57a558ffb6d7fdf323b92a6e4587b31f29221"
+36974,
+"1f715626173b8f4cecb0af91481f40878e338a95e7aee4e7999068b2f16921ea"
 ],
 "app/js/auxilio.js": [
 12435,
@@ -154,7 +154,7 @@
 ],
 "app/js/golpes.js": [
 10884,
-"9ba9791c8845f6882b7b88bfa48602a6bce94990703000216023f27c3b342128"
+"960b8484dc4981e3aee469e19112cecda4cf6a01195f420a2df14e77b0f99c1f"
 ],
 "app/js/gomas.js": [
 14943,
@@ -245,8 +245,8 @@
 "a38735896105e6df8ec8deb5ab3bf941b7aa4c77282c206df41f16a6faf288a6"
 ],
 "app/js/version.js": [
-273,
-"ed67f3f8e0a98ee608c4e1db6c0ff52c5a9dad2cfd8a5309688abf0bd96d38cb"
+217,
+"7d1a27bea95b04d658943cb05255dd76ea0958e694fc9ea6be17bd169fc191c4"
 ],
 "app/js/vivas.js": [
 14372,
@@ -398,7 +398,7 @@
 ],
 "app/package.json": [
 104,
-"b3df9e34a5e76bdd2fb6ed63764f316e7959ce26501092bc0b7eda76c2ebc48c"
+"09b5004a70c1158c0e995781e515c045886be834f5dfe9aa275bc372422d0229"
 ],
 "app/preload.js": [
 490,
