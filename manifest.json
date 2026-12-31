@@ -1,0 +1,844 @@
+{
+"version": "1.4.0",
+"ref": "d6c720efa662c6dd7a1e2a69709bbbcae1866f60",
+"electron": "45.8.3",
+"notas": "choques vistosos: la chapa se abolla donde peg\u00e1s, el auto puede dar tumbos, saltan chispas y vidrios, y los golpes fuertes se ven en c\u00e1mara lenta",
+"archivos": {
+"app/actualizar.js": [
+4664,
+"1b7f42b0f80cf76cdbb0361f2b30e7ecb16ceb33401d8322dc19d24e35f9422f"
+],
+"app/datos/campo.bin": [
+25831703,
+"f66d0bebf66a4f543b88db869abd92f36208d4cf65f9551b79960cfd3e56da3f"
+],
+"app/datos/mapa.jpg": [
+361105,
+"ef35b056dc7de2f3aa39743dfe3c7fe09db1a7bf49d39102e29c9bb68eefef2b"
+],
+"app/fuentes/barlow-condensed-latin-700-normal.woff2": [
+22388,
+"7b0a1a64379e090390b827e6ec2a31d8829e4cba228c5d779184edb73bad8edf"
+],
+"app/fuentes/barlow-condensed-latin-800-italic.woff2": [
+23688,
+"2a3e8ed1cd6ae3f2c075f87a03d399e1fbddb89497ddebee1f69da2ba6fa970a"
+],
+"app/fuentes/barlow-latin-400-normal.woff2": [
+22096,
+"ecda3dececea6918d19387ac89daa048fad345cbbb42abdbc8a151a6bdcf5e3a"
+],
+"app/fuentes/barlow-latin-600-normal.woff2": [
+22724,
+"87bea23eaaaeb69ed2a687734cdb54e8dd37f9abd02b19501d744a20e154e77a"
+],
+"app/index.html": [
+41833,
+"616167d489dbe7487078294a6e0202e5d2278946adf30be393f8218caaa05030"
+],
+"app/js/auto.js": [
+34442,
+"296a30e9f5f9a0f9daebfe65cbf59141157dfaf9ee0cf404c0108f487fd0e758"
+],
+"app/js/aventura.js": [
+47999,
+"7e983900a209fdc3f43e16e11eb6160278d7bc4e30b0c92e9b017a84d51b35de"
+],
+"app/js/boxes.js": [
+2429,
+"448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
+],
+"app/js/campo.js": [
+45842,
+"843753f64aef18d84cea651fb8f16898a05031e470b396310143e4cf7fef9473"
+],
+"app/js/choques.js": [
+6231,
+"7e9fde87f0b58ea84663d38664a0846bd90cb9df1f4b96afa5490e4436030a01"
+],
+"app/js/cielo.js": [
+8136,
+"f9d4d2a58ccde76da9634b06a76e7e77dc8d4450e33d8cd7f44112996ab36d44"
+],
+"app/js/ciudad.js": [
+11403,
+"d1d009cc2768a18da4df7f36a0efc79644c29459fed537b57c8e915bc7c6a0a9"
+],
+"app/js/desafios.js": [
+4463,
+"a90061a3d85c7e7f29731a7483fcf7221d478f15b0bcd3cc13ed21281b8ca84b"
+],
+"app/js/dia.js": [
+2715,
+"18f4b484bb63d573489cec1be96d2b9e1b88340372f7fb1d212a69a323c2222f"
+],
+"app/js/editor.js": [
+11844,
+"8b11a7673ce9dd45724fbda30a54684893917680e9cb1f0606a584eacfdef3c1"
+],
+"app/js/exoticos.js": [
+20747,
+"31f728a8a0b8b67c42a2c651e96e36f0f0c4d46ba1d76bfeb9eb0a79a45738cb"
+],
+"app/js/garage.js": [
+11102,
+"2bb070d24d717fa299bf1005766c149c90b7a569dcc57d6f82e2da0f3d918542"
+],
+"app/js/historia.js": [
+34455,
+"6554af951beb300aef2585e54217520cc6074ea95f29502c7746c41c4585b117"
+],
+"app/js/juego.js": [
+93322,
+"1b7a38ef89533afefbb94a9349a9946569ab374b60ac7b2a37144a6ea166a592"
+],
+"app/js/locos.js": [
+11958,
+"b3d006a63460f34bf5050d45d2b0f1e317f767eef3e4c99b0ccbdccc4aae5e63"
+],
+"app/js/lugares.js": [
+16901,
+"5bbf39b48a2399e5f7dd975de8d5aeb7262d667b77139fa296534ed00810fe38"
+],
+"app/js/menu.js": [
+4464,
+"d5ef2d06643af432ad45d76f0c5d8c987de072fe062dfc4c7a44fe3ee43f7fea"
+],
+"app/js/modos.js": [
+11728,
+"001f030296a0b0a4b8caf1126bc2a3b1dc653e7cd1b5881b1a9e3ee0d91cbf03"
+],
+"app/js/mundo.js": [
+46891,
+"0b3a250db248897a702c3961ca4b7c9c8c4c17890e7fcb7126b178a747cd2e84"
+],
+"app/js/noche.js": [
+7470,
+"fbacd7fda2d6467778cba91a5e216e4e08adc0881b37f54ac70bea47c0f2bbda"
+],
+"app/js/particulas.js": [
+12831,
+"ca34451015ecdd7a02256ad5c01721b4d9395ab57c79432443b7421768165f2c"
+],
+"app/js/pista.js": [
+17707,
+"384c56cd91dbdf38d66057dfb9b3e92dad93a8462166d3a052c6010f4208754f"
+],
+"app/js/post.js": [
+13419,
+"2f4752b3a022081fcac83d3d4375d2af1caf9a9e28c4b29d78871faa00b9aedc"
+],
+"app/js/progreso.js": [
+10165,
+"874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
+],
+"app/js/recursos.js": [
+25660,
+"33e24a45fb5836b5789fb44a560848e088d5d7891a3f4bd2636c4d66c217d2b2"
+],
+"app/js/sonido.js": [
+9717,
+"8b5e462304f1b24abd3259f5ee42546a341f30e21fbd601c9149432cdd49c8b1"
+],
+"app/js/surcos.js": [
+6881,
+"8a652983b7869b07cb875a91dd11f0871a23336f60ab703b4613e03780b89f69"
+],
+"app/js/tablero.js": [
+15330,
+"b5bf87bc9ce9c13756974d81ff62351ff9aa9f6043c77b46bd78ab6bd645a889"
+],
+"app/js/three.min.js": [
+745078,
+"afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
+],
+"app/js/transito.js": [
+17685,
+"a975d9144adc1b602a912380a2b1818901a268f2ecca536ab6d57b7e7f5362a2"
+],
+"app/js/version.js": [
+313,
+"2060b4761c21ea5cc71f9f121099b99dd69ea0ca5ffc8481549ec8500b4cdbb1"
+],
+"app/js/vivas.js": [
+14372,
+"70343190668237cfeaba96caa6e10131636f386dc7f7b617f8f1eaa5dad21eb0"
+],
+"app/js/vivo.js": [
+4627,
+"863cf917c343bfb19213a9b9c6c500c0f5d06295e81fe7184c42981f8febaae9"
+],
+"app/js/volante.js": [
+10426,
+"e02976ec8db41b2547779567ecd50a9756cea5cd3a4335ae4119b45a509c9cb2"
+],
+"app/js/voz.js": [
+5744,
+"39fe293b4645fb0a152114953c41c86a3af38469280c5605ed87371e2ee53990"
+],
+"app/js/zonas.js": [
+5709,
+"c9b215ed540344b92ef53b65fb48a5c4c29637eb61d854c32d683438f7381f0c"
+],
+"app/main.js": [
+2645,
+"d864e951da0072d1918ac4dd6cfacd61d7f83f640c18d07d8ac65b6ba34346ea"
+],
+"app/modelos/accesorios.glb": [
+934236,
+"1c286fa72430494853e8fbfeca3cb5fcb5632790a36a91469d9bc1a3fb55a1b7"
+],
+"app/modelos/arboles.glb": [
+2627924,
+"1f5e91c1bf9c4c1ba750811990c56d92e9aefcf831e72088e0cd399d11bbf942"
+],
+"app/modelos/arenero.glb": [
+3089440,
+"8812aa899ca710ae68eae3ba20588be5e4e0bdf3bb838418d4ed5d6cb4f8585d"
+],
+"app/modelos/auto.glb": [
+3331464,
+"5d80508b7aa59c6b2c124cdfbdc60c0d82012a13f5884f3f43a2a066ac690c8d"
+],
+"app/modelos/buggy.glb": [
+3023324,
+"57bdd77eaa1770d9543be900b5f38abfd78f0126bc74b396b1ac175c1ec2552c"
+],
+"app/modelos/camion.glb": [
+3387532,
+"3dd1b4f6479588b1c3175551464ac85585d618de33b38d9af7e7d1af092abc65"
+],
+"app/modelos/casa.glb": [
+1532288,
+"da877357a1630b667ac00a2c379b7c925ad833e1dd5b132b84344f2dc165d6a1"
+],
+"app/modelos/chata.glb": [
+3067040,
+"c2d560384b0a72fd32724c65188295b3040fa9a8dd447e2ef98a929772420be4"
+],
+"app/modelos/ciudad.glb": [
+4176084,
+"be1ec7bde002e09ff2628f345c60d308d2762a4a41de607c4697ba50dc7125b2"
+],
+"app/modelos/cometa.glb": [
+2554172,
+"ec5c3163d51bab860ae8f9cad7cb04f0cc962af1dc41c48bba84fe94ee9a39bb"
+],
+"app/modelos/drift.glb": [
+2145764,
+"e79b6dcbf07f5a57114b7aaf87dedf3e7fb0df0e82fb33fd9a89681a29f92e83"
+],
+"app/modelos/gaviota.glb": [
+2492260,
+"596257d6d9b6a42b0b453d602e49faa4aa38acb843f728045e7e6bac2fc067c8"
+],
+"app/modelos/kumo.glb": [
+2383148,
+"d95342aed94d2224a49666646b6a88caa9a1f8028f79a313bb0ec894d8491f70"
+],
+"app/modelos/lobo.glb": [
+3108956,
+"c7b7494bd956e9390db6cf01ae25c7c3ca1b343cc6bfb3f34ff4242b346586d3"
+],
+"app/modelos/lugares.glb": [
+4415064,
+"19599b36038cf5ee5aa0eac71168d9ab3fc01f33cb8b7984ec16913e8675c664"
+],
+"app/modelos/monster.glb": [
+3377844,
+"82ba3d2ffbba8a8cdca3b33f34c324570a48d08544ee897fc4c273aec3cda5a8"
+],
+"app/modelos/monte.glb": [
+3333260,
+"d06a3725c71b9f229ca8914960c42b93dbe391e1428c94d7666a109c02ae92cd"
+],
+"app/modelos/obra.glb": [
+1959944,
+"9cd7337a6277bb0e9c19a87719a0d5daef4131128d2fe948c16f465ba8895956"
+],
+"app/modelos/patio.glb": [
+2371228,
+"b87d08756e00c60e79f0efa0e0934bd04d7b9b8316358edf467f6b3ed3cb5310"
+],
+"app/modelos/publico.glb": [
+322892,
+"edfabe5cc4dc043260e681ca473953071573187ac84951300d16b2239a1a28c1"
+],
+"app/modelos/pulga.glb": [
+3033376,
+"72d7697c8eec6371583fb3147ffc5dd6afd49e7120aad7716fbe006bd4df2ca0"
+],
+"app/modelos/rally.glb": [
+3399440,
+"9d9bfe5b7513fe2161d7a788e9e929e915f591539c1bf2d40d7542aa174c32cc"
+],
+"app/modelos/skate.glb": [
+302048,
+"b7b080df687e33866d3e65c5d36f1a2d10fd048bd3bc3006cf172f94f4bf08c9"
+],
+"app/modelos/toro.glb": [
+2548492,
+"0a2c3a8277819e85684684734e3aec4039a6eabc6847f415690325925a2ffe4c"
+],
+"app/modelos/transito.glb": [
+1539276,
+"e511a00a9b27c5338ffbc784579c2c5b25c2609f48fe9ab0687139989931732e"
+],
+"app/modelos/truggy.glb": [
+2917676,
+"aa6c1a705f2b05aab46f44916becdc3ef3dd53c0dee3d38e61503c7a6660d367"
+],
+"app/musica/cumbia.ogg": [
+1322112,
+"afa5c85b14055a786784fcdec07608f917b0d2cbd24cfa9b3f4d6c2d55a5c39f"
+],
+"app/musica/funk.ogg": [
+857948,
+"caa443fe148d5652f690f495f5299f8c273115de4e41b7dd5d055010e9208d53"
+],
+"app/musica/noche.ogg": [
+932992,
+"c8d223c624f57e9db877b9b3ec2d61408644d3818210786ac3b37bb75bcd495b"
+],
+"app/musica/rock.ogg": [
+991090,
+"7676656031846436ed6d52af073e68ef36a037d9c97115d93088a73f683dd9ed"
+],
+"app/package.json": [
+104,
+"1c05aa36f7bde152ffe0a9a24cd9ee4db26b91e9ebe4cde83c46b94a55078af5"
+],
+"app/preload.js": [
+490,
+"a233dd81fbfaf6dfbb506d5db2910d6bc01215d0466036da15a0fac669fc209e"
+],
+"app/sonidos/agua.wav": [
+441044,
+"a1b6d7f03c0faa1693215b08f249da801d888438ec604fd5ea01e42b903de894"
+],
+"app/sonidos/amb_bosque.wav": [
+1234844,
+"413b867130030a6fcc5bc21cda6546ea1c35d0a34152f392dbc951feaaec0408"
+],
+"app/sonidos/amb_cantera.wav": [
+1058444,
+"5b954844aeab4caffdb4e2804f35387d56336bf62491ad23d78d07ff42344aee"
+],
+"app/sonidos/amb_casa.wav": [
+1058444,
+"581b37ff83a2bce20f74e9534a1895709295913f52ee0234b464325686a0a4ec"
+],
+"app/sonidos/amb_obra.wav": [
+1058444,
+"a26832adfdfc88d4300235c24d7c7f4a9db45dcf97f0e59fba0ad37dd0c64c9e"
+],
+"app/sonidos/amb_patio.wav": [
+1058444,
+"c1b74a5c7ebf0096c3227424e24d22202fdadabec842addbb88f8c82111f2c17"
+],
+"app/sonidos/amb_playa.wav": [
+1323044,
+"3d02e282f13bf39f0206d3260891053bfd0337c7eccf4d7d69cd3c0e74adfa4c"
+],
+"app/sonidos/amb_skate.wav": [
+1146644,
+"7f96f2907289d3b0cf188b7a35f00958fd7092499c2fa587df6c7f094ecf7393"
+],
+"app/sonidos/barro.wav": [
+441044,
+"c81962f354e9e16a38cbcba145223846897184cb30604a71111c1677c4b71f2b"
+],
+"app/sonidos/caida_0.wav": [
+44144,
+"db5a48e4343fb743de9ac154daa671d1ef6a4f97a08911a30a12d07abdcbb043"
+],
+"app/sonidos/caida_1.wav": [
+44144,
+"0a2b4d6de0d6f340f7f0896f3772b9f7e6d6f0cb6b9fa91cbc8bf3f30b5a5c96"
+],
+"app/sonidos/chapuzon_0.wav": [
+79424,
+"a72558c62a98f52935978be7da2bbb67a8f67787cf1f69c4a3b3d8d4a93fb83d"
+],
+"app/sonidos/chapuzon_1.wav": [
+79424,
+"4ed48813f33b548c3d1ba244d8db5ef3735530b76a46bb4c82d7871f4460d2e2"
+],
+"app/sonidos/derrape.wav": [
+441044,
+"8b259b3ee40e916d04ad7908bb562484f6c72f15f40da0950ef7213b5bde8fc4"
+],
+"app/sonidos/golpe_0.wav": [
+39734,
+"cd8be30e892cf38e8cf65c04165a98a324217595b4f71857ba30a56bcb7e97e9"
+],
+"app/sonidos/golpe_1.wav": [
+39734,
+"b4ff4a0999f695d2fe9aee0652794bebfa615cd3a12fe340b1e69a9b053bb652"
+],
+"app/sonidos/golpe_2.wav": [
+39734,
+"c261485680778567b5d0d9096ce75ba3043572dbd0756d0c586f7aaddecbcc8a"
+],
+"app/sonidos/lluvia.wav": [
+617444,
+"850b5f76f41ce3072db7b470677a9213d17efc35935fa01ab23881acb7901443"
+],
+"app/sonidos/luz.wav": [
+30912,
+"a2c04950784e71997869154318b0bfc6d0c68688e67a0753d69e5b646e4ca7a9"
+],
+"app/sonidos/meta.wav": [
+79424,
+"f1da323cd4f040efa970ab7a45c7576ccb98fec84d8af9cc4124b0f2c10dd9fc"
+],
+"app/sonidos/motor_buggy_0.wav": [
+141164,
+"f38f1478712bcab04bcab68c975fc4263bddc1abeb3b5b9c0ad0cb7ff3d76f2c"
+],
+"app/sonidos/motor_buggy_1.wav": [
+141164,
+"c72c1a0ec2008ff1987ed09745a08acf40a874b8c6bddccc888b5ae6a1bb996c"
+],
+"app/sonidos/motor_buggy_2.wav": [
+141164,
+"045b7324b4467d685497494080d654bb5468fc61e43d3276ea8396ed796aa2f4"
+],
+"app/sonidos/motor_buggy_3.wav": [
+141164,
+"f93f7125c5c3d5e74d4bd4ad8e8332e603249894429846d2472b5661445b3d66"
+],
+"app/sonidos/motor_kart_0.wav": [
+138096,
+"58ccf934d4058c9b704628c763f7e629ba9612b872d80f4c72faf0ec2a1dcc17"
+],
+"app/sonidos/motor_kart_1.wav": [
+142024,
+"e548b03d71d606a15cb6c970b8aa5e39260d445434056fbcbfba4660b07e51f7"
+],
+"app/sonidos/motor_kart_2.wav": [
+141164,
+"270987659eec965e2df8209732e078c78e03f8b996c50e53c89d4c4ebb209012"
+],
+"app/sonidos/motor_kart_3.wav": [
+141164,
+"6138611acc6cf25a2710ba5061b6325aae6dbdb925d095a01c2906233a5cd6f2"
+],
+"app/sonidos/motor_monster_0.wav": [
+141164,
+"46dd9097492d7325f1c9357e7ea8933a49b23aa9c6c3932e0b9d98d386e179ba"
+],
+"app/sonidos/motor_monster_1.wav": [
+135736,
+"79e6a4a10b41436dfa9f8762c6b6c3692cdb7acb2f7d074b1d304030171f5f0d"
+],
+"app/sonidos/motor_monster_2.wav": [
+139524,
+"28445fcf2b94c44e824b122e6969b7c1accd117d35a70040a09a2c9bb2a88b3c"
+],
+"app/sonidos/motor_monster_3.wav": [
+139026,
+"afc04c28d1af30d935655046460d9dae7b047d16864aa1742417f077c52e8927"
+],
+"app/sonidos/motor_rally_0.wav": [
+139308,
+"daf9a0ac1b2f9e930930dcf2a5c3626f3aca84f187cd1a3c67923d196a526595"
+],
+"app/sonidos/motor_rally_1.wav": [
+141164,
+"f05a35ae01cc5e965fdce2588d182562ffab2928384a6c9232a17b3381b127e1"
+],
+"app/sonidos/motor_rally_2.wav": [
+139948,
+"5071131b385863497f6298e81bbf70298afbb4d1516b88048460fc4e10d35a31"
+],
+"app/sonidos/motor_rally_3.wav": [
+140768,
+"6f2cb4c191f032dd846f8fc8f6bfd4b6f8bce2fc8915957cfb54b6ffc883b8d3"
+],
+"app/sonidos/tierra.wav": [
+441044,
+"b25707a38c958377617b40c7fbb997829cb3feae8e7e7e90538b6ae62d082bff"
+],
+"app/sonidos/trueno_0.wav": [
+485144,
+"67412c1dfeee786e0bf0539990e55e639bcf25c6e725a8ce2db0eac56f95ac0a"
+],
+"app/sonidos/trueno_1.wav": [
+485144,
+"ca3cbd38aaaf27cb4df196d9821da9e494118967c15141c5201f01537a07f629"
+],
+"app/sonidos/valvula.wav": [
+44144,
+"42af6ac429787b93a4a20a1d46cf319bd5abefaecccadb734c96652ffaa77088"
+],
+"app/sonidos/verde.wav": [
+70604,
+"db81b6b51a767f4bc9c410d55f4a52fe101f4cc578afa58761eb03a1aad68879"
+],
+"app/sonidos/viento.wav": [
+617444,
+"8dd8c8f8b946332d103a55ed5cddc6d8430e029889dcd6ddbfdb1c6a172addbf"
+],
+"app/texturas/agua_n.jpg": [
+530795,
+"b69ab2e8ee1a664bf01d149c8ab265a0ed9b5b6c498d4e104c5f4c391c84898d"
+],
+"app/texturas/agujas.png": [
+957232,
+"20fe317ac9f933f628aff79d510c853e3518b0670c6b7bd3fd00d47b1fb04bdf"
+],
+"app/texturas/barro_n.jpg": [
+3834394,
+"b2d50a79b14cf59e0e9b28577e48116f301169c2b4a5819462e8e396f95b1e1d"
+],
+"app/texturas/carbono_d.jpg": [
+143375,
+"fcac60f956b118991248301c63c6a40b21a6a8e8eede11f38ab2c422b00789b3"
+],
+"app/texturas/carbono_n.jpg": [
+363431,
+"784acf70e8d548651a6d6e090ea2a871c1352a9593619dc4064f2cd512718fb9"
+],
+"app/texturas/cesped_d.jpg": [
+1774868,
+"c1616253fc0a21e773e72d4aff59caf7fdffc13bec65129b3af740335629154c"
+],
+"app/texturas/cesped_n.jpg": [
+6156783,
+"4d762604c2855d75855494d0b6cd92915d2e186d826d66ab503e16a7e4acdc70"
+],
+"app/texturas/corteza_d.jpg": [
+1609539,
+"e4ee837d0ed3052060c19075213cfc0aa4fc8b7f2b9b57d7d6ead334bb3e281e"
+],
+"app/texturas/corteza_n.jpg": [
+7042936,
+"1af42a94b26ade2ba899e7947b6d516cdad331c9c95b074a46961c480c2ce3b8"
+],
+"app/texturas/escamas_n.jpg": [
+967092,
+"3206268dc2c930e24f59e887538e582b9b215ac034a2aa3ba252bdd178093bcc"
+],
+"app/texturas/goma_n.jpg": [
+6873414,
+"ce532affb86edb48c8f9778af171053a0b19cd576be455bd76f4dedf8ece611b"
+],
+"app/texturas/hojas.png": [
+2163533,
+"140d3a1d8940b1a5796186863e65366eefd7360d93dd036b0fbfcc2f40429347"
+],
+"app/texturas/madera_d.jpg": [
+1232478,
+"ded72cd0937eb2bf5611a4d7180858cc66b52d729d4398e2303d6f66db539a80"
+],
+"app/texturas/madera_n.jpg": [
+2400167,
+"1799addfa395dcd429607f3e1c9e81732ecd54687885a99e851ab167da0f6143"
+],
+"app/texturas/ruido.jpg": [
+644451,
+"9826ce701930818d918fec59f0d17f02e375519768ada88f01fb6e2d086ada95"
+],
+"app/texturas/tierra_d.jpg": [
+10799562,
+"d41708f7c18642daa7fe61883d881adb6b7623b452ec7414d9fa415a520fd978"
+],
+"app/texturas/tierra_n.jpg": [
+26088241,
+"75807f71c0b7ed8b5d3e7c27d1c40df579a8f85845531b402d8d4c75bcedaa89"
+],
+"app/voces/afuera_0.ogg": [
+9065,
+"ddc43a6502bc47ab942683551085ac7c343f73846ca91fc26920306ffcfc0970"
+],
+"app/voces/afuera_1.ogg": [
+10174,
+"f9b9530922c0a73ade27dc66fc66aed35b883041bd9b38ce75ac38abc5580f70"
+],
+"app/voces/afuera_2.ogg": [
+11043,
+"ebeef95620274d9b931cdb7b54b793231848cd801a2a2e25afa217c91149a258"
+],
+"app/voces/atrapado_0.ogg": [
+9158,
+"c02e6e1f0f7530622194cdba41492b5c4fea68f7fd861f39aaa9e302180d5c51"
+],
+"app/voces/atrapado_1.ogg": [
+10065,
+"9fb7945ca536272481d1e71c22c9f139390d10f9876cc74b701604036378799f"
+],
+"app/voces/atrapado_2.ogg": [
+10228,
+"da5489024ae14a00a9ad750b9bcc0111eb09118eac8c59f0f54e73706b037e3a"
+],
+"app/voces/barro_0.ogg": [
+13509,
+"4b2df7575acc428f2a8ecc5fcadd832b8fbd88921e19f84bd57943401cbd8510"
+],
+"app/voces/barro_1.ogg": [
+12568,
+"f6be3c2362dec84814371fa3b639bef8749882840f4b0751b75d0b3bab83b50b"
+],
+"app/voces/bateria_0.ogg": [
+18852,
+"fa98df8027d64c919602ff1aaa95adc5529ce453389d59502a67d1a2e5dd9250"
+],
+"app/voces/bateria_1.ogg": [
+10637,
+"076484e1d5214173533c7ba03cc21640503bbbdadeb34ec2978ed5a117ced3d1"
+],
+"app/voces/bronca_Colo_0.ogg": [
+11686,
+"e38cb428641b4d4da3c2b798352bd70b66ee0767dc15c8045b18afe66cbf6ca5"
+],
+"app/voces/bronca_Mecha_0.ogg": [
+12306,
+"ffdcc2ef20675bae5c45aa9906f2babe4c7648f32e0dccb5f09f4f0eacb20c1f"
+],
+"app/voces/bronca_Pancho_0.ogg": [
+12478,
+"550676797d2d18a56b913b90cb9f32848e964e687f45d0a08b94ff1a3de3a8ad"
+],
+"app/voces/bronca_Rulo_0.ogg": [
+11660,
+"0948ce2b61d3421e1849ddb85d71cbd7ca711dd09b74773d532e3c4c66f0f1ef"
+],
+"app/voces/bronca_Tati_0.ogg": [
+12080,
+"018158ae937a1cd09162e2be3523794f8bf9b954f899453e1ec74fe23204dc50"
+],
+"app/voces/copa_0.ogg": [
+14488,
+"8bee175683e951520e762a16940a8c3b8c21f67cb4542cb8b2cc6fe2b82bb1f5"
+],
+"app/voces/cuenta_0.ogg": [
+12687,
+"c8ed28e7ac723d4a4957dc7f96421c578094d354b7f422e79157e5fb1447d9c1"
+],
+"app/voces/cuenta_1.ogg": [
+14143,
+"7b84966051d9624c30cda1d9eac7fa6c72f63bfe207f54140c2b1585ca5298f6"
+],
+"app/voces/derrape_0.ogg": [
+8159,
+"cb965717caaf2b9482481572dfe4856303a71b83a3811757852d8762f6a17de1"
+],
+"app/voces/derrape_1.ogg": [
+11693,
+"046da476942c3c7f1ca998c92e5ff19d072a13aa4856eefc4b3ea2d17bbde3d5"
+],
+"app/voces/derrape_2.ogg": [
+13390,
+"343732f48195ff4f092b85707ee656ea0915c91149451d4695ba006183a94c56"
+],
+"app/voces/gane_0.ogg": [
+18998,
+"a82e8174ba436478b9629fa007711b9a438127178457ac3628efc5b08e682081"
+],
+"app/voces/gane_1.ogg": [
+15048,
+"2ac1a0762afe79f6995a63b8c9a5888ac6dd88c927ce240ccc233fd0314b3044"
+],
+"app/voces/gane_2.ogg": [
+13222,
+"9f3c6a18d27c549ab9af7480af80ae4ee0c208b8e3c646b98a6c5d9fc1d84810"
+],
+"app/voces/gano_0.ogg": [
+13852,
+"ed85b8924e5bd28bec7a24fab78fed7cf4594d3bc39ac97bf0a9cc27a9a8909b"
+],
+"app/voces/gano_1.ogg": [
+14013,
+"c3c59226bbe03ff5f5f494b95d2c7ad8bef7b9c4772efa4da82087e466114135"
+],
+"app/voces/gano_2.ogg": [
+13649,
+"ff8e413855cc1553a6f16e67cbf96c124a5c0ea10bbc64a40b6fe9ba787dec1c"
+],
+"app/voces/golellos_0.ogg": [
+14393,
+"baea9a4b5c171a360dd798bdf97c65a5a9b9f9bcf4df938183f37a9e1ed26ccb"
+],
+"app/voces/golellos_1.ogg": [
+16808,
+"2885d2acddf4529abe8c3b52d6c8b7a7754b9f8603165ee4f4d86d8d158efe19"
+],
+"app/voces/golmio_0.ogg": [
+11946,
+"173df09dd97ce462824fe8cd7c80e6cddca642f3f39c15d96894b1220c49b6ac"
+],
+"app/voces/golmio_1.ogg": [
+12496,
+"adcb8d51d32d036fccd6078ef26e732d2fdd5ca03c75b8c4522f1b3dd8b95de5"
+],
+"app/voces/golmio_2.ogg": [
+11248,
+"6af730dc9b5edfde95d77167dbcc0e179f788241ea734a38e46680386effdab9"
+],
+"app/voces/golnos_0.ogg": [
+10955,
+"65c07d7e726ec10a52d496e8ce9c8cd0eb8285310dc262a21e15f5b7a26f37ec"
+],
+"app/voces/golnos_1.ogg": [
+14678,
+"0bd37ba27a6ef83a79ef35c97c2017d1ccb53bb00ed213e611f0c68f18a2521d"
+],
+"app/voces/golpe_0.ogg": [
+8950,
+"41950406de72839ae6b89e78ce049e7178c96401f67bb1dc48b87b6d3536077d"
+],
+"app/voces/golpe_1.ogg": [
+8688,
+"d59a89103a2e9a460136065dc5bca0ae4086066af1329b54034502306d7903fa"
+],
+"app/voces/golpe_2.ogg": [
+10741,
+"f9ccc0c967929a37f6086855b04be9262ab1a9caa6a6376cb24351af9d3d7b3d"
+],
+"app/voces/indice.json": [
+511,
+"0ff10c793dd2fab160b9be78fa01f5ed408fe3884b4301ded834254c079f629e"
+],
+"app/voces/largan_0.ogg": [
+10798,
+"15e86edc9ccf16a70d701e7c8273700a70e3d492353d7c6e3d7751bb4c5fc4d8"
+],
+"app/voces/largan_1.ogg": [
+14375,
+"62b6c22e139f11335e4a9181a43d96585183a1b4752e515ef73abec6ee365f32"
+],
+"app/voces/largan_2.ogg": [
+11360,
+"f330a89e65757f65385308897a7a320e06bf2be0f96791e7a36f0d10ff60e713"
+],
+"app/voces/lluvia_0.ogg": [
+15318,
+"73633c23ac82de878cc774bed4def068401364a11171aa0fcca6407b83e580dd"
+],
+"app/voces/lluvia_1.ogg": [
+17011,
+"10187dea928865bdb171bb99560b8e2c7cb5f1949360bc99a5e2340a5e1f3197"
+],
+"app/voces/oro_0.ogg": [
+18008,
+"4e0d6c46c156c4925e47c4f88fa3ed249335f6d987305f22e1963d2471a2c563"
+],
+"app/voces/perdi_0.ogg": [
+18226,
+"a204b4288cd550c7c0655ab7220051882f4432902acaffec8fb903a7899efc22"
+],
+"app/voces/perdi_1.ogg": [
+12812,
+"a98c7c3682ad14a69fb71a92726f2eb82cbf88f2b575dc55e62045f701f261c8"
+],
+"app/voces/pierdo_0.ogg": [
+14136,
+"de47e6412a8b96305739ebf135b3814e5d7caa3f6c8f4ea696eb714c1430fe82"
+],
+"app/voces/pierdo_1.ogg": [
+11723,
+"5a4eb8bb965011bb2229a57a9a532ab446c6f67c47853ff67ce7e70fe2e89b4d"
+],
+"app/voces/pierdo_2.ogg": [
+12034,
+"90d4855b5a795aaebbc211c0caca3f7218ce14f393edfe35ac2ebd374ac8b28d"
+],
+"app/voces/pieza_0.ogg": [
+12205,
+"6d4fdae8450d2542111b6c7eabcaf26041f6da5a1637e80f29ed3079b9b01583"
+],
+"app/voces/pieza_1.ogg": [
+14809,
+"8fd7748f11d8dff2246a1c03bb1f08e1a22c0abc8f1406ab6d1ae6d617d83420"
+],
+"app/voces/podio_0.ogg": [
+17591,
+"141cc3634a6fbb6a3a650c8573f8928fd6f5dacb6d6501e961a68d9598fbf202"
+],
+"app/voces/podio_1.ogg": [
+11094,
+"55fb49bb34a7ce96c2b59ef1f1511269fd537fe7dc8c975f102446f0416dea1c"
+],
+"app/voces/primero_0.ogg": [
+10810,
+"28d0525204ec98a78dc8172a4adbe4073904d65c8e3cb9b8957fcd1407d3bc4a"
+],
+"app/voces/primero_1.ogg": [
+13876,
+"52f958afeb6f6de9cc8397159dd0788011d2f72cb1e6c113f422173568c5e02d"
+],
+"app/voces/primero_2.ogg": [
+13615,
+"1f56c01f99d0565abf2b456a7ea990483e101746fe5e1a4be1f84ea07b7c0ec5"
+],
+"app/voces/punta_Colo_0.ogg": [
+11352,
+"045aa394e22b6f3db5f5426abc9e7da4b65abe0b0160e70b6cdf3ec176d9faea"
+],
+"app/voces/punta_Mecha_0.ogg": [
+11550,
+"5b17d0a2a5f257f14d961e86869b7127f2e1d8b39fa18a1841a8cc26f6dee1b9"
+],
+"app/voces/punta_Pancho_0.ogg": [
+12251,
+"14fdb4fdc0d805f5b90616a5ce166c047adfe72facf27f9fc7a2ec895816026e"
+],
+"app/voces/punta_Rulo_0.ogg": [
+11457,
+"6cb189e14ddde0de907e94dc45ac948618a9e81301c841ab8d970883858cbaeb"
+],
+"app/voces/punta_Tati_0.ogg": [
+11638,
+"f8369cc108d5b090bee4c0ebf6ae2e7d16601e9f0dc4db2f6a4a81e2e6c91f9f"
+],
+"app/voces/record_0.ogg": [
+15860,
+"8d4aa22a32ac599185292a82fae95d8be5840539e8ff90fc697d70390c200978"
+],
+"app/voces/record_1.ogg": [
+13944,
+"26a8b94c60d605d543d7cdb76c6c42008fa026499e3b2a8ba99cd99509961cf0"
+],
+"app/voces/salto_0.ogg": [
+9786,
+"b3e018492bbf95eda086a27c0c346fb3f932ed4623cf3c3379a86b3866beb105"
+],
+"app/voces/salto_1.ogg": [
+11751,
+"d8882d0a44e8ac7f7664073457c69258f6b9d4ab6e2752ef8018e12d499e27ea"
+],
+"app/voces/salto_2.ogg": [
+10898,
+"3bea1065f535cfc28706bad60562e5ff6e2e05c7f725db82948ed576c99b0c09"
+],
+"app/voces/trompo_0.ogg": [
+15442,
+"4f28e87c59b0ab0b29e5e682aaa5a4c7bbdd90ee6b0a4c527d80cd600ef69d56"
+],
+"app/voces/trompo_1.ogg": [
+10673,
+"7e3bf2a635a8f1648a9903702402a5a8ed454c30c649784c032acd0a1849196f"
+],
+"app/voces/ultimo_0.ogg": [
+17542,
+"3633abae245d39b06d2ab293629379d9c02756c733635469a5b9d762c6f01f29"
+],
+"app/voces/ultimo_1.ogg": [
+15301,
+"0f5615e79bae9dab698acd337c3fd007866f6e54cdd39ca7c6b748245a373943"
+],
+"app/voces/vuelta_0.ogg": [
+14116,
+"e9b9d45da0210c8a0ab6fa33d6315b220c97c4b0a3c02b7aa5f2a1df63dfba7c"
+],
+"app/voces/vuelta_1.ogg": [
+12242,
+"1ff12132386e8d47433ca65cbde0dc715f774f4586e069e74e99dc95cfa4d397"
+],
+"volante.exe": [
+1127917,
+"6bbf1c29ac86e3f83b02f6b0f88def520c284ad73ee3ad1f3e08be5362a06643"
+]
+}
+}
