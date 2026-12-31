@@ -1,8 +1,8 @@
 {
-"version": "1.6.2",
-"ref": "9b543b375cf65c7cb3d024fdde8cd9c9c46c1117",
+"version": "1.7.0",
+"ref": "b9fab946a407c178505569595e7a4a58fee02c0a",
 "electron": "45.8.3",
-"notas": "Menos tr\u00e1nsito en el campo y todo de campo: 4x4, areneros, cuatriciclos y tractores. Los autos comunes se quedan en la ciudad.",
+"notas": "Te pod\u00e9s bajar del auto: juntar, talar, picar, pescar, fabricar, trepar y usar el malacate. Las partidas nuevas empiezan a pie, buscando el auto del abuelo.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -76,9 +76,1081 @@
 22724,
 "87bea23eaaaeb69ed2a687734cdb54e8dd37f9abd02b19501d744a20e154e77a"
 ],
+"app/iconos/aceite.webp": [
+12718,
+"ae6cb08a02b012d8a22fadf5ad82968a1618cb2a9a4c488357d1c30a3c8c92fb"
+],
+"app/iconos/acero.webp": [
+11664,
+"0d54a39aa486b082c36a504f4f7c1620a0da0d05c31103e5dac40a659afec375"
+],
+"app/iconos/alarma.webp": [
+19044,
+"d5f29891af162867a9541052409f23bfdb5bcfd757774856189411aaf4ccff0e"
+],
+"app/iconos/aleron_1.webp": [
+10298,
+"3d60a5030affc1ca5d6ccf573de3bc1345c95107dd046c62ee66f460842eb9e1"
+],
+"app/iconos/aleron_2.webp": [
+11874,
+"adbd74fd0949920f74ff155fced4a73b1d4f1d626d214e0507a48ece112fbd22"
+],
+"app/iconos/aleron_3.webp": [
+14702,
+"3dd58fb18b49d4aeb2ef28342f2144ad5e747771bde349186e6a57b2902a49be"
+],
+"app/iconos/aluminio.webp": [
+11166,
+"5a40278b761d4cd7ffde6ced6d9be9136a1f11d0ad8e0778d96d18354e365b9f"
+],
+"app/iconos/amatista.webp": [
+16932,
+"f2bf0362b00c27228a8a282438dc6f199417f5e12b93a02ecec8439dc6a2a978"
+],
+"app/iconos/amort_c.webp": [
+24322,
+"b54e474661607d32edc104db79a44c197b006278cbc3c7913f80df6338bff10f"
+],
+"app/iconos/amort_l.webp": [
+15660,
+"46492f0f2a6b069af6e10b17659e4698fbe0513bb0bf870f91fca4f2a4b28ab8"
+],
+"app/iconos/arcilla.webp": [
+13256,
+"d5cca84cac387c4b05636a51d2665f2c8d01d173a2765893f60a6e2f8395ee8b"
+],
+"app/iconos/arco_1.webp": [
+13878,
+"8f6689a13cfcec32028e5ace75b6064ce507636c71fee8345819a36bdcbf2c96"
+],
+"app/iconos/arco_2.webp": [
+14512,
+"92133131dbfd552fa9b159d0f63efbee57074aa2293430a93072a963a26e577f"
+],
+"app/iconos/arco_3.webp": [
+16682,
+"5f98f3167f877e97ad3faed70d517797c5400e7b5af2b6f18f5175185c50d0e6"
+],
+"app/iconos/arco_dragon.webp": [
+16212,
+"755cc3e0c1b5e09c6efea2242af9f2a42432d26af1a6a7f04188cb20814f4954"
+],
+"app/iconos/arco_jefe.webp": [
+14014,
+"18ac78538e27a85dbb6cfdc796a4521d7107687c7c0a29d0a48ca044c369b420"
+],
+"app/iconos/arena.webp": [
+13744,
+"c0bf1f5ee29f2bfdccb00593b9e481853aabfebb97e6c113f9eca0761734d36f"
+],
+"app/iconos/arpon.webp": [
+14912,
+"a3341bb7d1186b40f0c744a77df49a6b5a5fcb42d66110d0d816a1f1a28aea5c"
+],
+"app/iconos/asado.webp": [
+13312,
+"864a9fc7736a0930d1e0931b0bcbd92c90c867cc01d90d940f5ce5f0f4e6529e"
+],
+"app/iconos/azufre.webp": [
+15988,
+"28ae2089bc0a4f8aafad52e48b767eda93ec13fefeb3643a6b24aa3f19600da1"
+],
+"app/iconos/balsa.webp": [
+15754,
+"3b313dbedd72220c08143190c53c5059431f8a4a96bf4f2c5dba12cb63ca26dc"
+],
+"app/iconos/balsa_2.webp": [
+17356,
+"b5f9e044e5834256e297af8bfe889cc315e98fc506afc7540d23c46080dad8da"
+],
+"app/iconos/banco.webp": [
+17462,
+"480b9ef4ee6da8ddc4c6688905e68f096dd9a76208dd699b43a6e730e4eee52f"
+],
+"app/iconos/barreta.webp": [
+13832,
+"172b640178ef5462e58eae0e2236e4c2e9c63795196984f9ca1b0870bddec5d2"
+],
+"app/iconos/bast_1.webp": [
+15310,
+"958a4a5f60831a769b162084da566ee22050a54a2bd6c957559513e643d38337"
+],
+"app/iconos/bast_2.webp": [
+15200,
+"bb523818b5ae7b02102972d52ed8b333a6aa3649e23d9bf6fda0aa44945b6348"
+],
+"app/iconos/bast_3.webp": [
+14676,
+"cf43bc0fdbac83d18aa40b9e2065af7e73923e0a978222e6870ab04ef047185d"
+],
+"app/iconos/bateria.webp": [
+15056,
+"2c17e92d1d4f3126422f77849e0b9f02d0a7e9e1a11ce674e619850109cd3323"
+],
+"app/iconos/bateria_plomo.webp": [
+14798,
+"d453c98e9f11cfea032ea2cb62b9f2603d1be0676c0464b8d957524101c01bbb"
+],
+"app/iconos/bauxita.webp": [
+15598,
+"bb651d846642237ac16e8b196b07181b26ce1ab85f3d669ea6b35c73d250a460"
+],
+"app/iconos/bidon.webp": [
+13026,
+"c7bf9ad6ecac5bc8aef8b94dfd9380eaec01d9640160f20af882e4274c24d7fd"
+],
+"app/iconos/blind_1.webp": [
+10752,
+"f8ffd224335cae7a9f8b82c83e589115159fccfddd0720c9e769c61867cf868c"
+],
+"app/iconos/blind_2.webp": [
+12038,
+"1f58437e20e046d359ade9579b1e1f9d9eae633f262c190b35b35ca59a8ba451"
+],
+"app/iconos/blind_3.webp": [
+12056,
+"b4815d64201cb38f28841d8ee17bad25a9e65ba07ecc417598e81fdaeab721db"
+],
+"app/iconos/bomba.webp": [
+13998,
+"decaae94d4bee9db86673d9d924cac0d3331551e6594e60828c5a0681485080e"
+],
+"app/iconos/bomba_grande.webp": [
+18302,
+"1df529995ca897cb358b32283c0dc1e48023387707ab40b8c8dc41f4538cb7da"
+],
+"app/iconos/bomba_tierra.webp": [
+13872,
+"42fa3a464ecad3d64268b3108dcd5be20eb6ac0fc949ca769c32d7c4062ba34a"
+],
+"app/iconos/botas.webp": [
+19524,
+"92e72b4152cf60ab07c030c441e583f4ad26fc0d58f06920f5a63f28cac91ab7"
+],
+"app/iconos/bronce.webp": [
+11956,
+"0d1769ab697a334e32f5eb226a50412ae845fcfb306c104eb23e7f905b995d47"
+],
+"app/iconos/bujes.webp": [
+19054,
+"3e3a779b716cf04b1250a8df8701676873a2635177a5b1179a9a35cdd7fcbeea"
+],
+"app/iconos/bulones.webp": [
+21468,
+"5d992a36d9e9cf33573f84e833611f17f3f43eaf2683a22a26a8e7aea02f2728"
+],
+"app/iconos/butaca.webp": [
+13978,
+"34468e44d86d7e96d1307260078e3a04e693fc77ed022bb064aaac474992f054"
+],
+"app/iconos/cableado.webp": [
+21196,
+"3748b0b159c6fd2d14db2b67873edff7bc54775d19bf1538f3e18313a6655dd9"
+],
+"app/iconos/cadenas.webp": [
+30426,
+"a85eb0a602de1225776e62229d8b516a659c8a0815289f03b4558075a112130b"
+],
+"app/iconos/cama.webp": [
+15256,
+"b595e074ced63e197feadc0cfb5503580a159f4527a60246e67736d336299d8e"
+],
+"app/iconos/campera.webp": [
+15768,
+"b0e5ffa67b99997ec493b5b7820211ba9e271c1c9d4b5ba61fa4c0004e9a86de"
+],
+"app/iconos/cana_1.webp": [
+14618,
+"23d2492dd19c165fb6e4b97ff007bc314610cbf0d36ed7a6d6cbb823f01b6fc2"
+],
+"app/iconos/cana_2.webp": [
+15350,
+"687e5878f84705204311fe24ec563708478b0aecb738922ef82c34de5ef36505"
+],
+"app/iconos/cano.webp": [
+12294,
+"2671a8ccd2c5afcb5c8cec709e1e7943b0afad5abefaf4dc85d1a9158ac3bf1f"
+],
+"app/iconos/capot_aire.webp": [
+13112,
+"4c45ffc49ed8d2508783d0b3aa5b0aea476d4f114fdcf65579f3e36d2086cc8e"
+],
+"app/iconos/carbon.webp": [
+13316,
+"ad89f84f67eba32c35230541124f924eca0c96aa9b70d34993ce29c80b540e18"
+],
+"app/iconos/cargador.webp": [
+14666,
+"132e9b4a9b28298f01f915bda28f85ea7908349a7faa4d77e81d0168e7eeb8e9"
+],
+"app/iconos/carretilla.webp": [
+17174,
+"b9539fcf09a16c69a76a973dac83fc384f1aeb8811ce17a9a906e1cc6f3cf285"
+],
+"app/iconos/carretilla_2.webp": [
+16582,
+"b2bf4a083f0f39437f02c2164b2296cdbf8589c6d4797750af6c860cdc4fc99a"
+],
+"app/iconos/cartel.webp": [
+21264,
+"d45f83a26daa9c99cdb9269e83835eb45eef1bc9817850a2d7f6825d49594ba4"
+],
+"app/iconos/casco.webp": [
+13916,
+"34633d1f2057f312f5d00ecf07ac71c71bf39d0cf8e46e62fcb8765e5b899ac1"
+],
+"app/iconos/caucho.webp": [
+18160,
+"2ffeaf0eabcbb12e82bb3c5303cd90fd8b9219cba565ca26f6753da3ef6bd8c3"
+],
+"app/iconos/cepo.webp": [
+16334,
+"b26ae4d8be16a1166f17a1b571ded3391088ddd0dcc07c800a102573b462f4fe"
+],
+"app/iconos/cerco_l.webp": [
+16602,
+"6b917b95ba77b53ea91b686d42677ca71812696cfddc845aaf95ee3a8ec4a7d5"
+],
+"app/iconos/cerco_m.webp": [
+17766,
+"4f32727afcbc716ff191d2b47b8ea63ee8c3deb978a7f2cd97c7174f63e7eebd"
+],
+"app/iconos/chasis_1.webp": [
+20730,
+"ba5fc33f1492f805b9e4747af864a7d7f763986e55aeb08d4b8f8c50cb473861"
+],
+"app/iconos/chasis_2.webp": [
+22484,
+"10af858830d0f3e0a3b07ad85398c82529268aedadb251d43b31f25ddfb98db4"
+],
+"app/iconos/chasis_3.webp": [
+21418,
+"28d5c1e4eff0636fc8f7c595b580462176776f2114c605fcf9060119d25e90ef"
+],
+"app/iconos/chasis_4.webp": [
+23226,
+"43ad3102e9ca1b186c836cc660cf076cc23562c7b9c226b0e40d17370eb66840"
+],
+"app/iconos/chasis_dural.webp": [
+14718,
+"9e0694b2320161684b1227d7bbbe11d5a8e4494254b5bbc1b2177e7c2e41c81c"
+],
+"app/iconos/chatarra.webp": [
+19294,
+"82c8fe3c9ac1b70eaafde86f38e17b091e58808c7a5e57fb2c57aada9afec6fb"
+],
+"app/iconos/cimiento_l.webp": [
+19242,
+"3022d761e5076a7c5aff1ec2be3864888ab302d58d4287736cb5d9bf1c613d33"
+],
+"app/iconos/cimiento_m.webp": [
+14618,
+"24face8edc092e3200310af0ad4d7127f479b6ff15bf77fe30e90bbf13f981f1"
+],
+"app/iconos/clavijas.webp": [
+22048,
+"b2d66a31d9d69d29c42906be74fc821605e426ebd251bac23ee8a27e08d0b1f3"
+],
+"app/iconos/cobre.webp": [
+12112,
+"d938d795943c4f8e449ac742588c7237295bbe2becbac9e7122d37953937bf65"
+],
+"app/iconos/cofre_1.webp": [
+20164,
+"139d656ff87ab18b8de43573eb15a2ab5b02f6040afed74798b379a43735b946"
+],
+"app/iconos/cofre_2.webp": [
+13776,
+"1f2976945239910c03762990810ddc5023b743a8b6f6047de55004a8d9ee6031"
+],
+"app/iconos/contactos.webp": [
+13808,
+"b521f36ae93ef49d577b624262cf878750f77b5d58d94d48dcafcb7ef1b57285"
+],
+"app/iconos/criquet.webp": [
+14376,
+"59364679b4f82f8acfbfeb5a0e92549248792e751ddf66be9e2589c925892946"
+],
+"app/iconos/cromo.webp": [
+11284,
+"9356b6105b51a1d5e3d1a7b9827699152a6673cb9ee9b85c2cbecce1f6943bb2"
+],
+"app/iconos/cub_lisa.webp": [
+20390,
+"d88fbe0dcace83fe676904ecd0db007ee27b4915774bcce272548eaea248c26e"
+],
+"app/iconos/cub_mac.webp": [
+16678,
+"0c38efb06d10d00ce2c06c15583415b2685f40355d7a3c9dbebc60a847cd8317"
+],
+"app/iconos/cub_mixta.webp": [
+22282,
+"6ba1aa0b421711cc067fabe042828a1c44f5ddf1a15bb5660c5c7b357372c1df"
+],
+"app/iconos/cub_nieve.webp": [
+26086,
+"f69daae5f36ed943a9a7ce596f252ef01e9952889f130e46b44a09a526a2e4d0"
+],
+"app/iconos/cub_pant.webp": [
+21680,
+"ea39b7737d1c296c83bf6852105a7a27b9af817e92f48d68c659d2ef308452b2"
+],
+"app/iconos/cuchillo_1.webp": [
+12514,
+"bdb78b9f68c471043d7e1d1e5d51a3670ec78aacfdca26d916bb3280cdbd799d"
+],
+"app/iconos/cuchillo_2.webp": [
+12646,
+"873b067386c3663f752812e618e23aea54048e4dcce45df6a4fc3c6875cd421e"
+],
+"app/iconos/cuchillo_3.webp": [
+12178,
+"96fe98e3819d6bf60947a6c86a5b285acca055522ad64801c76d1f80887743b9"
+],
+"app/iconos/cuchillo_4.webp": [
+12134,
+"7fdf8712358d0e661bb2206688468745518c1c1a0f2ae239316b6754b448139f"
+],
+"app/iconos/cuero.webp": [
+13480,
+"6da7e462ddefb387bb45df21887fdf1727a788499242d55db7a9dfdc32d95fe9"
+],
+"app/iconos/daga_2.webp": [
+14158,
+"ad32f8298dd6fb193ab2cd42a09b8e0178b3b562c8986eb506da6ed3b90eb06f"
+],
+"app/iconos/daga_3.webp": [
+14106,
+"6eb925a56f9e648a26b0ab53723107ed2333a869b7f972c4c7fb11b101b4f3b2"
+],
+"app/iconos/daga_4.webp": [
+14216,
+"c516cf37cd5114c3666f104f52de6cf67fc8425e312c93a7ba6dfea79772ef8a"
+],
+"app/iconos/defensa_1.webp": [
+15156,
+"9cf20d792eb7c531e7d52312b068d7f1994c5ebbc1e5cd3b36fd5ee6e04a7c1f"
+],
+"app/iconos/defensa_2.webp": [
+15712,
+"f2579d9843f5fad2bcc88cb937306fc55b4cbf364bdaa992afa7794b7dcb8e54"
+],
+"app/iconos/diamante.webp": [
+11716,
+"7e37fa15e97c73d52bf70e204be924e94daf60653bb76fe5da69d2563974d397"
+],
+"app/iconos/diamante_b.webp": [
+13722,
+"40facec941d67f2f164c7b02d09764fc7036cc4a8a52f458a67eac3fa440b820"
+],
+"app/iconos/disco.webp": [
+16598,
+"bb6575f7f8904692b8015e7618516df1bead2359ed9631464f22dd66f497e18d"
+],
+"app/iconos/dura.webp": [
+19726,
+"f0d1593ad51083ece674e704f3b76d646de789428b8871c9dec34e833baca152"
+],
+"app/iconos/duraluminio.webp": [
+11708,
+"2fa44f6c3bca6a39b39297bcc3b49be7aeb9477bb1a87ee7522a4729b46b933f"
+],
+"app/iconos/eje_dir.webp": [
+16066,
+"aa4c964cf4588f4916a8b79d5b343801e02b32524a5f35804a6cedd615374e47"
+],
+"app/iconos/eje_mot.webp": [
+14158,
+"0b43c780ec03f7ff22834e84ed49aefc7b4bd7a1ff3dd12279f68d5c280b516c"
+],
+"app/iconos/elevador.webp": [
+20610,
+"5aac9b8fa8052f4372ae2acd0d1de78c3ed89436fae7eac83007246afab1ce9a"
+],
+"app/iconos/engranajes.webp": [
+21244,
+"7cff11d2ae40ed577e2f3e1df946ac79c1b4f592fcdb1b41a89d57240a633467"
+],
+"app/iconos/esc_mano.webp": [
+18960,
+"9024dcd639ccfc42e7e9621985a14e140d108b3b6b9d3a3e8142823bd0321c11"
+],
+"app/iconos/esc_soga.webp": [
+22184,
+"3347207405d48bdc6c57466e70329edccc6bb5441e32494ba14de4f7025bf47a"
+],
+"app/iconos/escalera_l.webp": [
+25088,
+"224b3306d2163ba66f4a49edae599589b7d147c1960dd2239def855d6255412a"
+],
+"app/iconos/escalera_m.webp": [
+20200,
+"15ab5a7a8e2eac535c9a9975f808d3a7f96392286a1c370ce1e49fce86b28c4a"
+],
+"app/iconos/escape.webp": [
+11732,
+"ff7048b8038b60a953084989d33ddee08b39ac1d7866338af904cbef5a19719c"
+],
+"app/iconos/escape_inox.webp": [
+13012,
+"96d9e9e357402c6538b1a1be4226856f19e415cee9ce286485500074eee435cf"
+],
+"app/iconos/escarcha.webp": [
+15164,
+"7e347f1b7718f51c0a1a53fd79cd603055f18255136610edccdde5bf5a4c2856"
+],
+"app/iconos/escudo_1.webp": [
+16042,
+"6ee0a03e855561407ef9c9ae4f5a52a8bd84924842da7a0714a8ec5d12a7ae5d"
+],
+"app/iconos/escudo_2.webp": [
+14588,
+"9b989966f076cd52c0d2f796cc62c12403d87ec473fe396ede857bc10020df2b"
+],
+"app/iconos/escudo_3.webp": [
+13520,
+"a58055361a0f532272c730ea04e78381c1c3813be235f839dd9e8361572e2213"
+],
+"app/iconos/esmeralda.webp": [
+13440,
+"b37c1952d55a6813ee866f59aaad480e50db4cd438acfbba4d536755ea622dc2"
+],
+"app/iconos/espada_2.webp": [
+14264,
+"bc88043d4f495c12ae496783be6e283ae8ffed1526e937d46d104a3b43bce788"
+],
+"app/iconos/espada_3.webp": [
+14280,
+"df91e7872e1c2433f9868e778a2aaf22e9616c02e0522ff453dbb1734d835eaf"
+],
+"app/iconos/espada_4.webp": [
+14226,
+"a98aa1adbb0393be3b044bd7be8db3272b405207d857c145b3d5ed96edc4d177"
+],
+"app/iconos/espada_5.webp": [
+14592,
+"900e9fa94592fe4f3f209a41972dd5089d64ba6a0dafa9713ac485899b24ad6b"
+],
+"app/iconos/espada_dragon.webp": [
+13296,
+"888ba2e7642c94c195bc6ccd6fed8d80ce6eac9668b801c95bfe2be63128d514"
+],
+"app/iconos/estaca_1.webp": [
+15238,
+"f67150add516cd2a6043ab6fa83694bd58dcb978f8d848c3cc79b864393be64a"
+],
+"app/iconos/estaca_2.webp": [
+16084,
+"b50773ca9e519566b100b598ac56d19d0e01f0dcac8d1b92fc615ca01b3431f9"
+],
+"app/iconos/estano.webp": [
+11234,
+"ad613e5d1f6d8134e79d9ab31766cdac07f73e3f7daf3ff55b4f41c268a2e15c"
+],
+"app/iconos/extractor.webp": [
+13782,
+"d022b20979993ef1a188de8c4146d7fd9b900ed076af1ee4c2387bceefd64dcd"
+],
+"app/iconos/fibra.webp": [
+16704,
+"9f6b1598f36311ab814b305c8ae2cf167c5d160343e0c61add07b2752a4a465d"
+],
+"app/iconos/flecha_1.webp": [
+20128,
+"d4e654256f5bbc400fde8d26a5a40f70971e42584b99758d6fe3ed48fbf51c4d"
+],
+"app/iconos/flecha_2.webp": [
+20282,
+"c677fde6f95b8fad4ca05f33fba2ea0b525bef586f7778fc7776f614b58e1b38"
+],
+"app/iconos/flecha_clavo.webp": [
+19742,
+"935bfa7d6c79b32bc8830cf4590df273caf9ee2876ce5183b42443bd3506e5ce"
+],
+"app/iconos/flecha_hielo.webp": [
+19678,
+"0f236805111e34f949969daa6abfedbcbcedbd07ac82f06d96de0aaa299e12f4"
+],
+"app/iconos/flecha_plata.webp": [
+19336,
+"e6781b007b9cda63e1c1909fdc2e67854a364f694b1ef1aaec519dec8f024a88"
+],
+"app/iconos/fogata.webp": [
+19530,
+"0d5eaf1c750eccc22646bb896b43c62303c317d30dbde20a9834d862ab144c22"
+],
+"app/iconos/freno_1.webp": [
+13416,
+"c0e00760d3ebe6f6861fa426341e247a76ce8e1bd1f85136b538308d66ccdcf5"
+],
+"app/iconos/freno_2.webp": [
+14242,
+"02f5a536c8783fa386d3e6b9140d01e2bb6ed14fb351d8e219109f14da984416"
+],
+"app/iconos/freno_3.webp": [
+15634,
+"9ee76d4257d5800959de1314502e7d291d4b480fde2e629b1c08f5045c3e7938"
+],
+"app/iconos/freno_4.webp": [
+14892,
+"cdd1e93c400b1797d35b405d2b9ab25801c924a4fe6f147f2b9794962723901e"
+],
+"app/iconos/gancho.webp": [
+20240,
+"9a8c2bf4bad62f4191ae3492fcacd63843c2a74a1ab53bfe462fb2fb50c53d5d"
+],
+"app/iconos/garrote.webp": [
+15676,
+"857150944adf5c97271665f668bfcd6e74fd02171d3a1f4550e7961e3604bc77"
+],
+"app/iconos/goma.webp": [
+13444,
+"28b0130e7b4c55587be425651e5e0c462247d3b009d8185fdb6740415724bc5d"
+],
+"app/iconos/guardabarros.webp": [
+14994,
+"a19da391e4ff5628f2bf95fba8a11158ecf63ff082a3ae20a58c298e0c70ee72"
+],
+"app/iconos/hacha_1.webp": [
+13556,
+"6449dce2d4de9b48ab9602a5ee132697731cc2f5375020098d70d75cbbd2c2f4"
+],
+"app/iconos/hacha_2.webp": [
+14434,
+"145c722a09c1fd10ef358375e50e895717387058784a34e35a093f480888e181"
+],
+"app/iconos/hacha_3.webp": [
+13924,
+"80f3cb50cff37ae3a8dfdac20c2ddd2d0bec628007a8eadb1a845da9e2323d08"
+],
+"app/iconos/hacha_4.webp": [
+13942,
+"ccea37e22c59b9c81116a8b1fa210e8c75bd699447b50bb28c5e9746a4e09272"
+],
+"app/iconos/hierro.webp": [
+11082,
+"54062bc661541efba8b5e938648b03b3c42dab7e13a93f9707a1b0bcf2844bb5"
+],
+"app/iconos/hueso.webp": [
+17414,
+"72d4ce7789304d9b26a88d12224c7d4d860ff7a9be611455fd8eb087d3c4e835"
+],
+"app/iconos/inox.webp": [
+11038,
+"a01295ba8e57ae92dc466af4bdc52192e4ca950ab2ca891007b011040841fe53"
+],
+"app/iconos/insignia_oro.webp": [
+18702,
+"f9577c30915bee100be125d896f17c35a9560994e834a5f32eb4848adf0d1158"
+],
+"app/iconos/kit.webp": [
+12672,
+"ea61f044c8ea7179c1e4468e1f1c66f9d36fe6b2f7f12fbd0436e1ad799f0055"
+],
+"app/iconos/ladrillo.webp": [
+14346,
+"ef90a0881935ea1cff512aeb8663bc0f11d15c19740e509dc24d32d3a99e822c"
+],
+"app/iconos/lampara.webp": [
+15046,
+"fd3c33f7e586f788d08911b97a1d317ca855de11f3e7ad08c642775499d4241a"
+],
+"app/iconos/lanza_2.webp": [
+11676,
+"396c02ca80c1cc1635560161f6d584e5a37c91a62475e5826262fb2c4bee1b11"
+],
+"app/iconos/lanza_3.webp": [
+11554,
+"f981de1c83bedb7ea1c21ce0f8bc77ef3b40a632a69f908fbd3cf40981067434"
+],
+"app/iconos/lanza_4.webp": [
+11536,
+"0eabdc9ffe9c0c0fed89f1cfddc79593fbd9569b5f80e5b314dfe769ab666b45"
+],
+"app/iconos/lanza_dragon.webp": [
+11926,
+"2e07355d41297720e2f97e76b9069b771d0c51fb7c891dcb9f0f22b14b9a45b6"
+],
+"app/iconos/lanza_veneno.webp": [
+11854,
+"b35609e52551fb30ec35d04c90425db6f99ebbf80c3828c65145925fa576f297"
+],
+"app/iconos/lastre.webp": [
+15686,
+"67f71636569e66a94bc72948db7a7dac97e95494dc53ce9f1898878f2c5dfbbe"
+],
+"app/iconos/lastre_p.webp": [
+13728,
+"6e118d8ab81df29b8bf6a5746c3e540508ee293e0be85ebed26851ee50c32e44"
+],
+"app/iconos/linterna.webp": [
+13762,
+"b503edcf76a19eb61bae1d4a443fb3131e5a392b270efedda04db9fec9d194ba"
+],
+"app/iconos/llantas_dural.webp": [
+24342,
+"233e37164bf11380401fe10cdd8eabc635a28855ffd8b9a71ac203e15934e63a"
+],
+"app/iconos/llave_cruz.webp": [
+16190,
+"000b10e9587a7abc711aa1832b6fe56044c5ec0c9c8c2484e84a0829bf32fb17"
+],
+"app/iconos/luces_1.webp": [
+10020,
+"b7c63e36b7416bd9f670a5dce9bd9af15ad406a3944060acef863f6d43f9befe"
+],
+"app/iconos/luces_2.webp": [
+15452,
+"d4b71657ec0cf7438a5f11478920dc2d18b94bdeaafaa907e5e57c13d8b9813c"
+],
+"app/iconos/malacate.webp": [
+14842,
+"10f2d3817c8617d5733af1eeaf84e662234535cf990f63f6dc5ab277408d1c8a"
+],
+"app/iconos/martillo.webp": [
+13732,
+"68b9c6903f7a43f1701ed6f4cb47c13ce22f9544bfc8fabaca2be5139b4f037b"
+],
+"app/iconos/mascota.webp": [
+18064,
+"910c1caa7a69536c88d618c35e2eabeb8b728aa186001e0a23191114845eb773"
+],
+"app/iconos/mascota_d.webp": [
+14794,
+"5bc169ef0486d9624c6956ed6767bc007ebf026453bf10bd627b73ad3e75dc34"
+],
+"app/iconos/maza_nucleo.webp": [
+14164,
+"9f6b27fad1ca5a51c8637f267dfbec11fe593ae17757a708de7504b6e731ba0a"
+],
+"app/iconos/mesa_diseno.webp": [
+16896,
+"465845fa871d3ae7a4619e2597133ed8b15695e3c806c2f866b04d1a08f55d73"
+],
+"app/iconos/min_cobre.webp": [
+17912,
+"7a73ae8398c273ab40010f865f40a30eecb0da6354bdaf96290c8bb8a534a2d5"
+],
+"app/iconos/min_cromo.webp": [
+14640,
+"081a9e64454cf9924332b4c23f1e7449e517748e6085ae6625d92c62b5d6c723"
+],
+"app/iconos/min_estano.webp": [
+15462,
+"4f1a19aaffa7be710d71e2ccbd06dda2c86622b5b2d8753a1c8618518f3a1abd"
+],
+"app/iconos/min_hierro.webp": [
+16576,
+"8ccfe3509a815d9ed4fa2bffad078eea0414354440ba22a0bfbbb45bc1cee092"
+],
+"app/iconos/min_oro.webp": [
+18028,
+"83eb9e48f13ff527efe874607cbb625c914636d547081ffcf601a9968ef44bee"
+],
+"app/iconos/min_plata.webp": [
+15354,
+"0bba8389dddd10d157d629b4e2f232bd019ee76e1414e602fb85759ed87a23fa"
+],
+"app/iconos/min_plomo.webp": [
+17100,
+"1b29a7095b16979996e8bac51308b72df7571f1098502b16c5f756f5e4e41ffb"
+],
+"app/iconos/min_titanio.webp": [
+16752,
+"7807566147b4d112bbd060e0bdc46a0c2a720692cbe759829aa9260a16f8d7a6"
+],
+"app/iconos/mochila_1.webp": [
+12844,
+"f78fa54d71de281a1e6a92247331a781d4ee32f5018124dced92b1a5fb8e77be"
+],
+"app/iconos/mochila_2.webp": [
+14154,
+"ba7c1388683c9e882709bb23b07a686e7739c3c97277247be6d5e2b79a458f3e"
+],
+"app/iconos/mochila_3.webp": [
+14058,
+"daa2433213a1dc0e05268ced269a4a2a801e45e38078a1f6a6b32bf0a024d5c2"
+],
+"app/iconos/motor_1.webp": [
+15022,
+"f5208ba5e5bad2a53cbd9e15be131bc9e7d61bbce1c1ba1b67b6b147227d483d"
+],
+"app/iconos/motor_2.webp": [
+17264,
+"2e8deb75052413be2e99350719055df56b81047b0a2c717c2886497bd0e74e83"
+],
+"app/iconos/motor_3.webp": [
+19652,
+"492b665ad28f77ba84fc24c0e2c03ab620c2082ffb21f1fe1e6d244db91eb3e1"
+],
+"app/iconos/motor_4.webp": [
+21762,
+"5f9d306cdd00795c9052884814a54a1137669a4c4b42c59f6690f6c402233fab"
+],
+"app/iconos/neon_1.webp": [
+16810,
+"5879c6537113f018be42c1ee788cec96ca00af951af6cbbfdf5c0bfcebc392d5"
+],
+"app/iconos/nucleo.webp": [
+17064,
+"e3be1ba156c74a1dcfa83a9a6833ae0d2f15bc2a692d4c13e09817e4356e1095"
+],
+"app/iconos/oro.webp": [
+12210,
+"30a0e03f1c6c40f0fa7fd9223eebf1ee59dd91ba0c5a1c3a8d5a86f678af2221"
+],
+"app/iconos/oro_duro.webp": [
+12104,
+"306278ac392c091cc3c7b90f00205c7ff01f2d49bb8dd6c78738d7e96ec04681"
+],
+"app/iconos/pala_1.webp": [
+12840,
+"3c0235ff7d0c37e429580ae3a9248f0f7a3a0702a14db5c0fe6a0e37038ab94f"
+],
+"app/iconos/pala_2.webp": [
+12710,
+"b6796f6df27b28ca25027f9748a4a83e26bab88cc44cd68540ff388bb40a2dd6"
+],
+"app/iconos/pala_3.webp": [
+12496,
+"63682aaca67f2fce7d80470da50d10be83ff729935d9eae4737b4d7e1564a363"
+],
+"app/iconos/pala_4.webp": [
+12480,
+"9f77f675f68031ce557c8ce0fd877ded9a6d17423b36f584cb9ab22aa1909436"
+],
+"app/iconos/panel.webp": [
+10998,
+"41dfda4dc4d69fa709ca2e0e791fbfa4f7ea88dbf6c19daf00753b366048b48a"
+],
+"app/iconos/panel_c.webp": [
+11962,
+"63731a65480bd2f0cfc89f0df6557ce98aa57efcd03eca5d32038bd9cd09bbe7"
+],
+"app/iconos/parabrisas.webp": [
+18190,
+"b3589a481879376921e089fa2d1ec1b524bc2dc39044338cda93e77dd4dfaf4f"
+],
+"app/iconos/parag_ariete.webp": [
+16912,
+"d266ba188dc84a4c730c02348efc0fd0b56fcb134bd846df22647995fe0c853b"
+],
+"app/iconos/parag_madera.webp": [
+16270,
+"6ee6e206699bd707bf57f415cb059e2355e81a65ebd7020655f1c9de6a57129c"
+],
+"app/iconos/parag_tras.webp": [
+16540,
+"0f75a307e64e60bd7c253f0a24626ca31859393f6e923482cca87bc2561e89fb"
+],
+"app/iconos/parche.webp": [
+13012,
+"905996c9fdca1ac5634219cb75d997b96b8495715af96695e9cc31e827610759"
+],
+"app/iconos/pared_l.webp": [
+17554,
+"b1a22b347b098807214e4fe381c550734e21633229fe746cda7a0303599908e6"
+],
+"app/iconos/pared_m.webp": [
+15414,
+"6284de8529a3c5cec6b5ee5940c57d2afefa7c0cff7af37a308dc53aa12d0012"
+],
+"app/iconos/pescado.webp": [
+13196,
+"656a571662d4e1ffca9b838f7ed2a35cec228e8b0d407ffa955bc52f53d782dd"
+],
+"app/iconos/peto.webp": [
+16330,
+"e287254c49e3a102dc4eb070fab7121f63346fb099c9018207c38541ab9c0004"
+],
+"app/iconos/pico_1.webp": [
+15858,
+"8c4478ee9d30a19ab23dc612dc29120f7b59fd2ebf0e774306a40adb2fb509a2"
+],
+"app/iconos/pico_2.webp": [
+15488,
+"d9e68204f2a7c37908fdf62eb191c1e51df9f26579cf795c607ede03175c5b17"
+],
+"app/iconos/pico_3.webp": [
+15638,
+"6274039810a8be9e5cefbbae1d6fb68aaff7dcf1b0aa8145ec0f2b884a1ce8b2"
+],
+"app/iconos/pico_4.webp": [
+15584,
+"1222e5e44e1f2d88d9dabc7f6e7987d44c742688f0386e304679ff4e794f2265"
+],
+"app/iconos/pico_5.webp": [
+15510,
+"5bb2c8e7b5e2f2401c293eb0f123373b9e940d3bfdf13e9869bd038c37a00726"
+],
+"app/iconos/piedra.webp": [
+12930,
+"1104a52e75af2d30ac35d5ee97be3eb8c43d60693e6265dfc146c5b41c5215d9"
+],
+"app/iconos/pinchos.webp": [
+20272,
+"9f06e6ebdd561f365859903607c3d97e24f9b38c58dd687d52db13ca978390a0"
+],
+"app/iconos/pino.webp": [
+23242,
+"955bf658bfa55d5bfa50b3fe499ef02164e858c43b14986ba9df8a80d4cdac22"
+],
+"app/iconos/pinza.webp": [
+15468,
+"c8f9be67ee7905f611762d8bb854fbcceca0be3a8c3dd810a6aa451245162203"
+],
+"app/iconos/piolet.webp": [
+15962,
+"768acbd0805d9575ed6efd1e64839e8b251884a37b16786afa2de5893bd49494"
+],
+"app/iconos/pista.webp": [
+14718,
+"e511d99a7516cfd87f4e7bb5139a76dba24d7bfa6c05da0e1e52b943fc49c816"
+],
+"app/iconos/plata.webp": [
+10884,
+"e6b8a5ac5c8ce9efb4f54e689d38fd31a90247dca27681cb31c2df55692576cd"
+],
+"app/iconos/plomo.webp": [
+10850,
+"48250525c77481d49b293d0de3b71ca67f489308f4551e61f23609cb4dba5d84"
+],
+"app/iconos/poder_alas.webp": [
+14050,
+"e5c27c9ce5992fbadf97ba5224528581559d089cdb803c2c1b3d4e26b7ac3170"
+],
+"app/iconos/poder_aliento.webp": [
+15312,
+"2baf97dbc63098ffcdbfeb8c3cc61f4d6c6d284f8e5e629e87b2da6ad84166d4"
+],
+"app/iconos/poder_corazon.webp": [
+16234,
+"fe89c1fe06b308d9f13c2ef572de2515da3c1b226eb074a774b23e040dd71605"
+],
+"app/iconos/poder_escamas.webp": [
+19006,
+"f1f787880356601dc5029c337e7a37a2b8ebac91621a460f2db2af524e814684"
+],
+"app/iconos/poder_garras.webp": [
+24864,
+"37dc61f5bc03b0f987c8681336d6df3864ee373c346c8f332e91f523dd136ac6"
+],
+"app/iconos/polvora.webp": [
+16876,
+"b3d406daffa5d53c9650dccc0c55c72b365c2ea65ab80145a056b41b8cefc4c3"
+],
+"app/iconos/porton_l.webp": [
+21308,
+"f70e2ba97353f7d9b50a4ddf37718e40acb973b0e1806f8857aa1efdc534d1a9"
+],
+"app/iconos/porton_m.webp": [
+20556,
+"57e6f3c430a9999a614938b85ad886bdb0f67b0542a15b2700b6e527edb58f84"
+],
+"app/iconos/puente.webp": [
+21072,
+"134e534fa5affa99b3127f0f03524d83793fdd1084d3747d15008058e0fd92a1"
+],
+"app/iconos/puente_2.webp": [
+20490,
+"165df30ead2b99c7d70e54f0b10fda5d3cdaf1c003a2687c0f4ec8a3fa1dad69"
+],
+"app/iconos/puerta_l.webp": [
+17822,
+"d082155c4ba28e73bf6f7d47cc2aec1da891ed32b0fc814a0fa48580d7ff4fec"
+],
+"app/iconos/puerta_m.webp": [
+16876,
+"ddabeef9a99a2f9441b2547263cb67553ab663a8c62f2839e5a9b9c63929c4da"
+],
+"app/iconos/punta.webp": [
+11350,
+"3b15d9aada6dcfe0a9f71901ac4ee9d80ce895239908d168f26214e8773258d7"
+],
+"app/iconos/rama.webp": [
+16046,
+"01bc570ccd28233bc1faf53aaf6f9e5bd6b49c5892d5b084eec5dfeed2541aaa"
+],
+"app/iconos/resina.webp": [
+23870,
+"36a0a36aba464301c23fae84393a5e18f3828288561b04ae0988f3ea2fabc79b"
+],
+"app/iconos/rubi.webp": [
+12438,
+"fb99ac92d31aa7b66f0d2590f45d852ae60b6f4ea7f6d9557d9b03c98f32735d"
+],
+"app/iconos/rueda_ch.webp": [
+10670,
+"3b0736dee93f2625159aa8feecefcd763fadc66f7113bc61bd0a5bdcdda747f5"
+],
+"app/iconos/rueda_gi.webp": [
+21476,
+"f42f54fbee429e60e35f002772f44b634f1a462d5ef8149df443667a3ae04e46"
+],
+"app/iconos/rueda_gr.webp": [
+17312,
+"5ef7f471ffa1a71892ecf5673a3ff66989973281bd5171f596e3938c94515462"
+],
+"app/iconos/ruedas_1.webp": [
+19748,
+"f5f5c340dc99af74dfab7f9a47952afeaa176e0d45948185484b64ec7c1908bd"
+],
+"app/iconos/ruedas_2.webp": [
+23120,
+"d278133ee20b20166d621fdbbf1452a09c35bcb556190371e8de0d892e6f2f08"
+],
+"app/iconos/ruedas_3.webp": [
+23214,
+"5694d9d7ddcabf6107a7b4e906a05c1deca6b839d3db2635773698c7127f7028"
+],
+"app/iconos/ruedas_4.webp": [
+24310,
+"9152f0683982a906d1d7759f720119e29acd7025125ff2a29671c35883180922"
+],
+"app/iconos/soga.webp": [
+16870,
+"7c67a743bbd337569ec8a0f41c556e4833e8f6b2a8126049367c84a7cfffa156"
+],
+"app/iconos/soga_aviso.webp": [
+15760,
+"5fe7d054574d051f80e7d793048ffc5ec2e539898260ad52f2b011eb6d97b813"
+],
+"app/iconos/soga_campana.webp": [
+16986,
+"af324d1ab0a0a65f7315a0b3ce3a7533b19c8f045ed0c3338e894bd0721241fd"
+],
+"app/iconos/surtidor.webp": [
+13066,
+"996a4f0abd8d75ff6707814a570ec2d28438b32ebd7ed247413e86afc53a47e3"
+],
+"app/iconos/susp_1.webp": [
+16008,
+"49d6017aef717bd5bd028232009c33b4e2efe3dcd6080d24389f1a9a8b1d2541"
+],
+"app/iconos/susp_2.webp": [
+19214,
+"aee48601c418fdbf2037d7ae3e0758ab14ae1f13d9e8d336b5aee1285d443644"
+],
+"app/iconos/susp_3.webp": [
+19486,
+"6d4baf39305c59494663178a096ee8e31af859f059e5b83e8fd38a8360ffd65f"
+],
+"app/iconos/susp_4.webp": [
+20152,
+"ebaf4b7e1e1eeb7f5a198d73073163c1d8f56f52570a8262ba24353cb24c6591"
+],
+"app/iconos/tabla.webp": [
+14914,
+"e7b4b7055244d06b377c56228c7d7199c2a675911eb8f95a931488ce7d2d9e6b"
+],
+"app/iconos/tablon.webp": [
+14140,
+"e50a90d2d6c9271d6c1efa216261f6d2f6a1e8504fd0aa8b281ed4290c42f5a4"
+],
+"app/iconos/taller.webp": [
+17184,
+"5717b5873b346663770283931101be824a28a519f33bbdaa2fbf15d7d9688146"
+],
+"app/iconos/tazas.webp": [
+16920,
+"32c46fe0e786ec5b547545e3ebfc099e00b226506af4ea6a4cd0a07e3541780b"
+],
+"app/iconos/tazas_oro.webp": [
+19610,
+"0f59f89bf0c5c67ce94aafd79a1ead7231895d04b41d9de793c005f89232e988"
+],
+"app/iconos/techo_1.webp": [
+20236,
+"b31d2df3a9aff578dbe186312a19641f8bd5ac89c4af0585960a293be126c8e5"
+],
+"app/iconos/techo_2.webp": [
+12362,
+"13d133df1d41aa0472504ce64ec81756d0605fd61da758d7a248ee2fa9b9fcbd"
+],
+"app/iconos/techo_l.webp": [
+14004,
+"722bf3a055d282597f83b3759e988985be8ce9e855e20ea58a1187e1e522b43f"
+],
+"app/iconos/techo_m.webp": [
+13616,
+"31ff10e811169f1602f8728e2e59f9a4c321bf6968782126283c79be2e5abf30"
+],
+"app/iconos/tela.webp": [
+14856,
+"c5c2994e635a5c93f43c799604d8fb02051874ca566eebbc8dfa084f6a6225b2"
+],
+"app/iconos/titanio.webp": [
+11748,
+"d6dbb1c1ca2d5077613d1c65d8d10c53c205b2b4a3f42501de3fd3f9cab7726f"
+],
+"app/iconos/tolvita.webp": [
+21280,
+"24ddcd9b5875fa310eccc7726179a0a2bb9e0c0fdfb8a1b7c45b8bdd4706b9d5"
+],
+"app/iconos/topacio.webp": [
+11354,
+"4314fb4a32b9d37f7270c398f4666eee1e05323cbcff0590ac2bea648e32662f"
+],
+"app/iconos/traba.webp": [
+14160,
+"58383c0f6369e6e8880271c516dd9910156c8702bc5b5c5b2c89bba677676606"
+],
+"app/iconos/trampa.webp": [
+21934,
+"063fda67c7a07f4f8483e07f9b2c0a0058746d4735f8df72b0be2951737b7679"
+],
+"app/iconos/tuercas.webp": [
+19178,
+"19ca00528a171c1fa762285ad7fbd369f521b32fbebe09e7c5020171194a3d7a"
+],
+"app/iconos/turbo_1.webp": [
+17512,
+"de5540f20abc1f58c18c897750c7c6cf359aba036647180eeef8920403c3cb9b"
+],
+"app/iconos/turbo_2.webp": [
+19230,
+"54c3183f51ccd68a0563eb581f00b643956c567c91adfd1367c1bf375893a665"
+],
+"app/iconos/turbo_3.webp": [
+18128,
+"2a1f6886a62c37eec5d605b9d3481fac8470a57664004475e53fe5f1720590cd"
+],
+"app/iconos/turbo_4.webp": [
+17302,
+"c2c6b6671688c0c907cb6e0f588ecb4601bae5c517083bbb9a74867a4eda8dd0"
+],
+"app/iconos/venda.webp": [
+13782,
+"59aef75f3355239c87eb17b6f666bc81c473aa11684526e506c33568918b4ed1"
+],
+"app/iconos/veneno.webp": [
+18230,
+"62cf6e1e50d217a5d192ff2aa61887dc633709d5e1728a131086ac9e62f05181"
+],
+"app/iconos/ventana_l.webp": [
+23380,
+"7d63f8f0818508c9a23aa52d4ad98ce76cf81e753bae75dc51c46613bbcfe22f"
+],
+"app/iconos/ventana_m.webp": [
+17308,
+"5ae78a4acc5d1f7eadafe242a1c596607355fb44fe58df5308208d521679f233"
+],
+"app/iconos/vidrio.webp": [
+13130,
+"0f47feac95cf6ed47a672c2fd9304b76b37f2ab8f687c15cbf0549fac5ad1773"
+],
+"app/iconos/vidrio_b.webp": [
+22998,
+"4afdb0b3ed67fe4edb5bbab679afa63ed840f10a5955b32fb0cea36f098db6d5"
+],
+"app/iconos/zafiro.webp": [
+12294,
+"d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
+],
 "app/index.html": [
-43336,
-"4215a68d1e6936356113b644c0bd7f2d279981a3bd74b45ba91fb06df10561e8"
+50297,
+"5bfb98b47f94cd31274d8d0e2fc64766f6f69e8cffef6121b2aef740a9d3bbe7"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -88,17 +1160,25 @@
 1074,
 "9907e3cd4976e88e7b4d8aee1a035ffa7d3ebe84993d00b6b273f716c74b794c"
 ],
+"app/js/abuelo.js": [
+10511,
+"9433b57852529a167b4f08c7a0df2574aff3fd812f98575398e4c097a6dcb423"
+],
+"app/js/apie.js": [
+57610,
+"b64c1fee295208237bc91d4c4eec29db4e3a9cd7d61c0a227e12e8cd8d44993b"
+],
 "app/js/auto.js": [
-37706,
-"25cccbc182c4a21db7f823c88e1e19e059834d651ddd9f00e24ca21ccd75fdab"
+37803,
+"528717d919a6b5203419b03d984ed5b0928b2d2a961fa6d02fb4d645d7a37437"
 ],
 "app/js/auxilio.js": [
-12435,
-"46d0e8e1579d7e03e7c38aac05802780aba9875804ad002855cc044ea7ebb265"
+12207,
+"4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-55799,
-"87fba6783b33774368184b870d6485490fb3d11cd5ff895c80bdac768f1d3866"
+60405,
+"7d5c2c6ab9a1a18ebae23775b728f1645c3818760c3dd57809c9a676285ed880"
 ],
 "app/js/bosque.js": [
 10704,
@@ -121,8 +1201,8 @@
 "f9d4d2a58ccde76da9634b06a76e7e77dc8d4450e33d8cd7f44112996ab36d44"
 ],
 "app/js/ciudad.js": [
-25265,
-"247117a58ac832f68109ee6788d3d05aea204832f647f3fc601ed187ae4ee30c"
+25536,
+"c1fe01d28cd9473b1585393044eac785c724fa003ec1779347258c897ddf092f"
 ],
 "app/js/desafios.js": [
 4465,
@@ -131,6 +1211,10 @@
 "app/js/dia.js": [
 2715,
 "18f4b484bb63d573489cec1be96d2b9e1b88340372f7fb1d212a69a323c2222f"
+],
+"app/js/economia.js": [
+4976,
+"60033a44c3a597fd67817b30527d4891aa7458b381f02a90f0d9df2929f1d959"
 ],
 "app/js/editor.js": [
 11844,
@@ -145,8 +1229,8 @@
 "c6017f840e847f58cabb224f69f004cbbc356575a39815099658b9d411261b4a"
 ],
 "app/js/exoticos.js": [
-20747,
-"31f728a8a0b8b67c42a2c651e96e36f0f0c4d46ba1d76bfeb9eb0a79a45738cb"
+20808,
+"40feb8a860f1a927b6bd155785d145e977128f1f58ea95c2f8cc2901faeee52a"
 ],
 "app/js/garage.js": [
 11151,
@@ -157,24 +1241,24 @@
 "956af73fb2b7b44a9fa3d29605508bc13e0ee7160081acc36d3b63e02e4f508b"
 ],
 "app/js/golpes.js": [
-10884,
-"960b8484dc4981e3aee469e19112cecda4cf6a01195f420a2df14e77b0f99c1f"
+10928,
+"f8c7140823c452dc38d3a06ab507b83d8de4c494feafd4beabdd73db15af8274"
 ],
 "app/js/gomas.js": [
-15032,
-"545361dba6d4832c76b5fc25f1c26b9597b4bded8a9e4fbd58645869ef0f601d"
+15114,
+"5976ea5b8c4a1e5655c8759658b6e52e583966a668744603bedf79e97cbcc223"
 ],
 "app/js/historia.js": [
-36566,
-"2c286c34893889f5f6a1ee8afd3df9e3df04efd72234099f8d080c59d17a3e14"
+37565,
+"b38a8a9e2b030af3fbb25dccdcecff735099e107917c76a57178265465e531e1"
 ],
 "app/js/jolt.min.js": [
 4016607,
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-96662,
-"247b120c163710d29a70d06bd1b412c8ba2b3f1b9fae5ab2fd2dab7be8e8eacb"
+97288,
+"c133c173b56268e648995ce534d60f031705b48e5a7d75300e1d3badfe1c8626"
 ],
 "app/js/locos.js": [
 11958,
@@ -188,17 +1272,25 @@
 4464,
 "d5ef2d06643af432ad45d76f0c5d8c987de072fe062dfc4c7a44fe3ee43f7fea"
 ],
+"app/js/mochila.js": [
+16473,
+"f1dbb8c82a277a112d3d9f5eb15db276b5e1545b0c5c5c0730300a515c9d4c53"
+],
 "app/js/modos.js": [
 11846,
 "e0a7fdba07e8f665f6d458c5acc1302a3fd9ee0f98be2fb7aad4f1509939f637"
 ],
 "app/js/mundo.js": [
-48929,
-"9fab5ca5028768bd63e571da1011de3595d2e8ae6c38eb5a0d22465672f5d849"
+49138,
+"33efae3fb41f4782e64a6bc3e84342393fef368b81a3170d455172223eea6a83"
 ],
 "app/js/noche.js": [
 7496,
 "0b98967723b63f65ba956c2217f50dacf6ef75ae397eae52053bdd08b453e094"
+],
+"app/js/objetos3d.js": [
+95427,
+"64935141ade1fe849e1e51cfd0b98c3ef95d493b958e013ab4c6b585e7632c51"
 ],
 "app/js/particulas.js": [
 12998,
@@ -216,9 +1308,13 @@
 10165,
 "874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
 ],
+"app/js/recetas.js": [
+47632,
+"a31861612214e060237a21c3c7cb2bd3a9555634779d89bda3c75c47b798f665"
+],
 "app/js/recursos.js": [
-32384,
-"80cb9f6095a626648d43c027154177ca7b1e8c7a073760fa2202314f8230244f"
+32407,
+"775d49665c4f2740656e4692f26f9f26b9dc56f059867fd21b9fd3f69ac1028f"
 ],
 "app/js/rotos.js": [
 4702,
@@ -249,8 +1345,8 @@
 "204f7ec6be508f725e7df4a891319cefbd835e4b4f2d334136fe94b90a99a360"
 ],
 "app/js/version.js": [
-295,
-"0995a535d9ab45ed4b918c02eea1bad3d905ca57494f0ebb7b3bf8d83a39fea2"
+325,
+"872532d22f16acdcc71a7eb867ca58470e82c942d47c195e7f5ea62c98c11391"
 ],
 "app/js/vivas.js": [
 14372,
@@ -275,6 +1371,10 @@
 "app/main.js": [
 2645,
 "d864e951da0072d1918ac4dd6cfacd61d7f83f640c18d07d8ac65b6ba34346ea"
+],
+"app/modelos/abuelo.glb": [
+1448600,
+"46404e7ec0b32fb8c18a2b83d063bfc4ecbf9eb54c11b6dc2fde2c1f36a695cd"
 ],
 "app/modelos/accesorios.glb": [
 934236,
@@ -368,6 +1468,10 @@
 2371228,
 "b87d08756e00c60e79f0efa0e0934bd04d7b9b8316358edf467f6b3ed3cb5310"
 ],
+"app/modelos/personaje.glb": [
+1829200,
+"20e09df1ec46f190e0e37fea055851aedde0a96599110478bd51837f98686c17"
+],
 "app/modelos/publico.glb": [
 322892,
 "edfabe5cc4dc043260e681ca473953071573187ac84951300d16b2239a1a28c1"
@@ -414,7 +1518,7 @@
 ],
 "app/package.json": [
 104,
-"dac51faf08a35266db3b5e04bf3f15ce6ba6ff999e053cccdee7468439f6b32d"
+"39f862034456c2e5b79024a36d8e47aa14f0d512f525f83edaabc3f07d263e6c"
 ],
 "app/preload.js": [
 490,
