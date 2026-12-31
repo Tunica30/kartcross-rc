@@ -39,9 +39,9 @@ const CLASES = [
   { id: 'rally', nombre: 'Rally 4x4', corto: 'Rally 4x4', detalle: 'Tracción en las cuatro: el más firme, corre y perdona', pre: 'rally_', motor: 'rally', ruedas: rds(.74, .38, .95, .27, .74, .38, -.85), lejos: 1.02, masa: 1.1, radio: .88, cam: [1.06, .60, .86], caja: [1.05, 1.6, 1.6], antena: null, techo: 1.29, faros: [.56, .56, 1.3], llanta: '#e8e2cf',
     fis: { ejeDel: .95, ejeTra: .85, medioAncho: .74, inercia: 1.12, pesoDel: .52, alto: .30, mu: .97, empuje: 24, velMax: 31.5, picoY: .14, resbala: .82, trompa: 1.13, trac4: .33, centro: 3, hunde: 1.15, despeje: .09, balanceo: .7, dureza: 1.4 } },
   { id: 'buggy', nombre: 'Buggy 4x4', detalle: 'Liviano y nervioso: el más rápido y el que mejor salta', pre: 'buggy_', motor: 'buggy', ruedas: rds(.88, .43, 1.06, .34, .88, .43, -.96, .36), lejos: 1.02, masa: .85, radio: .92, cam: [1.26, -.02, .8], caja: [1.2, 1.55, 1.6], antena: [-.13, .8, -.3], techo: 1.14, faros: [.13, .60, 1.25], llanta: '#f2f28a',
-    fis: { ejeDel: 1.06, ejeTra: .96, medioAncho: .88, inercia: 1.02, pesoDel: .47, alto: .27, mu: .95, empuje: 27, velMax: 32, freno: 25, masaRueda: .14, trompa: 1.20, trac4: .28, centro: 2, hunde: .95, despeje: .13, balanceo: .9, dureza: 1.1 } },
+    fis: { ejeDel: 1.06, ejeTra: .96, medioAncho: .88, inercia: 1.02, pesoDel: .47, alto: .27, mu: .95, empuje: 27, velMax: 32, freno: 25, masaRueda: .14, trompa: 1.20, trac4: .28, centro: 2, salta: 1.2, hunde: .95, despeje: .13, balanceo: .9, dureza: 1.1 } },
   { id: 'truggy', nombre: 'Truggy', detalle: 'Mezcla de buggy y monster: aguanta barro, saltos y piedras sin perder velocidad', pre: 'truggy_', motor: 'buggy', ruedas: rds(.96, .52, 1.10, .42, .96, .52, -1.02), lejos: 1.12, masa: 1.05, radio: .98, cam: [1.46, 0, .8], caja: [1.3, 1.75, 1.75], antena: [-.2, .95, -.3], techo: 1.35, faros: [.24, .74, 1.4], llanta: '#f4f4f0',
-    fis: { ejeDel: 1.10, ejeTra: 1.02, medioAncho: .96, inercia: 1.14, pesoDel: .48, alto: .34, mu: .94, empuje: 26, velMax: 30.5, freno: 24, masaRueda: .2, trompa: 1.20, trac4: .32, centro: 2.2, hunde: .62, despeje: .2, balanceo: 1.15, dureza: .9 } },
+    fis: { ejeDel: 1.10, ejeTra: 1.02, medioAncho: .96, inercia: 1.14, pesoDel: .48, alto: .34, mu: .94, empuje: 26, velMax: 30.5, freno: 24, masaRueda: .2, trompa: 1.20, trac4: .32, centro: 2.2, salta: 1.16, hunde: .62, despeje: .2, balanceo: 1.15, dureza: .9 } },
   { id: 'camion', nombre: 'Camión de carreras', corto: 'Camión', detalle: 'Pesado y con mucha fuerza: cuesta frenarlo, pero el que lo choca pierde', pre: 'camion_', motor: 'monster', ruedas: rds(.86, .50, 1.05, .36, .86, .50, -.95, .52), lejos: 1.3, masa: 2.6, radio: 1.0, cam: [1.86, 0, 1.12], caja: [1.2, 2.4, 1.8], antena: null, techo: 2.1, faros: [.62, .53, 1.7], llanta: '#e4e6ea',
     fis: { ejeDel: 1.05, ejeTra: .95, medioAncho: .86, inercia: 1.5, pesoDel: .54, alto: .46, mu: .92, empuje: 23, velMax: 28.5, freno: 19, masaRueda: .32, dobla: .58, trompa: 1.22, trac4: .22, centro: 2, hunde: .85, despeje: .2, balanceo: 1.5, dureza: .8 } },
   { id: 'drift', nombre: 'Auto de drift', corto: 'Drift', detalle: 'Gomas lisas y mucha dirección: se cruza enseguida y se sostiene cruzado', pre: 'drift_', motor: 'rally', ruedas: rds(.78, .35, 1.02, .27, .78, .35, -.92, .31), lejos: 1.04, masa: 1, radio: .9, cam: [.93, .55, .78], caja: [1.05, 1.4, 1.65], antena: null, techo: 1.15, faros: [.5, .44, 1.5], llanta: '#d9b64a',
@@ -65,10 +65,31 @@ class Auto {
     this.dibujar(0);
   }
   volver() { // la mano que levanta el autito y lo vuelve a poner
+    if (!this.humano) { const t = Math.abs(this.s - (this.reS ?? -99)) < 12; this.reK = t ? (this.reK || 0) + 1 : 0; this.reS = this.s; this.s += this.reK * 6; } // si se traba siempre en el mismo lugar, lo dejan más adelante
+    this.tum = null; this.tumA = 0; this.cab = this.rol = 0;
     const m = this.maxS, v = this.vuelta, p = this.pista.rescate ? this.pista.rescate(this) : this.enA ? this.pista.atajo.punto(this.kA || 0) : this.pista.punto(this.s, clamp(this.lat, -2, 2));
     Object.assign(this, { x: p.x, z: p.z, ang: p.ang, vx: 0, vz: 0, vy: 0, w: 0, giraT: 0, giraD: 0, cava: 0, hoyo: 0, empantanado: 0, y: this.pista.altura(p.x, p.z) + 1.4, trabado: 0, maxS: m, vuelta: v });
   }
+  bordes(dt, facil) {
+    // Borde de la pista: caño de drenaje, rebota y raspa. En el mundo abierto no hay borde: piedras, árboles y agua honda
+    if (this.pista.abierto) this.pista.limites(this, dt); else if (this.pista.def.cancha) limitesCancha(this);
+    if (!this.pista.abierto || !this.humano) { const u = this.pista.situar ? this.pista.situar(this) : this.pista.ubicar(this.x, this.z, this.idx), n = u.p, LM = u.lim || LIM; this.kA = u.k; if (this.pista.subeBaja) this.pista.subeBaja.paso(this, dt);
+    this.idx = u.i; this.s = u.s; this.lat = u.lat; this.maxS = Math.max(this.maxS, this.s);
+    if (Math.abs(u.lat) > LM && !this.pista.abierto && !this.pista.def.cancha) {
+      const sg = Math.sign(u.lat), nx = n.tz * sg, nz = -n.tx * sg, ex = Math.abs(u.lat) - LM;
+      this.x -= nx * ex; this.z -= nz * ex; this.lat = sg * LM;
+      const vn = this.vx * nx + this.vz * nz;
+      if (vn > 0) {
+        const m = Golpe.medidas(this), s = Math.sin(this.ang), c = Math.cos(this.ang), la = nx * c - nz * s, ad = nx * s + nz * c, lx = clamp(la * 6, -1, 1) * m.hw, lz = clamp(ad * 6, -1, 1) * m.hl, k = vn > 6 ? 1 : .25; // de refilón no lo hace girar
+        Golpe.contra(this, nx, nz, (lx * c + lz * s) * k, (lz * c - lx * s) * k, .2);
+        if (vn > 2.5) this.sp.vr += sg * Math.min(vn, 8) * 0.25;
+      }
+      const dif = envolver(n.ang - this.ang);
+      if (Math.abs(dif) < 1.7) this.ang += dif * (facil ? 4 : 2.2) * dt;
+    } }
+  }
   paso(dt, correr) {
+    if (this.tum) { Golpe.paso(this, dt); this.zona = this.pista.zonaEn(this.s, this); this.bordes(dt, false); return; }
     const F = this.F, c = this.ctl, sn = Math.sin(this.ang), cs = Math.cos(this.ang);
     let vf = this.vx * sn + this.vz * cs, vl = this.vx * cs - this.vz * sn; // adelante / izquierda
     const vf0 = vf, vl0 = vl, ayuda = this.ayuda || 1, est = this.estab == null ? 1 : this.estab, facil = this.humano && !!this.facil;
@@ -123,7 +144,7 @@ class Auto {
         const N = Math.max(.02 * G, (del ? G * F.pesoDel - tl : G * (1 - F.pesoDel) + tl) / 2 + (izq ? -tt : tt) * (del ? .56 : .44));
         // El barro tapa los tacos: menos agarre cuanto más se hunde. El agua levanta la goma a alta velocidad
         const h = pisa ? pisa.h[i] * F.hunde * (facil ? FACIL.barro : 1) : 0, kS = !h ? 1 : barro ? lerp(1, .47, suave(0, .2, h)) : lerp(1, .6, suave(0, .3, h) * suave(4, 20, av));
-        const cap = mu0 * kS * N * (del ? F.trompa : facil ? FACIL.cola * (1 - .3 * Math.min(1, tira * 1.3)) : 1) * (rot ? 1 - .42 * rot[i] : 1) * (1.07 - .07 * N * 4 / G); // una rueda muy cargada rinde algo menos
+        const cap = mu0 * kS * N * (del ? F.trompa : facil ? FACIL.cola * (1 - .3 * Math.min(1, tira * 1.3)) : 1) * (rot ? 1 - .42 * rot[i] : 1) * (this.dibG ? this.dibG[i] : 1) * (1.07 - .07 * N * 4 / G); // una rueda muy cargada rinde algo menos
         const ro_ = rot ? rot[i] : 0; const wx = vf - this.w * l, wy = vl + this.w * f; let ax, ay;
         if (del) { ax = wx * cD + wy * sD; ay = wy * cD - wx * sD; } else { ax = wx; ay = wy; }
         const ref = Math.max(Math.abs(ax), v0); let sx = 0; const sy = -ay / ref / F.picoY;
@@ -199,36 +220,23 @@ class Auto {
     this.ang += this.w * dt;
     this.x += this.vx * dt; this.z += this.vz * dt;
 
-    // Borde de la pista: caño de drenaje, rebota y raspa. En el mundo abierto no hay borde: piedras, árboles y agua honda
-    if (this.pista.abierto) this.pista.limites(this, dt); else if (this.pista.def.cancha) limitesCancha(this);
-    if (!this.pista.abierto || !this.humano) { const u = this.pista.situar ? this.pista.situar(this) : this.pista.ubicar(this.x, this.z, this.idx), n = u.p, LM = u.lim || LIM; this.kA = u.k; if (this.pista.subeBaja) this.pista.subeBaja.paso(this, dt);
-    this.idx = u.i; this.s = u.s; this.lat = u.lat; this.maxS = Math.max(this.maxS, this.s);
-    if (Math.abs(u.lat) > LM && !this.pista.abierto && !this.pista.def.cancha) {
-      const sg = Math.sign(u.lat), nx = n.tz * sg, nz = -n.tx * sg, ex = Math.abs(u.lat) - LM;
-      this.x -= nx * ex; this.z -= nz * ex; this.lat = sg * LM;
-      const vn = this.vx * nx + this.vz * nz;
-      if (vn > 0) {
-        this.vx -= nx * vn * 1.35; this.vz -= nz * vn * 1.35;
-        const roce = 1 - Math.min(0.35, vn * 0.018) * (facil ? .45 : 1); this.vx *= roce; this.vz *= roce;
-        if (vn > 2.5) { if (vn > this.golpe) { this.gx = nx; this.gz = nz; } this.golpe = Math.max(this.golpe, vn); this.sp.vr += sg * vn * 0.25; }
-      }
-      const dif = envolver(n.ang - this.ang);
-      if (Math.abs(dif) < 1.7) this.ang += dif * (facil ? 4 : 2.2) * dt;
-    } }
-
+    this.bordes(dt, facil);
     // Vertical: sigue el piso y despega cuando el piso cae más rápido que la gravedad
     const AL = this.AL = (x, z) => this.pista.altura(x, z) + (this.zona ? this.zona.apoyo(x, z) : 0) - this.hundV;
     const g = AL(this.x, this.z), e = 0.35;
     const gx = (AL(this.x + e, this.z) - AL(this.x - e, this.z)) / (2 * e), gz = (AL(this.x, this.z + e) - AL(this.x, this.z - e)) / (2 * e);
-    const vs = gx * this.vx + gz * this.vz; if (this.pista.abierto) (this.cuesta ||= [0, 0]), this.cuesta[0] = gx, this.cuesta[1] = gz;
+    let vs = gx * this.vx + gz * this.vz; if (this.pista.abierto) (this.cuesta ||= [0, 0]), this.cuesta[0] = gx, this.cuesta[1] = gz;
     // El piso que sube carga las ruedas y el que cae las alivia
     this.carga = lerp(this.carga, pegado ? clamp(1 + (vs - this.vsA) / dt / F.gravedad * F.bache, .25, 1.8) : 1, Math.min(1, 18 * dt)); this.vsA = vs;
-    this.vy -= F.gravedad * dt; this.y += this.vy * dt;
+    const vyA = this.vy; this.vy -= F.gravedad * (this.piso ? 1 : .8) * dt; this.y += this.vy * dt;
     if (this.y <= g) {
       const imp = vs - this.vy; this.y = g;
       if (!this.piso && this.aire > 0.12) { this.aterriza = Math.max(this.aterriza, imp); this.sp.vy -= Math.min(5, imp * 0.45); }
-      this.vy = vs + (imp > 6 && this.aire > 0.1 ? imp * 0.16 : 0); this.piso = true; this.aire = 0;
-    } else { this.piso = this.y - g < 0.05; this.aire = this.piso ? 0 : this.aire + dt; }
+      // el piso empuja en su propia dirección: una loma tendida te lanza, una barranca te frena
+      if (this.pista.abierto && vs > vyA && Math.hypot(gx, gz) > .12) { const k = (vs - vyA) / (1 + gx * gx + gz * gz); this.vx -= gx * k; this.vz -= gz * k; vs = gx * this.vx + gz * this.vz; }
+      this.vy = Math.max(vs, Math.min(this.vy, vyA) * (this.humano || !this.pista.abierto ? 1 : .5)) + (imp > 6 && this.aire > 0.1 ? imp * 0.16 : 0); this.piso = true; this.aire = 0;
+    } else { if (this.piso && this.vy > 3.2 && this.y - g >= .07) this.vy *= F.salta || 1.08; // la suspensión se estira y empuja en el labio de la rampa
+      this.piso = this.y - g < 0.07 && this.vy - vs < 2.4; this.aire = this.piso ? 0 : this.aire + dt; }
 
     const S = this.sp, res = (k, v, obj, rig, am) => { S[v] += ((obj - S[k]) * rig - S[v] * am) * dt; S[k] += S[v] * dt; };
     const af = clamp(this.acel, -40, 40), al = this.w * vf;
@@ -242,11 +250,12 @@ class Auto {
     if (this.y - g < 0.15) {
       const p = Math.atan2(alt(-sn * F.ejeTra, -cs * F.ejeTra) - alt(sn * F.ejeDel, cs * F.ejeDel), F.ejeDel + F.ejeTra), r = Math.atan2(alt(cs * F.medioAncho, -sn * F.medioAncho) - alt(-cs * F.medioAncho, sn * F.medioAncho), 2 * F.medioAncho);
       this.cab += (clamp(p, -.95, .95) - this.cab) * Math.min(1, 22 * dt); this.rol += (clamp(r, -.8, .8) - this.rol) * Math.min(1, 22 * dt);
-    } else { this.cab += (clamp(-this.vy * 0.022, -0.35, 0.35) - this.cab) * Math.min(1, 3 * dt); this.rol *= 1 - dt; }
+    } else { // en el aire: la trompa acompaña la caída, y con el gas o el freno la subís o la bajás
+      const vh = Math.max(6, Math.hypot(this.vx, this.vz)); this.cab += (clamp(-Math.atan2(this.vy, vh) * .75 - (c.gas - c.freno) * .10, -.5, .5) - this.cab) * Math.min(1, 2.6 * dt); this.rol *= 1 - 1.4 * dt; }
   }
   dibujar(dt) {
     const m = this.modelo, S = this.sp, enAire = !this.piso && this.aire > 0.05 || !!this.tumA;
-    m.grupo.position.set(this.x, this.y, this.z); m.grupo.rotation.set(this.cab, this.ang, this.rol, 'YXZ'); if (this.tumA) Choque.girar(this, m.grupo);
+    m.grupo.position.set(this.x, this.y, this.z); m.grupo.rotation.set(this.cab, this.ang, this.rol, 'YXZ'); if (this.tumA) Golpe.poner(this, m.grupo);
     m.chasis.position.y = S.y + (enAire ? 0.07 : 0); m.chasis.rotation.set(S.p, 0, S.r);
     if (m.antena) m.antena.rotation.set(clamp(S.a, -.7, .7), 0, clamp(S.b, -.7, .7));
     this.giroR += ((this.delta || 0) - this.giroR) * Math.min(1, 30 * dt);
@@ -305,11 +314,11 @@ function chocarAutos(autos) {
       const sep = a.clase.radio + b.clase.radio, pa = b.clase.masa / (a.clase.masa + b.clase.masa) * 2, pb = 2 - pa; if (d >= sep) continue;
       dx /= d; dz /= d; const m = (sep - d) / 2;
       a.x -= dx * m * pa; a.z -= dz * m * pa; b.x += dx * m * pb; b.z += dz * m * pb;
-      const vr = (a.vx - b.vx) * dx + (a.vz - b.vz) * dz;
+      const R = a.clase.radio, qx = a.x + ax + dx * R, qz = a.z + az + dz * R, r1x = qx - a.x, r1z = qz - a.z, r2x = qx - b.x, r2z = qz - b.z, vr = (a.vx + a.w * r1z - b.vx - b.w * r2z) * dx + (a.vz - a.w * r1x - b.vz + b.w * r2x) * dz;
       if (vr > 0) {
-        const k = vr * 0.62; a.vx -= dx * k * pa; a.vz -= dz * k * pa; b.vx += dx * k * pb; b.vz += dz * k * pb;
-        a.w += clamp((az * dx - ax * dz) * vr * -0.12, -1, 1); b.w += clamp((bz * dx - bx * dz) * vr * 0.12, -1, 1);
-        if (vr > 2) { if (vr > a.golpe) { a.gx = dx; a.gz = dz; } if (vr > b.golpe) { b.gx = -dx; b.gz = -dz; } a.golpe = Math.max(a.golpe, vr); b.golpe = Math.max(b.golpe, vr); if (vr > 2.6) { const va = a.vx * dx + a.vz * dz, vb = -(b.vx * dx + b.vz * dz), [q, w] = va > vb ? [a, b] : [b, a]; if (w.per && !w.humano && Math.random() < w.per.rencor * Math.min(1, vr / 5)) w.rencor = { o: q, t: 9, nuevo: true }; } }
+        const Ma = a.clase.masa, Mb = b.clase.masa, Ia = Golpe.medidas(a).iy * Ma, Ib = Golpe.medidas(b).iy * Mb, ba = r1z * dx - r1x * dz, bb = r2z * dx - r2x * dz, j = 1.18 * vr / (1 / Ma + 1 / Mb + ba * ba / Ia + bb * bb / Ib), alto = (a.ruedas[0][3] + b.ruedas[0][3]) / 2 + .14, k = vr > 5 ? 1 : .35; // los toquecitos no cruzan a nadie
+        Golpe.empuje(a, -dx * j / Ma, -dz * j / Ma, r1x * k, r1z * k, alto, vr); Golpe.empuje(b, dx * j / Mb, dz * j / Mb, r2x * k, r2z * k, alto, vr);
+        if (vr > 2) { if (vr > 2.6) { const va = a.vx * dx + a.vz * dz, vb = -(b.vx * dx + b.vz * dz), [q, w] = va > vb ? [a, b] : [b, a]; if (w.per && !w.humano && Math.random() < w.per.rencor * Math.min(1, vr / 5)) w.rencor = { o: q, t: 9, nuevo: true }; } }
       }
     }
   }

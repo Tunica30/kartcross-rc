@@ -67,7 +67,7 @@ class Cinta {
     const q = clamp(t, 0, this.dura) * this.CAD, i = Math.min(Math.max(0, this.L - 2), Math.floor(q)), f = clamp(q - i, 0, 1), F = k => [this.tr[Math.floor(k / this.TR)], (k % this.TR) * this.n * this.K], [A, a0] = F(i), [B, b0] = F(Math.min(this.L - 1, i + 1)), nc = CINTA.length;
     autos.forEach((a, n) => {
       const p = a0 + n * this.K, r = b0 + n * this.K, salto = Math.hypot(A[p] - B[r], A[p + 2] - B[r + 2]) > 4 ? 1 : 0; // lo levantaron: no se interpola
-      CINTA.forEach((c, k) => { const u = A[p + k], v = B[r + k]; a[c] = salto ? (f < .5 ? u : v) : c === 'tumA' && Math.abs(v - u) > 3 ? v : c === 'ang' ? u + envolver(v - u) * f : u + (v - u) * f; });
+      CINTA.forEach((c, k) => { const u = A[p + k], v = B[r + k]; a[c] = salto ? (f < .5 ? u : v) : c === 'tumA' && Math.abs(v - u) > 3 ? v : c === 'ang' || c === 'rol' ? u + envolver(v - u) * f : u + (v - u) * f; });
       a.sp.y = A[p + nc]; a.sp.p = A[p + nc + 1]; a.sp.r = A[p + nc + 2]; a.medio = ['', 'barro', 'agua'][A[p + nc + 3]]; a.ctl.gas = A[p + nc + 4]; a.ctl.freno = A[p + nc + 5]; a.ctl.mano = 0; a.modelo.uSucio.value = A[p + nc + 6]; a.piso = a.aire < .05; a.zona = pista.zonaEn(a.s); a.golpe = a.aterriza = 0;
     });
   }

@@ -23,25 +23,20 @@ const Choque = {
     const f = a.golpe, gx = a.gx || 0, gz = a.gz || 0; if (estado === 'largada' || !(gx || gz)) return; const n = autos.indexOf(a), t = cinta ? cinta.t : 0;
     if (op.roturas && f > 4) { const q = Abolla.de(a, f, gx, gz); this.marca(a, q); cinta?.ev.push({ t, a: n, ab: q }); }
     if (cerca && f > 7) this.restos(a, f, gx, gz);
-    const la = gx * Math.cos(a.ang) - gz * Math.sin(a.ang); if (f > 12 && !(op.vuelcos === 1) && !a.tum && !a.fin && (Math.abs(la) > .3 || f > 17) && reloj - (a.tumU ?? -99) > 12 && a.medio !== 'agua' && !loco) this.volcar(a, f, la);
-    else if (a === yo && f > 11) this.lento(.7);
+    if (a === yo && f > 13) this.lento(.7);
   },
   marca(a, q) { Abolla.sumar(a.modelo, q); if (AV.on && a === yo) autoSel().ab = a.modelo.ab; },
   restos(a, f, gx, gz) { const P = mundo.part, x = a.x + gx * 1.1, z = a.z + gz * 1.1, y = a.y + .55, J = k => (Math.random() - .5) * k, v = this.cV ||= new THREE.Color('#cfe8ef'), p = this.cP ||= new THREE.Color(); p.set(a.d.a); for (let i = Math.min(16, f * .8); i > 0; i--) P.terron(x + J(.4), y + J(.4), z + J(.4), a.vx * .5 - gx * 2 + J(6), 2 + Math.random() * 5, a.vz * .5 - gz * 2 + J(6), .22 + Math.random() * .35, i % 2 ? v : p, false); P.chispas(x, y, z, Math.min(50, f * 3), a.vx * .6, a.vz * .6); },
   lento(d) { if (op.lenta === 1 || this.espera > 0) return; this.lenta = d; this.espera = 9; },
   // el tiempo se estira un instante y vuelve solo; d es tiempo real
   tiempo(d) { this.espera -= d; if (this.lenta <= 0 || estado !== 'carrera') { this.lenta = 0; this.zoom *= Math.exp(-4 * d); return d; } this.lenta -= d; const k = lerp(.24, 1, suave(.3, 0, this.lenta)); this.zoom += (1 - this.zoom) * Math.min(1, 6 * d); return d * k; },
-  volcar(a, f, la) {
-    const n = f > 21 ? 2 : 1; a.tum = { t: 0, d: .30 + n * .72, n, s: la > 0 ? 1 : -1, q: 0 }; a.vy = Math.max(a.vy, 4.5 + f * .12); a.tumU = reloj; if (a === yo) { this.lento(1.1); cartel('¡Vuelco!', 1.6, 'aviso'); }
-  },
-  // en cada paso de la física: mientras da tumbos no responde
-  frenar(a, dt) { if (!a.tum) return; Object.assign(a.ctl, { gas: 0, freno: 0, giro: 0, mano: 0, turbo: false }); const k = Math.exp(-1.1 * dt); a.vx *= k; a.vz *= k; a.w *= Math.exp(-3 * dt); },
+  // mientras el auto está suelto no responde
+  frenar(a) { if (a.tum) Object.assign(a.ctl, { gas: 0, freno: 0, giro: 0, mano: 0, turbo: false }); },
+  // lo que se ve y se oye cuando rueda por el piso; el movimiento lo hace golpes.js
   paso(a, dt, cerca) {
-    const T = a.tum; if (!T) return; T.t += dt; const u = Math.min(1, T.t / T.d), e = 1 - (1 - u) ** 1.7; a.tumA = T.s * e * T.n * Math.PI * 2; const q = Math.floor(e * T.n * 4 + .5);
-    if (q > T.q) { T.q = q; if (q % 4) { const sx = Math.cos(a.ang) * -T.s * .8, sz = Math.sin(a.ang) * T.s * .8; mundo.estallar(a.x + sx, a.y, a.z + sz, 9, 4); mundo.part.chispas(a.x + sx, a.y + .2, a.z + sz, 18, a.vx, a.vz); if (cerca) Sonido.golpe((9 - q) * cerca, q % 2 === 0); if (a === yo) sacude = Math.max(sacude, 2.4); if (op.roturas && q % 4 === 2) { const c = Abolla.techo(a, T.s); this.marca(a, c); cinta?.ev.push({ t: cinta.t, a: autos.indexOf(a), ab: c }); } } }
-    if (u >= 1) { a.tum = null; a.tumA = 0; a.vy = Math.min(a.vy, 0); if (cerca) Sonido.golpe(5 * cerca, true); if (a === yo) Est.suma?.('vuelcos'); }
+    const T = a.tum; if (!T) { if (a.tumU === 1) { a.tumU = 0; if (a === yo) Est.suma?.('vuelcos'); } return; } if (T.dado === 1) { T.dado = 2; if (a === yo) { this.lento(1.1); cartel('¡Vuelco!', 1.6, 'aviso'); } }
+    T.son = (T.son || 0) - dt; const v = Math.hypot(a.vx, a.vz); if (T.fue > 2.5 && T.son <= 0) { T.son = .13; mundo.estallar(a.x, a.y, a.z, 7, 4); mundo.part.chispas(a.x, a.y + .25, a.z, Math.min(30, T.fue * 3), a.vx, a.vz); if (cerca) Sonido.golpe(Math.min(9, T.fue) * cerca, false); if (a === yo) sacude = Math.max(sacude, Math.min(2.6, T.fue * .3)); if (op.roturas && Math.abs(a.rol) > 1.9 && T.fue > 4) { const c = Abolla.techo(a, a.rol > 0 ? 1 : -1); this.marca(a, c); cinta?.ev.push({ t: cinta.t, a: autos.indexOf(a), ab: c }); } }
+    T.fue = 0; if (T.toca && Math.abs(a.rol) > 1.2 && v > 4 && Math.random() < dt * 30) mundo.part.chispas(a.x, a.y + .1, a.z, 5, a.vx * .7, a.vz * .7);
   },
-  // gira la figura alrededor del centro del auto, apoyada siempre en el piso
-  girar(a, m) { const A = a.tumA, s = Math.sin(A), c = Math.cos(A), h = .5, W = a.clase.caja[0] * .8, H = a.clase.techo || 1.2, sube = h - c * h + Math.abs(s) * Math.max(0, W - h) + Math.max(0, -c) * Math.max(0, H - 2 * h); m.rotation.z += A; m.position.x += Math.cos(a.ang) * s * h; m.position.z -= Math.sin(a.ang) * s * h; m.position.y += sube; },
   limpiar() { this.lenta = this.zoom = 0; for (const a of autos) { a.tum = null; a.tumA = 0; a.tumU = null; } }
 };

@@ -33,7 +33,7 @@ const Sueltos = {
   // paredes, árboles y piedras de alrededor
   fijos(foco) {
     if (!pista.fijos) return; const J = this.J, ci = Math.floor(foco.x / 16), cj = Math.floor(foco.z / 16); if (this.ci === ci && this.cj === cj && this.cel.size) return; this.ci = ci; this.cj = cj; const va = new Set();
-    for (let i = ci - 3; i <= ci + 3; i++) for (let j = cj - 3; j <= cj + 3; j++) { const k = i * 1000 + j; va.add(k); if (this.cel.has(k)) continue; const l = []; for (const f of pista.fijos.get(k) || []) { const y = pista.altura(f.x, f.z), al = Math.max(.4, Math.min(12, f.y - y + .4)); l.push(this.cuerpo(new J.CylinderShape(al / 2, f.r, .03), f.x, y - .4 + al / 2, f.z, { x: 0, y: 0, z: 0, w: 1 }, J.EMotionType_Static, 0, { f: .5 })); } this.cel.set(k, l); }
+    for (let i = ci - 3; i <= ci + 3; i++) for (let j = cj - 3; j <= cj + 3; j++) { const k = i * 1000 + j; va.add(k); if (this.cel.has(k)) continue; const l = []; for (const f of pista.fijos.get(k) || []) { if (f.roto) continue; const y = pista.altura(f.x, f.z), al = Math.max(.4, Math.min(12, f.y - y + .4)); l.push(this.cuerpo(new J.CylinderShape(al / 2, f.r, .03), f.x, y - .4 + al / 2, f.z, { x: 0, y: 0, z: 0, w: 1 }, J.EMotionType_Static, 0, { f: .5 })); } this.cel.set(k, l); }
     for (const [k, l] of this.cel) if (!va.has(k)) { for (const b of l) this.quita(b); this.cel.delete(k); }
   },
   auto(clave, x, y, z, q, m, dt, ve) {

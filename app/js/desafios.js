@@ -2,7 +2,7 @@
 const coma = (n, d = 1) => n.toFixed(d).replace('.', ',');
 const DESAFIOS = [
   { id: 'derrape', nombre: 'Derrapes', pista: 'colorada', texto: 'Un minuto en Tierra colorada. Sumás puntos mientras el auto va cruzado, y se multiplican si no cortás el derrape. Un golpe fuerte te hace perder lo que venías juntando.', veh: 'drift', metas: [8000, 22000, 40000], mas: true, fmt: v => `${Math.round(v).toLocaleString('es-AR')} puntos` },
-  { id: 'salto', nombre: 'Salto más largo', pista: 'campo', texto: 'Tres intentos en la rampa más alta del mundo abierto, con un solo tanque de turbo en cada uno: elegí bien cuándo usarlo. Vale el mejor.', veh: 'buggy', metas: [4, 4.8, 5.4], mas: true, fmt: v => `${coma(v)} metros` },
+  { id: 'salto', nombre: 'Salto más largo', pista: 'campo', texto: 'Tres intentos en la rampa más alta del mundo abierto, con un solo tanque de turbo en cada uno: elegí bien cuándo usarlo. Vale el mejor.', veh: 'buggy', metas: [4.6, 5.8, 6.8], mas: true, fmt: v => `${coma(v)} metros` },
   { id: 'barro', nombre: 'Escape del barro', pista: 'campo', texto: 'Arrancás hundido en lo más hondo del pantano y tenés que pasar por los cinco barriales, siguiendo la flecha. Sin turbo.', veh: 'kart', metas: [27, 22, 18.5], mas: false, fmt: v => `${coma(v)} segundos` }
 ];
 const MEDALLAS = ['bronce', 'plata', 'oro'], RAMPA_D = 4, BARRO_D = [4, 3, 2, 1, 0];
