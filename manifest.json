@@ -1,8 +1,8 @@
 {
-"version": "1.4.1",
-"ref": "3d3fd6ab53be6900b13dcdf54a6cf9e2086fb154",
+"version": "1.4.2",
+"ref": "f1e535041530de7a614cea84169ca667b72dfe70",
 "electron": "45.8.3",
-"notas": "el juego ya no tiene voz: los avisos salen en carteles y la m\u00fasica queda como estaba",
+"notas": "edificios, casas y negocios nuevos, una gu\u00eda de luz sobre el camino en lugar de las flechas, y un mundo abierto m\u00e1s liviano para tu placa",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -33,24 +33,28 @@
 "87bea23eaaaeb69ed2a687734cdb54e8dd37f9abd02b19501d744a20e154e77a"
 ],
 "app/index.html": [
-41721,
-"c83b9fed61f8f5db2ec7206dcac1049377e65e99035a00ba55ab3664933a93b4"
+41757,
+"268c4dc53cd9a823c1277d29c690a29f59b06165d6c36ae523629629a63ae672"
 ],
 "app/js/auto.js": [
 34442,
 "296a30e9f5f9a0f9daebfe65cbf59141157dfaf9ee0cf404c0108f487fd0e758"
 ],
 "app/js/aventura.js": [
-47999,
-"7e983900a209fdc3f43e16e11eb6160278d7bc4e30b0c92e9b017a84d51b35de"
+50066,
+"46c5ab0b293b207f772a9d5dd19144badf931b2822b088863736649f46d3eea8"
+],
+"app/js/bosque.js": [
+9270,
+"0669095f0a4fec8f0a8b340db5b5f1926dc1c75c4793044336dc964b51a38a03"
 ],
 "app/js/boxes.js": [
 2429,
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-45842,
-"843753f64aef18d84cea651fb8f16898a05031e470b396310143e4cf7fef9473"
+47245,
+"0e1ca1dfa850f3c38077844cfd650ae78f2e3a7dac4717b3bf2f567fe8859099"
 ],
 "app/js/choques.js": [
 6231,
@@ -61,8 +65,8 @@
 "f9d4d2a58ccde76da9634b06a76e7e77dc8d4450e33d8cd7f44112996ab36d44"
 ],
 "app/js/ciudad.js": [
-11403,
-"d1d009cc2768a18da4df7f36a0efc79644c29459fed537b57c8e915bc7c6a0a9"
+11663,
+"b929c823a490a7c308a17393076b59b919785b417053b6a05e35b345b298baaa"
 ],
 "app/js/desafios.js": [
 4463,
@@ -89,8 +93,8 @@
 "6554af951beb300aef2585e54217520cc6074ea95f29502c7746c41c4585b117"
 ],
 "app/js/juego.js": [
-93073,
-"a58ee93efb325316579c35bd25836804a9697b3455c5aa34e3bfed5fc6838d40"
+94158,
+"8154a5bbbf4c67a82d8946d2919fe19880a484c3200108ec134a7818d285201a"
 ],
 "app/js/locos.js": [
 11958,
@@ -109,32 +113,32 @@
 "001f030296a0b0a4b8caf1126bc2a3b1dc653e7cd1b5881b1a9e3ee0d91cbf03"
 ],
 "app/js/mundo.js": [
-46891,
-"0b3a250db248897a702c3961ca4b7c9c8c4c17890e7fcb7126b178a747cd2e84"
+48192,
+"80248fe478e4ab171a0de8d3bdcb9b3a762a6995f30f7f8f8c2f22dc83a1df6c"
 ],
 "app/js/noche.js": [
 7470,
 "fbacd7fda2d6467778cba91a5e216e4e08adc0881b37f54ac70bea47c0f2bbda"
 ],
 "app/js/particulas.js": [
-12831,
-"ca34451015ecdd7a02256ad5c01721b4d9395ab57c79432443b7421768165f2c"
+12998,
+"a1442a0712e905a8ff0f037062928557d09914054416a068f5c34401d3263872"
 ],
 "app/js/pista.js": [
 17707,
 "384c56cd91dbdf38d66057dfb9b3e92dad93a8462166d3a052c6010f4208754f"
 ],
 "app/js/post.js": [
-13419,
-"2f4752b3a022081fcac83d3d4375d2af1caf9a9e28c4b29d78871faa00b9aedc"
+13694,
+"97e4f558f64aa552fdf1578b93398e6fabf35823b286f4124dca4b2cc14563bd"
 ],
 "app/js/progreso.js": [
 10165,
 "874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
 ],
 "app/js/recursos.js": [
-25660,
-"33e24a45fb5836b5789fb44a560848e088d5d7891a3f4bd2636c4d66c217d2b2"
+32248,
+"91d5c6acd4e97f41fbef70094019999cdeea92a88f5ffe1c34c4f4807c99ed5d"
 ],
 "app/js/sonido.js": [
 9699,
@@ -157,8 +161,8 @@
 "a975d9144adc1b602a912380a2b1818901a268f2ecca536ab6d57b7e7f5362a2"
 ],
 "app/js/version.js": [
-253,
-"5429c278346fb19a43d643309dd5e3acd2dcae2ddace7dc028f17b89c58dcfef"
+307,
+"60047bf13f9701b800860ed430566d9ce2c3264aae1db87a74612605d2ec5bde"
 ],
 "app/js/vivas.js": [
 14372,
@@ -227,6 +231,10 @@
 "app/modelos/drift.glb": [
 2145764,
 "e79b6dcbf07f5a57114b7aaf87dedf3e7fb0df0e82fb33fd9a89681a29f92e83"
+],
+"app/modelos/edificios.glb": [
+11756292,
+"c0d2064e70a4f0f94741e7f7c607aad9e43e0cca12ae6d75b7fb4fae6dc1b38b"
 ],
 "app/modelos/gaviota.glb": [
 2492260,
@@ -306,7 +314,7 @@
 ],
 "app/package.json": [
 104,
-"aa8f96d618212f150608d70d43bda12f8f855328ae80fdf2324fa5c8272d9707"
+"e41ef38d6be087c80c506dc346b9163625a3d841b141c79bcec8e733625414f5"
 ],
 "app/preload.js": [
 490,
