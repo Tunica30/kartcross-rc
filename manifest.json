@@ -1,20 +1,20 @@
 {
-"version": "1.7.0",
-"ref": "b9fab946a407c178505569595e7a4a58fee02c0a",
+"version": "1.8.0",
+"ref": "608b7bba025c0979119d3d0cd2b2e3a7fb911505",
 "electron": "45.8.3",
-"notas": "Te pod\u00e9s bajar del auto: juntar, talar, picar, pescar, fabricar, trepar y usar el malacate. Las partidas nuevas empiezan a pie, buscando el auto del abuelo.",
+"notas": "Modo Creativo con todo gratis para probar. Caminar es m\u00e1s fluido, la ruta va solo en el mapa, los minerales y las piezas est\u00e1n escondidos, y la arena y el barro se deforman de verdad",
 "archivos": {
 "app/actualizar.js": [
 4664,
 "1b7f42b0f80cf76cdbb0361f2b30e7ecb16ceb33401d8322dc19d24e35f9422f"
 ],
 "app/datos/campo.gz": [
-14863472,
-"bd99d3c43c4cd5bed276213c25b2f522b16f6fe63fef0ebfe523e78d99b6a84d"
+14935230,
+"2d8b6e39ff41a631b41802ca4a452bee0d9924eab09526154128fcc3c57ab8b4"
 ],
 "app/datos/mapa.jpg": [
-696701,
-"fb75fc634d712bceabf6d2cb17f6e9c28f1461628da6143e0d2ac45074fd4357"
+710796,
+"17834e40f57d3af6ac9b38aa1bbd2ef2bfbfef619d1fa76a7d7411bb61d083cd"
 ],
 "app/efectos/Texture/Particle_Hard.png": [
 5737,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-50297,
-"5bfb98b47f94cd31274d8d0e2fc64766f6f69e8cffef6121b2aef740a9d3bbe7"
+50922,
+"3d3a3e3b0f2be35b71c7a625fe629bbd54994811e6e877eb49c1ea2bb3c94c58"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1161,24 +1161,24 @@
 "9907e3cd4976e88e7b4d8aee1a035ffa7d3ebe84993d00b6b273f716c74b794c"
 ],
 "app/js/abuelo.js": [
-10511,
-"9433b57852529a167b4f08c7a0df2574aff3fd812f98575398e4c097a6dcb423"
+10683,
+"7042d04b53dd51ff95ca0d3d799bcefd5d52ad024c7a5a921847426a20357b44"
 ],
 "app/js/apie.js": [
-57610,
-"b64c1fee295208237bc91d4c4eec29db4e3a9cd7d61c0a227e12e8cd8d44993b"
+60334,
+"2f82bac15afdf91851bb1e6f1c421af5a8151e7158bc28a5d35dc32af27e725f"
 ],
 "app/js/auto.js": [
-37803,
-"528717d919a6b5203419b03d984ed5b0928b2d2a961fa6d02fb4d645d7a37437"
+42883,
+"b99fdfcca87f084a75fdae1badeb67d0909228d9d6dfdacdafb3c0b690785135"
 ],
 "app/js/auxilio.js": [
 12207,
 "4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-60405,
-"7d5c2c6ab9a1a18ebae23775b728f1645c3818760c3dd57809c9a676285ed880"
+58662,
+"3c2f2333c8cd27e9c77cee98071997d28d02800672b166e9752ab71495a869c7"
 ],
 "app/js/bosque.js": [
 10704,
@@ -1189,8 +1189,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-53119,
-"a5a01239a89f2dcdf32cdbec42de830ca22590b4621325407c23565ea42acc41"
+58896,
+"e9b2afa4101d6a2c3d253e810c4ec34c2b272292c424938e2e4517d155337b74"
 ],
 "app/js/choques.js": [
 5391,
@@ -1203,6 +1203,10 @@
 "app/js/ciudad.js": [
 25536,
 "c1fe01d28cd9473b1585393044eac785c724fa003ec1779347258c897ddf092f"
+],
+"app/js/creativo.js": [
+5302,
+"9d74f474efc4d6ef991f03eb4276ceb4034dce2fb0c3a226760fd6a9d4efbac4"
 ],
 "app/js/desafios.js": [
 4465,
@@ -1229,8 +1233,8 @@
 "c6017f840e847f58cabb224f69f004cbbc356575a39815099658b9d411261b4a"
 ],
 "app/js/exoticos.js": [
-20808,
-"40feb8a860f1a927b6bd155785d145e977128f1f58ea95c2f8cc2901faeee52a"
+20809,
+"ef793f208ee0c6a965adcdcaf04756bb1e94de629526382df688006fa2b711ba"
 ],
 "app/js/garage.js": [
 11151,
@@ -1241,24 +1245,24 @@
 "956af73fb2b7b44a9fa3d29605508bc13e0ee7160081acc36d3b63e02e4f508b"
 ],
 "app/js/golpes.js": [
-10928,
-"f8c7140823c452dc38d3a06ab507b83d8de4c494feafd4beabdd73db15af8274"
+11328,
+"4f24413c31db701e2d7053791abd4b9545e086517c695c1cdb178926f4357d2a"
 ],
 "app/js/gomas.js": [
-15114,
-"5976ea5b8c4a1e5655c8759658b6e52e583966a668744603bedf79e97cbcc223"
+15646,
+"0517279ecf5f021d79f28945db4d7279eb354aa0085bcc1cb81a61711ef08141"
 ],
 "app/js/historia.js": [
-37565,
-"b38a8a9e2b030af3fbb25dccdcecff735099e107917c76a57178265465e531e1"
+38822,
+"b21ad928f57a5472e022de675b2b7b79c1069a398a5881fc63cdabb52efc9b76"
 ],
 "app/js/jolt.min.js": [
 4016607,
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-97288,
-"c133c173b56268e648995ce534d60f031705b48e5a7d75300e1d3badfe1c8626"
+97728,
+"3fc249819d18ce7bdbf80e88f0d0d3ee614e8b19018eb61cb7907c333e24ad1b"
 ],
 "app/js/locos.js": [
 11958,
@@ -1269,20 +1273,20 @@
 "5bbf39b48a2399e5f7dd975de8d5aeb7262d667b77139fa296534ed00810fe38"
 ],
 "app/js/menu.js": [
-4464,
-"d5ef2d06643af432ad45d76f0c5d8c987de072fe062dfc4c7a44fe3ee43f7fea"
+4541,
+"1a8d39f8acbe95bc67e00cbbdcd69257ec2a9d5dbd4bf370122d9917c5010d02"
 ],
 "app/js/mochila.js": [
-16473,
-"f1dbb8c82a277a112d3d9f5eb15db276b5e1545b0c5c5c0730300a515c9d4c53"
+16661,
+"3148bd0172c4a5d73f153f782e7df2e3762d44675df5d8af227c6591eba41846"
 ],
 "app/js/modos.js": [
 11846,
 "e0a7fdba07e8f665f6d458c5acc1302a3fd9ee0f98be2fb7aad4f1509939f637"
 ],
 "app/js/mundo.js": [
-49138,
-"33efae3fb41f4782e64a6bc3e84342393fef368b81a3170d455172223eea6a83"
+49174,
+"33b12815a02ea3d8df935b1c70c99d709f4959b9b8c2ce43707f4e52d4333ef7"
 ],
 "app/js/noche.js": [
 7496,
@@ -1340,13 +1344,17 @@
 745078,
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
+"app/js/tierra.js": [
+8600,
+"07918af9ef5e398a007c517846fe4ae6abd3502c1709196d020a6c5bba25f905"
+],
 "app/js/transito.js": [
-20735,
-"204f7ec6be508f725e7df4a891319cefbd835e4b4f2d334136fe94b90a99a360"
+21055,
+"339ac6db905890d1d597311828246de00e1d4a23bdaa260a49562dca93631a47"
 ],
 "app/js/version.js": [
-325,
-"872532d22f16acdcc71a7eb867ca58470e82c942d47c195e7f5ea62c98c11391"
+352,
+"c314cd3b8ddfe179af94fbb29c0070a7307c27ceae769a23527e1f19a0783eba"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1366,7 +1374,7 @@
 ],
 "app/js/zonas.js": [
 5709,
-"c9b215ed540344b92ef53b65fb48a5c4c29637eb61d854c32d683438f7381f0c"
+"729654b47edb1cd474495a8209d5d03f2c10b7d99fb5b884f0067959e146dc38"
 ],
 "app/main.js": [
 2645,
@@ -1518,7 +1526,7 @@
 ],
 "app/package.json": [
 104,
-"39f862034456c2e5b79024a36d8e47aa14f0d512f525f83edaabc3f07d263e6c"
+"48684df43c7e236bb10dc8abcf20fed67270b27ab035437f25fded6322c7a935"
 ],
 "app/preload.js": [
 490,
