@@ -1,8 +1,8 @@
 {
-"version": "1.5.0",
-"ref": "0f432eae5913a6a432776b6e9eb8499be048f39e",
+"version": "1.5.1",
+"ref": "11da84b5caad062a47457786843d35dcebae430a",
 "electron": "45.8.3",
-"notas": "saltos de verdad, choques realistas, \u00e1rboles que se quiebran y postes que se doblan, cubiertas con desgaste para cada terreno y cadenas para la nieve",
+"notas": "Paredes que se trepan seg\u00fan el auto y las cubiertas, auxilio con malacate, y explosiones y fuego nuevos.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -16,10 +16,6 @@
 361105,
 "ef35b056dc7de2f3aa39743dfe3c7fe09db1a7bf49d39102e29c9bb68eefef2b"
 ],
-"app/efectos/Texture/Fire_Blur.png": [
-178464,
-"a94547cd317b84b83e6689c8e05a408334f292bc356b1293dd2499b2ee76b999"
-],
 "app/efectos/Texture/Particle_Hard.png": [
 5737,
 "8f6c9dbdfa2d882bbe0ba1408c59e169d1b79e7fdf5f21162286950c20cd49f4"
@@ -28,25 +24,41 @@
 5754,
 "4ca7a78d083fba033f93cb9e381bc8882095a25d0f2df52d1235f80ea0277ccc"
 ],
-"app/efectos/Texture/Smoke.png": [
-132485,
-"665a9e1dfd4cdcb71789def587f5276b0d04d22c1259fe2e3844969f62f7ef3c"
+"app/efectos/Texture/bola_f.webp": [
+39720,
+"f87f5b9100f079266cc4ade1defcb4f49b6995636297990326b1c02b7cbf3054"
 ],
-"app/efectos/Texture/Star.png": [
-10989,
-"819165781d8389dcc7d6ca1c2c1fa7a3848bc026547c500ee2751e4a1d5a8a1c"
+"app/efectos/Texture/bola_h.webp": [
+594202,
+"8e51b793738199ae597cf307208c1114c34dd3ce8a4a92f75684db4dad1edf2f"
+],
+"app/efectos/Texture/chorro_f.webp": [
+116970,
+"629d87b6751f385af9244a29428a0d9a198d712e391c0c81f6f98117bfd40892"
+],
+"app/efectos/Texture/fuego_f.webp": [
+126808,
+"2313d1d3560f7d2f85db566efc12fe80cac70229640dc4800aa1b8838833d6f3"
+],
+"app/efectos/chorro.efk": [
+910,
+"da1953822773f31e1cb91433de73172155dfe2f5c83f63333d3f1a33e77310b3"
 ],
 "app/efectos/effekseer.wasm": [
 1403622,
 "e899ff40128799e42d01b352e3e9858297303d11d5a9ec7e71cd2c41f890bdf6"
 ],
 "app/efectos/explosion.efk": [
-35336,
-"77f8c2669054b3641abd736f8ec21a3e6b82a3e60afd784080c264b45688ea0e"
+2562,
+"b4f2c653d163e33a45aaa7212c9744dbd5c6babe3cf65ef84bc254348c22e2ea"
 ],
 "app/efectos/fuego.efk": [
-7052,
-"a69403e5beac0a105b78136a65035482b7b1f58a87caa6c269012e7f1f3af6ed"
+908,
+"cc05a93bc09b6f45fff4b48c3a53083fdd10ccf9b19f0955b214aedc07d4069a"
+],
+"app/efectos/humo.efk": [
+906,
+"4d39c2f8008b152876bc6fc0ef25f7369877addf86af1825eb6770a59b1285f5"
 ],
 "app/fuentes/barlow-condensed-latin-700-normal.woff2": [
 22388,
@@ -65,8 +77,8 @@
 "87bea23eaaaeb69ed2a687734cdb54e8dd37f9abd02b19501d744a20e154e77a"
 ],
 "app/index.html": [
-42783,
-"cace3429799c92b6e43134783fdd184bbdbb48ed355128a0efcece3659ecb143"
+43301,
+"2f3722e3ef07d7d8bd3e7f20e240688bb4558c62287f16dbf551f25c2fdd3c4c"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -77,12 +89,16 @@
 "9907e3cd4976e88e7b4d8aee1a035ffa7d3ebe84993d00b6b273f716c74b794c"
 ],
 "app/js/auto.js": [
-36116,
-"b80933406ba4fe48a3c697c565837d118f1c9f803943758129190fd22964b2e2"
+36807,
+"eaa15351003cd01d1cb9f9de60e57a558ffb6d7fdf323b92a6e4587b31f29221"
+],
+"app/js/auxilio.js": [
+12435,
+"46d0e8e1579d7e03e7c38aac05802780aba9875804ad002855cc044ea7ebb265"
 ],
 "app/js/aventura.js": [
-54506,
-"bf9384176bc9a83603c381764baf7c602ee4db943352754739becbad1a4ba09f"
+54657,
+"68138b3d281ab4ba74eceb5c878e01fca93343f4092b9970658d4bf1ba7452a1"
 ],
 "app/js/bosque.js": [
 10415,
@@ -121,8 +137,8 @@
 "8b11a7673ce9dd45724fbda30a54684893917680e9cb1f0606a584eacfdef3c1"
 ],
 "app/js/efectos.js": [
-4525,
-"bb979a6f0ff745c8b8a394ff9b6af10f99bc1a3e2b5bdbd19f328e3638ec7bb6"
+4539,
+"cef0283129c62edbda83de42bf00571badc7b2671cfc95aa138a3647a67d6989"
 ],
 "app/js/effekseer.min.js": [
 168668,
@@ -137,8 +153,8 @@
 "eda71ac2ffe9a2c242f3889cd044d394fe59c41cafcd6ea3b97a321f15d12a28"
 ],
 "app/js/golpes.js": [
-10836,
-"ffc3101b1d2a29d3042fe40e83cbdd119e38d553e53d4ebdad1440c46fa7b309"
+10884,
+"9ba9791c8845f6882b7b88bfa48602a6bce94990703000216023f27c3b342128"
 ],
 "app/js/gomas.js": [
 14943,
@@ -153,8 +169,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-96339,
-"5da5afee5a7a90322b9ef0de3f37fe416a0c7fb1ab94854c3e737558c7f684d3"
+96486,
+"a0f84f869652054f74bafaf7a1009156283446053c97c15e50967327635fc15c"
 ],
 "app/js/locos.js": [
 11958,
@@ -209,8 +225,8 @@
 "00bd4ea6c605b2b71c5c80af139f69a680a448f216a9831312a009b46d2c036d"
 ],
 "app/js/sueltos.js": [
-13975,
-"f5edf69348ad72c2262dc20cb1f05d3a0445125745ef79ec93639e85cc447584"
+13973,
+"bdb0a3ae65658108d19a428a6bcde9daae5998cc30d4151a49947b4b988a9e69"
 ],
 "app/js/surcos.js": [
 6881,
@@ -225,12 +241,12 @@
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
 "app/js/transito.js": [
-17679,
-"32f56685fe32264c779bfcaf47f9fce357c00937515f2dc3e1800843e6091308"
+17736,
+"a38735896105e6df8ec8deb5ab3bf941b7aa4c77282c206df41f16a6faf288a6"
 ],
 "app/js/version.js": [
-318,
-"b06389ff4dac1b3650cd785bd696bb32c75ecb54555c6795a664cf6e9fc97acc"
+273,
+"ed67f3f8e0a98ee608c4e1db6c0ff52c5a9dad2cfd8a5309688abf0bd96d38cb"
 ],
 "app/js/vivas.js": [
 14372,
@@ -382,7 +398,7 @@
 ],
 "app/package.json": [
 104,
-"aa5a415e64aa0da90311f631b37195e36e09908f02e49cb82cf7dc89c5e55f59"
+"b3df9e34a5e76bdd2fb6ed63764f316e7959ce26501092bc0b7eda76c2ebc48c"
 ],
 "app/preload.js": [
 490,
