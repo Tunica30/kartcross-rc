@@ -99,6 +99,7 @@ class Auto {
     const vm = F.velMax * (this.pot ?? 1) * ayuda * (this.usando ? F.turboVel : 1);
     const pegado = this.piso || this.aire < 0.05, largo = F.ejeDel + F.ejeTra, D4 = F.trac4 > 0, av = Math.abs(vf);
     const zona = this.zona = this.pista.zonaEn(this.s, this), pisa = zona && pegado ? zona.pisar(this, vf, dt) : null, hund = pisa ? pisa.hund * F.hunde * (facil ? FACIL.barro : 1) : 0, barro = !!pisa && zona.tipo === 'barro';
+    const bl = this.bl = !zona && pegado && this.pista.abierto && Tierra.on ? Tierra.tipo(this.x, this.z) : 0, des = this.des || 0; // material blando, y cuánto se desinflaron las ruedas (0 a 1)
     this.hund = hund; this.medio = pisa && hund > 0.015 ? zona.tipo : '';
     // Charcos de la lluvia: a velocidad la goma flota
     const ch = !zona && pegado && SUELO.mojado > .3 && this.pista.charco ? clamp((this.pista.charco(this.x, this.z) + SUELO.mojado - 1.1) * 3, 0, 1) : 0; if (ch) vf -= vf * ch * .22 * dt;
@@ -118,6 +119,8 @@ class Auto {
     }
     // rueda rota: el auto tira para ese lado y la dirección queda floja
     const rot = this.rotas; if (rot) { const ti = (rot[0] - rot[1]) * .055 + (rot[2] - rot[3]) * .025; if (ti || rot[0] + rot[1] > .5) { this.giraRota = (this.giraRota || 0) + vf * dt / .4; delta = clamp(delta * (1 - .16 * Math.max(rot[0], rot[1])) + (ti + Math.sin(this.giraRota) * .012 * (rot[0] + rot[1])) * suave(.5, 6, av), -F.dobla, F.dobla); } }
+    // ruedas desinfladas en piso firme: la goma se retuerce, el auto contesta tarde y se pasa de largo, como flotando
+    const fl = this.floja = des && pegado && !bl && !barro ? des * (this.pisoDuro ?? .6) : 0; if (fl && dt > 0) { const w = lerp(16, 8.5, fl); this.gomV = (this.gomV || 0) + ((delta - (this.gomD ??= delta)) * w * w - (this.gomV || 0) * 2 * lerp(.6, .24, fl) * w) * dt; this.gomD += this.gomV * dt; delta = clamp(lerp(delta, this.gomD, Math.min(1, fl * 1.3) * suave(1, 7, av)), -F.dobla, F.dobla); } else { this.gomD = delta; this.gomV = 0; }
     this.delta = delta; this.auto = 0; if (this.humano && dt > 0) { const e = F.ejeDel, w = F.medioAncho, hx = this.x + sn * e, hz = this.z + cs * e, dh = this.piso ? this.pista.altura(hx + cs * w, hz - sn * w) - this.pista.altura(hx - cs * w, hz + sn * w) : 0; this.bacheV = (this.bacheV || 0) + (clamp((dh - (this.dhA ?? dh)) / dt, -6, 6) - (this.bacheV || 0)) * Math.min(1, 60 * dt); this.dhA = dh; }
     let mano = c.mano === true ? 1 : +c.mano || 0, gas = correr ? c.gas : 0, fre = correr ? c.freno : 0; const tira = mano;
     if (this.humano) mano *= facil ? .5 : est > .5 ? .75 : 1; // el freno de mano cruza de a poco
@@ -141,14 +144,14 @@ class Auto {
       // En una cuesta fuerte la goma apoya menos y el peso se va a las ruedas de abajo: por eso trepar depende de la tracción, la cubierta y el motor
       const cu = this.pista.abierto && this.cuesta, cL = cu ? cu[0] * sn + cu[1] * cs : 0, cT = cu ? cu[0] * cs - cu[1] * sn : 0, cQ = Math.hypot(cL, cT), dura = this.humano ? suave(.34, .75, cQ) : 0, cosQ = 1 / Math.sqrt(1 + cQ * cQ), cosL = lerp(1, 1 / Math.sqrt(1 + cL * cL), dura); this.dura = dura;
       const G = F.gravedad * this.carga * lerp(1, cosQ, dura), tl = clamp((this.acel + F.gravedad * cL * cosQ * dura) * F.alto / largo, -.30 * G, .30 * G), tt = clamp(this.acelL * F.alto / (2 * F.medioAncho), -.21 * G, .21 * G);
-      const sD = Math.sin(delta), cD = Math.cos(delta), mu0 = F.mu * lerp(1, (F.trepa || 1) * (D4 ? 1.62 : 1.5), dura) * SUELO.agarre * (1 - ch * .25) * (!zona && this.pista.vivo ? this.pista.vivo.agarre(this.x, this.z, SUELO.mojado) : 1) * (facil ? FACIL.agarre : 1), resb0 = facil ? FACIL.resbala : F.resbala, v0 = 2.6;
+      const sD = Math.sin(delta), cD = Math.cos(delta), mu0 = F.mu * lerp(1, (F.trepa || 1) * (D4 ? 1.62 : 1.5), dura) * SUELO.agarre * (1 - ch * .25) * (!zona && this.pista.vivo ? this.pista.vivo.agarre(this.x, this.z, SUELO.mojado) : 1) * (facil ? FACIL.agarre : 1) * (des ? 1 + des * (bl || barro ? .15 : -.09) : 1), resb0 = facil ? FACIL.resbala : F.resbala, v0 = 2.6;
       let X = 0, Y = 0, M = 0, FT = 0, KT = 0, FD = 0, KD = 0, tor = 0, capD = .01, adhT = 0, capT = .01, satD = 0;
       for (let i = 0; i < 4; i++) {
         const del = i < 2, izq = i % 2 === 0, f = del ? F.ejeDel : -F.ejeTra, l = izq ? F.medioAncho : -F.medioAncho;
         const N = Math.max(.02 * G, (del ? G * F.pesoDel - tl : G * (1 - F.pesoDel) + tl) / 2 + (izq ? -tt : tt) * (del ? .56 : .44));
         // El barro tapa los tacos: menos agarre cuanto más se hunde. El agua levanta la goma a alta velocidad
-        const h = pisa ? pisa.h[i] * F.hunde * (facil ? FACIL.barro : 1) : 0, kS = !h ? 1 : barro ? lerp(1, .47, suave(0, .2, h)) : lerp(1, .6, suave(0, .3, h) * suave(4, 20, av));
-        const cap = mu0 * kS * N * (del ? F.trompa : facil ? FACIL.cola * (1 - .3 * Math.min(1, tira * 1.3)) : 1) * (rot ? 1 - .42 * rot[i] : 1) * (this.dibG ? this.dibG[i] : 1) * (1.07 - .07 * N * 4 / G); // una rueda muy cargada rinde algo menos
+        const h = pisa ? pisa.h[i] * F.hunde * (facil ? FACIL.barro : 1) : 0, kS = !h ? 1 : barro ? lerp(1, lerp(.47, .62, des), suave(0, .2, h)) : lerp(1, .6, suave(0, .3, h) * suave(4, 20, av)), kC = bl && (!del || D4) ? lerp(1, .34, suave(.04, .15, this.cava)) : 1;
+        const cap = mu0 * kS * kC * N * (del ? F.trompa : facil ? FACIL.cola * (1 - .3 * Math.min(1, tira * 1.3)) : 1) * (rot ? 1 - .42 * rot[i] : 1) * (this.dibG ? this.dibG[i] : 1) * (1.07 - .07 * N * 4 / G); // una rueda muy cargada rinde algo menos
         const ro_ = rot ? rot[i] : 0; const wx = vf - this.w * l, wy = vl + this.w * f; let ax, ay;
         if (del) { ax = wx * cD + wy * sD; ay = wy * cD - wx * sD; } else { ax = wx; ay = wy; }
         const ref = Math.max(Math.abs(ax), v0); let sx = 0; const sy = -ay / ref / F.picoY;
@@ -167,7 +170,8 @@ class Auto {
         const gx = del ? fx * cD - fy * sD : fx, gy = del ? fx * sD + fy * cD : fy;
         X += gx; Y += gy; M += f * gy - l * gx;
       }
-      X *= cosL; if (dura && cL * vf > 0) X -= vf * dura * Math.min(1.4, Math.abs(cL)) * .75; X -= vf * .16 + Math.sign(vf) * Math.min(av * 2, .8); if (!zona && this.pista.vivo) X -= vf * .10 * this.pista.vivo.barro(this.x, this.z, SUELO.mojado);
+      if (this.rt && !dura) { const kH = F.gravedad * .30 * (facil ? .75 : 1) * suave(.3, 3, av), tD = -this.rt.t[0] * kH, tT = -this.rt.t[1] * kH; Y += tD + tT; M += tD * F.ejeDel - tT * F.ejeTra; tor += this.rt.t[0] * F.gravedad * .22; } // la pared del huellón empuja la rueda y tira del volante
+      X *= cosL; if (dura && cL * vf > 0) X -= vf * dura * Math.min(1.4, Math.abs(cL)) * .75; X -= vf * .16 + Math.sign(vf) * Math.min(av * 2, .8); if (!zona && this.pista.vivo) X -= vf * .10 * this.pista.vivo.barro(this.x, this.z, SUELO.mojado) * (bl ? 1 - .3 * des : 1 + 1.6 * des);
       // En el campo las cuestas pesan: hacia abajo empuja, hacia arriba frena
       if (this.pista.abierto && this.cuesta) { const gl = this.cuesta[0] * sn + this.cuesta[1] * cs, gt2 = this.cuesta[0] * cs - this.cuesta[1] * sn, q = Math.hypot(gl, gt2), k = F.gravedad * lerp(.55, .97 * cosL, dura) * suave(.05, .16, q) / Math.sqrt(1 + q * q); X -= gl * k; Y -= gt2 * k * .6; }
       if (F.sigue && this.derrape && gas > .5) { const v2 = Math.hypot(vf, vl) || 1, k = F.sigue * gas * clamp(1.5 - v2 / 16, 0, 1); X += k * vf / v2; Y += k * vl / v2; } // el auto de drift no pierde velocidad cruzado
@@ -180,9 +184,13 @@ class Auto {
       // Empantanarse: patinar casi parado cava un pozo debajo de las ruedas. Para salir hay que hamacarlo:
       // el pozo es una cuesta de los dos lados y cada pasada lo aplana. Si las ruedas paran, el barro vuelve de a poco
       let pozo = 0;
-      if (barro && pisa.d > .06) {
+      if (bl && this.humano) { // en la arena, el acelerón de golpe cava: más gas, más hondo. Se sale con poco gas o desinflando
+        const cz = [0, .19, .17, .09][bl] * Math.min(1.15, .55 + F.hunde * .5) * (1 - .55 * des); this.hoyo = 0;
+        this.cava = clamp(this.cava + (suave(.7, 1, gas) * suave(9, 3, av) * .3 * (D4 ? .7 : 1) * (1 - .8 * des) + (gas > .7 ? Math.max(0, Math.abs(resb) - 5) * suave(9, 3, av) * .03 : 0)) * dt * cz / .19 * 1.0, 0, Math.max(cz, this.cava)); this.cava = Math.max(0, this.cava - this.cava * ((gas > .7 ? .05 : .32) + av * .22 + suave(3, 9, av) * 4) * dt);
+        pozo = this.cava; X -= clamp(vf * 5, -1, 1) * Math.max(0, pozo - F.despeje * .12) * 60;
+      } else if (barro && pisa.d > .06) {
         const R = .62, lento = suave(6, 1.8, av); this.hoyo += vf * dt;
-        this.cava = Math.min(Math.min(.18, pisa.d * .85) * Math.min(1.1, F.hunde + .1), this.cava + Math.max(0, Math.abs(resb) - 2.2) * lento * .022 * F.hunde * dt * (1 + pisa.d * 2));
+        this.cava = Math.min(Math.min(.18, pisa.d * .85) * Math.min(1.1, F.hunde + .1) * (1 - .5 * des), this.cava + Math.max(0, Math.abs(resb) - 2.2) * lento * .022 * F.hunde * dt * (1 + pisa.d * 2) * (1 - .75 * des));
         this.cava = Math.max(0, this.cava - this.cava * (.06 + .5 * (1 - Math.min(1, Math.abs(resb) / 4)) + av * 2.6 + suave(2.5, 7, av) * 5) * dt);
         if (Math.abs(this.hoyo) > R) { this.cava *= Math.exp(-9 * dt); if (this.cava < .02) this.hoyo = 0; else this.hoyo = clamp(this.hoyo, -R * 1.6, R * 1.6); }
         if (lento < .05) this.hoyo = 0;
@@ -190,7 +198,7 @@ class Auto {
         X -= pozo * 33 * clamp(this.hoyo / R, -1, 1); // la cuesta del pozo
         X -= Math.sign(vf) * Math.min(av * 6, Math.max(0, pozo - F.despeje) * 30); // la panza apoya en el barro
       } else { this.cava *= Math.exp(-4 * dt); this.hoyo = 0; }
-      this.empantanado = barro && av < 1.4 && pozo > .07 ? this.empantanado + dt : 0;
+      this.empantanado = (barro || bl) && av < 1.4 && pozo > .07 ? this.empantanado + dt : 0;
       vf += X * dt; vl += Y * dt; this.w += M / F.inercia * dt;
       // Firme al ir derecho o a medio gas; si pedís cruzarlo (mucho gas y volante), la cola queda más libre
       const pide = suave(est > .5 ? .8 : .65, 1, gas) * suave(.22, .55, Math.abs(c.giro));
@@ -217,7 +225,7 @@ class Auto {
       this.giraT = clamp(gt + motor * 1.6 * dt - Math.sign(gt) * Math.min(Math.abs(gt), frT * 2 * dt), -F.reversa * 1.3, vm * 1.08);
       this.giraD = D4 ? this.giraT : this.giraD; this.w *= Math.exp(-(facil ? 5 : .5) * dt); if (facil && av > 4) this.ang += envolver(Math.atan2(this.vx, this.vz) - this.ang) * 3 * dt; this.derrape = 0; this.patina = 0;
     }
-    this.hundV += (this.cava - this.hundV) * Math.min(1, 6 * dt);
+    this.hundV += ((bl ? 0 : this.cava) - this.hundV) * Math.min(1, 6 * dt);
     this.acelL = lerp(this.acelL, clamp((vl - vl0) / dt, -40, 40), Math.min(1, 14 * dt));
     this.acel = lerp(this.acel || 0, (vf - vf0) / dt, Math.min(1, 14 * dt));
     this.vx = vf * sn + vl * cs; this.vz = vf * cs - vl * sn;
@@ -227,8 +235,9 @@ class Auto {
     this.bordes(dt, facil);
     // Vertical: sigue el piso y despega cuando el piso cae más rápido que la gravedad
     const AL = this.AL = (x, z) => this.pista.altura(x, z) + (this.zona ? this.zona.apoyo(x, z) : 0) - this.hundV;
-    const g = AL(this.x, this.z), e = 0.35;
-    const gx = (AL(this.x + e, this.z) - AL(this.x - e, this.z)) / (2 * e), gz = (AL(this.x, this.z + e) - AL(this.x, this.z - e)) / (2 * e);
+    this.pasoN = (this.pasoN || 0) + 1; if (this.bl && this.piso && (this.humano || this.cercaT !== false)) this.marcarTierra(dt);
+    const RT = this.pista.abierto && Tierra.n && (this.bl || Tierra.tocada(this.x, this.z)) ? this.apoyar(dt) : null, e = 0.35, g = RT ? RT.y : AL(this.x, this.z); this.rt = RT;
+    const gx = RT ? RT.gx : (AL(this.x + e, this.z) - AL(this.x - e, this.z)) / (2 * e), gz = RT ? RT.gz : (AL(this.x, this.z + e) - AL(this.x, this.z - e)) / (2 * e);
     let vs = gx * this.vx + gz * this.vz; if (this.pista.abierto) (this.cuesta ||= [0, 0]), this.cuesta[0] = gx, this.cuesta[1] = gz;
     // El piso que sube carga las ruedas y el que cae las alivia
     this.carga = lerp(this.carga, pegado ? clamp(1 + (vs - this.vsA) / dt / F.gravedad * F.bache, .25, 1.8) : 1, Math.min(1, 18 * dt)); this.vsA = vs;
@@ -244,18 +253,35 @@ class Auto {
 
     const S = this.sp, res = (k, v, obj, rig, am) => { S[v] += ((obj - S[k]) * rig - S[v] * am) * dt; S[k] += S[v] * dt; };
     const af = clamp(this.acel, -40, 40), al = this.w * vf;
+    const qF = 1 - .62 * (this.floja || 0), bF = 1 + 1.05 * (this.floja || 0), aF = 1 - .55 * (this.floja || 0);
     res('y', 'vy', 0, 260 * F.dureza, 15 * Math.sqrt(F.dureza)); S.y = clamp(S.y, -0.2, 0.2);
-    res('p', 'vp', pegado ? -af * 0.0052 * F.balanceo : 0, 170 * F.dureza, 13 * Math.sqrt(F.dureza)); res('r', 'vr', pegado ? al * 0.0048 * F.balanceo : 0, 150 * F.dureza, 11 * Math.sqrt(F.dureza));
+    res('p', 'vp', pegado ? -af * 0.0052 * F.balanceo * bF : 0, 170 * F.dureza * qF, 13 * Math.sqrt(F.dureza) * aF); res('r', 'vr', pegado ? al * 0.0048 * F.balanceo * bF : 0, 150 * F.dureza * qF, 11 * Math.sqrt(F.dureza) * aF);
     res('a', 'va', -af * 0.012 - S.vy * 0.05, 130, 3.4); res('b', 'vb', al * 0.008, 130, 3.4);
     this.vel = vf; this.lado = vl;
     if (correr && Math.abs(vf) < 1.5 && c.gas > 0.5) this.trabado += dt; else this.trabado = 0;
     // orientación del modelo
     const alt = (dx, dz) => AL(this.x + dx, this.z + dz);
     if (this.y - g < 0.15) {
-      const p = Math.atan2(alt(-sn * F.ejeTra, -cs * F.ejeTra) - alt(sn * F.ejeDel, cs * F.ejeDel), F.ejeDel + F.ejeTra), r = Math.atan2(alt(cs * F.medioAncho, -sn * F.medioAncho) - alt(-cs * F.medioAncho, sn * F.medioAncho), 2 * F.medioAncho);
+      const p = RT ? Math.atan(-RT.a) : Math.atan2(alt(-sn * F.ejeTra, -cs * F.ejeTra) - alt(sn * F.ejeDel, cs * F.ejeDel), F.ejeDel + F.ejeTra), r = RT ? Math.atan(RT.l) : Math.atan2(alt(cs * F.medioAncho, -sn * F.medioAncho) - alt(-cs * F.medioAncho, sn * F.medioAncho), 2 * F.medioAncho);
       this.cab += (clamp(p, -1.15, 1.15) - this.cab) * Math.min(1, 22 * dt); this.rol += (clamp(r, -.8, .8) - this.rol) * Math.min(1, 22 * dt);
     } else { // en el aire: la trompa acompaña la caída, y con el gas o el freno la subís o la bajás
       const vh = Math.max(6, Math.hypot(this.vx, this.vz)); this.cab += (clamp(-Math.atan2(this.vy, vh) * .75 - (c.gas - c.freno) * .10, -.5, .5) - this.cab) * Math.min(1, 2.6 * dt); this.rol *= 1 - 1.4 * dt; }
+  }
+  // Terreno roto: el auto se apoya en sus cuatro ruedas. Las que caen en un huellón lo inclinan y la pared de la huella lo empuja
+  apoyar(dt) {
+    const F = this.F, sn = Math.sin(this.ang), cs = Math.cos(this.ang), A = this.AL, an = (this.modelo?.anR || this.anR || .2), h = this.hR ||= [0, 0, 0, 0], R = this.rtO ||= { y: 0, gx: 0, gz: 0, a: 0, l: 0, t: [0, 0], n: 0 }; let q = 0;
+    for (let i = 0; i < 4; i++) { const f = i < 2 ? F.ejeDel : -F.ejeTra, l = i % 2 ? -F.medioAncho : F.medioAncho, x = this.x + sn * f + cs * l, z = this.z + cs * f - sn * l, a = A(x + cs * an * .8, z - sn * an * .8), b = A(x - cs * an * .8, z + sn * an * .8), c = A(x, z); h[i] = Math.max(c, (a + b + c) / 3); (this.lR ||= [0, 0, 0, 0])[i] = (A(x + cs * an * 1.7, z - sn * an * 1.7) - A(x - cs * an * 1.7, z + sn * an * 1.7)) / (an * 3.4); }
+    const y = (h[0] + h[1] + h[2] + h[3]) / 4, a = (h[0] + h[1] - h[2] - h[3]) / 2 / (F.ejeDel + F.ejeTra), l = (h[0] + h[2] - h[1] - h[3]) / 2 / (2 * F.medioAncho), k = Math.min(1, 26 * dt), nuevo = R.n !== this.pasoN - 1; 
+    if (nuevo) { R.a = a; R.l = l; } else { R.a += (a - R.a) * k; R.l += (l - R.l) * k; } R.n = this.pasoN; R.y = y; R.gx = R.a * sn + R.l * cs; R.gz = R.a * cs - R.l * sn;
+    for (const e of [0, 1]) { const t = (this.lR[e * 2] + this.lR[e * 2 + 1]) / 2 - l; R.t[e] += (clamp(t, -.9, .9) - R.t[e]) * Math.min(1, 40 * dt); } return R;
+  }
+  // cada rueda marca el suelo blando
+  marcarTierra(dt) {
+    const F = this.F, sn = Math.sin(this.ang), cs = Math.cos(this.ang), m = this.mT ||= [0, 0, 0, 0].map(() => ({ x: this.x, z: this.z, p: 0 })), an = this.modelo?.anR || this.anR || .2, peso = this.pesoT ||= clamp(this.clase.masa || 1, .8, 3.2), D4 = F.trac4 > 0;
+    for (let i = 0; i < 4; i++) {
+      const del = i < 2, f = del ? F.ejeDel : -F.ejeTra, l = i % 2 ? -F.medioAncho : F.medioAncho, x = this.x + sn * f + cs * l, z = this.z + cs * f - sn * l, q = m[i], dx = x - q.x, dz = z - q.z, d = Math.hypot(dx, dz), s = del ? D4 ? this.giraD - this.vel : 0 : this.giraT - this.vel; q.p += Math.abs(s) > 1.5 ? s * dt : 0;
+      if (d > 3) { q.x = x; q.z = z; q.p = 0; continue; } if (d < .11 && Math.abs(q.p) < .16) continue; const t = Tierra.tipo(x, z); if (t) { const des = this.des || 0, ux = d > .06 ? dx / d : sn, uz = d > .06 ? dz / d : cs, sg = d > .06 ? Math.sign(ux * sn + uz * cs) || 1 : 1; Tierra.rueda(x, z, ux, uz, an * (1 + .25 * des), d, q.p * sg * (1 - .6 * des), peso * (1 - .35 * des), t); } q.x = x; q.z = z; q.p = 0;
+    }
   }
   dibujar(dt) {
     const m = this.modelo, S = this.sp, enAire = !this.piso && this.aire > 0.05 || !!this.tumA;
@@ -270,7 +296,7 @@ class Auto {
       malla.rotation.x += (i > 1 ? this.giraT : F4 ? this.giraD : this.vel) * dt / r[3];
       let obj = -0.1; // rueda colgando en el aire
       if (!enAire) { const v = VT.set(r[0], 0, r[2]).applyMatrix4(m.grupo.matrixWorld); obj = clamp(((this.AL || this.pista.altura)(v.x, v.z) - v.y) * inv, -.13, .15); }
-      eje.position.y += (r[1] + obj - eje.position.y) * Math.min(1, 28 * dt + (dt ? 0 : 1));
+      const ds = this.des || 0; eje.scale.set(1 + .16 * ds, 1 - .09 * ds, 1 + .03 * ds); eje.position.y += (r[1] + obj - r[3] * .09 * ds - eje.position.y) * Math.min(1, 28 * dt + (dt ? 0 : 1));
     });
   }
   // Rival: apunta a un punto adelante sobre la línea ideal y respeta la velocidad de cada curva

@@ -29,10 +29,10 @@ const valorDe = a => { const q = ECO.autos[a.c]; if (!q || a.gan) return null; l
 // ---------- Partida
 const HIST0 = { v: 1, plata: 250, fama: 0, sel: 1, num: 2, autos: null, inv: [], hechas: {}, cajas: [], chas: [], gom: [], cad: [], piso: 0, pos: null, dichos: {}, seg: 0 };
 const autoNuevo = (id, c, n = 1, mas = {}) => ({ id, c, p: { motor: n, turbo: n, ruedas: n, susp: n, chasis: n, freno: n }, ac: {}, col: {}, ox: 0, e: 1, rot: [0, 0, 0, 0], dm: 0, suc: 0, ...((EXO_PINTA[c] || CALLE_PINTA[c]) ? { col: { ...(EXO_PINTA[c] || CALLE_PINTA[c]) } } : {}), ...mas });
-const hist = Guardado.leer('hist', HIST0); hist.autos ||= (hist.ini = 0, [autoNuevo(1, 'kart', 0, { ox: 1, e: .7, suc: .35, col: { a: '#8c4a2c', b: '#a39a88' }, viejo: 1 })]); if (hist.mapa !== 2) { hist.mapa = 2; hist.pos = null; } // el mapa cambió: arranca en su garage
+const hist = Guardado.leer('hist', JSON.parse(JSON.stringify(HIST0))); hist.autos ||= (hist.ini = 0, [autoNuevo(1, 'kart', 0, { ox: 1, e: .7, suc: .35, col: { a: '#8c4a2c', b: '#a39a88' }, viejo: 1 })]); if (hist.mapa !== 2) { hist.mapa = 2; hist.pos = null; } // el mapa cambió: arranca en su garage
 if (!hist.casa) { hist.casa = 1; const p = hist.pos; if (hist.ini === undefined && p && p.x > -172 && p.x < -118 && p.z > 266 && p.z < 293) hist.pos = { x: -127, z: 297, a: 0 }; } // donde ahora está la casa del abuelo antes no había nada
-const guardarHist = () => Guardado.escribir('hist', hist);
-function reiniciarHist() { for (const k in hist) delete hist[k]; Object.assign(hist, JSON.parse(JSON.stringify(HIST0))); hist.ini = 0; hist.casa = 1; hist.mapa = 2; hist.autos = [autoNuevo(1, 'kart', 0, { ox: 1, e: .7, suc: .35, col: { a: '#8c4a2c', b: '#a39a88' }, viejo: 1 })]; guardarHist(); }
+const CLAVE = { hist: 'hist' }, guardarHist = () => Guardado.escribir(CLAVE.hist, hist); // el modo creativo guarda aparte
+function reiniciarHist() { if (Crea.on) return; Tierra.borrarTodo(); for (const k in hist) delete hist[k]; Object.assign(hist, JSON.parse(JSON.stringify(HIST0))); hist.ini = 0; hist.casa = 1; hist.mapa = 2; hist.autos = [autoNuevo(1, 'kart', 0, { ox: 1, e: .7, suc: .35, col: { a: '#8c4a2c', b: '#a39a88' }, viejo: 1 })]; guardarHist(); }
 const autoSel = () => hist.autos.find(a => a.id === hist.sel) || hist.autos[0], faltaA = a => RANURAS.filter(r => r.id !== 'turbo' && a.p[r.id] < 0);
 const ajusteHist = a => { const cl = CLASES.find(c => c.id === a.c), F = { ...FISICA, ...cl.fis }, o = {}; for (const r of RANURAS) Object.assign(o, r.f({ ...F, ...o }, Math.max(0, a.p[r.id]))); if (!esNafta(a.c)) o.empuje *= 1.07; if (a.ac.aleron) o.trompa = F.trompa * (1 - .006 * a.ac.aleron); if (F.trepa < 1) o.trepa = F.trepa + .06 * Math.max(0, a.p.ruedas) + .035 * Math.max(0, a.p.susp); /* los pesados trepan poco si no están preparados */ return o; };
 // el óxido se va con mejores piezas y del todo con pintura nueva
@@ -41,7 +41,7 @@ const aspecto = (a, base) => ({ ...base, num: a.col.num || (a.viejo ? 57 : base.
 const potencia = a => { const F = { ...FISICA, ...CLASES.find(c => c.id === a.c).fis, ...ajusteHist(a) }; return Math.round((F.empuje / 23 * .4 + F.velMax / 30 * .4 + F.mu / .93 * .2) ** 1.6 * 100); };
 
 // ---------- Compras. Cada función devuelve si se pudo
-const pagar = $ => hist.plata >= $ && (hist.plata -= $, true), cobrarH = $ => { hist.ganado = (hist.ganado || 0) + Math.max(0, $); if (hist.debe > 0 && $ > 0) { const c = Math.min(hist.debe, Math.ceil($ * ECO.gastos.auxilioDeudaRetiene)); hist.debe -= c; $ -= c; cartel(hist.debe ? `Pagaste ${pesos(c)} de la deuda del auxilio` : 'Terminaste de pagar el auxilio', 2.2); } hist.plata += $; };
+const pagar = $ => Crea.on || hist.plata >= $ && (hist.plata -= $, true), cobrarH = $ => { if (Crea.on) return; hist.ganado = (hist.ganado || 0) + Math.max(0, $); if (hist.debe > 0 && $ > 0) { const c = Math.min(hist.debe, Math.ceil($ * ECO.gastos.auxilioDeudaRetiene)); hist.debe -= c; $ -= c; cartel(hist.debe ? `Pagaste ${pesos(c)} de la deuda del auxilio` : 'Terminaste de pagar el auxilio', 2.2); } hist.plata += $; };
 function comprarPieza(a, s, n) { const r = RANURAS.find(q => q.id === s); if (a.p[s] === n || capituloDe(hist.fama) < Eco.capPieza(n) || !pagar(Eco.pieza(s, n))) return false; if (a.p[s] >= 0 && !(s === 'turbo' && !a.p[s])) hist.inv.push({ s, n: a.p[s] }); a.p[s] = n; guardarHist(); return true; }
 function ponerDeInv(a, k) { const q = hist.inv[k]; if (!q) return false; hist.inv.splice(k, 1); if (a.p[q.s] >= 0 && !(q.s === 'turbo' && !a.p[q.s])) hist.inv.push({ s: q.s, n: a.p[q.s] }); a.p[q.s] = q.n; guardarHist(); return true; }
 function sacarPieza(a, s) { if (!(a.p[s] >= (s === 'turbo' ? 1 : 0))) return false; hist.inv.push({ s, n: a.p[s] }); a.p[s] = s === 'turbo' ? 0 : -1; guardarHist(); return true; }
@@ -61,7 +61,7 @@ function golpeHist(a, f, gx, gz, h) { // h: ficha guardada. Devuelve lo que se r
   const k = RESISTE[Math.max(0, h.p.chasis)]; let r = null; if (f > 6) { const sn = Math.sin(a.ang), cs = Math.cos(a.ang), ad = gx * sn + gz * cs, iz = gx * cs - gz * sn, i = (ad >= 0 ? 0 : 2) + (iz >= 0 ? 0 : 1), an = h.rot[i]; h.rot[i] = Math.min(1, an + (f - 5) * .035 * k); if (an < .7 && h.rot[i] >= .7) { h.rot[i] = 1; r = `Se rompió la rueda ${RUEDA[i]}`; } if (ad > .4) { const am = h.dm; h.dm = Math.min(1, am + (f - 6) * .016 * k); if (am < .6 && h.dm >= .6) r ||= 'El motor quedó muy golpeado'; } } return r;
 }
 function caidaHist(a, f, h) { if (f < 13) return null; const i = Math.random() * 4 | 0, an = h.rot[i]; h.rot[i] = Math.min(1, an + (f - 12) * .03 * RESISTE[Math.max(0, h.p.susp)]); if (an < .7 && h.rot[i] >= .7) { h.rot[i] = 1; return `Se rompió la rueda ${RUEDA[i]}`; } return null; }
-function gastar(a, h, dt) { const E = energiaDe(h.c), an = h.e; h.e = Math.max(0, h.e - dt * (.12 + .88 * a.ctl.gas) * (a.usando ? 1.7 : 1) / E.dura); if (!esNafta(h.c) && a.ctl.freno > .05 && a.vel > 4) h.e = Math.min(1, h.e + dt * a.ctl.freno * a.vel / 14 / E.dura); a.pot = (h.e > 0 ? 1 : .32) * (1 - .38 * h.dm); a.rotas = h.rot; return an > .2 && h.e <= .2 ? 'poco' : an > 0 && h.e <= 0 ? 'nada' : null; }
+function gastar(a, h, dt) { const E = energiaDe(h.c), an = h.e; h.e = Crea.on ? 1 : Math.max(0, h.e - dt * (.12 + .88 * a.ctl.gas) * (a.usando ? 1.7 : 1) / E.dura); if (!esNafta(h.c) && a.ctl.freno > .05 && a.vel > 4) h.e = Math.min(1, h.e + dt * a.ctl.freno * a.vel / 14 / E.dura); a.pot = (h.e > 0 ? 1 : .32) * (1 - .38 * h.dm); a.rotas = h.rot; return an > .2 && h.e <= .2 ? 'poco' : an > 0 && h.e <= 0 ? 'nada' : null; }
 
 // ---------- Red de caminos: para trazar recorridos y para el GPS
 class Red {
@@ -85,12 +85,14 @@ class Red {
   }
 }
 // una carrera corre sobre su propio recorrido, pero con el mismo suelo, piedras y barro del mundo
-function vistaDe(pista, red, pts, cerrada) { const P = red.ruta(pts, cerrada); P.forEach(p => { p.h = pista.altura(p.x, p.z); }); const b = linea(P, cerrada); Object.assign(b, velocidades(b)); return Object.assign(Object.create(pista), b, { dist: undefined, recorrido: true, lim: 2.7 }); }
+// a campo traviesa: una curva suave por los puntos, sin seguir los caminos
+function trazoLibre(pts, cerrada) { const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1])), !!cerrada, 'centripetal'); c.arcLengthDivisions = 1200; const n = Math.round(c.getLength()); return c.getSpacedPoints(n).slice(0, cerrada ? n : n + 1).map(v => ({ x: v.x, z: v.z, h: 0 })); }
+function vistaDe(pista, red, pts, cerrada, suelta) { const P = suelta ? trazoLibre(pts, cerrada) : red.ruta(pts, cerrada); P.forEach(p => { p.h = pista.altura(p.x, p.z); }); const b = linea(P, cerrada); Object.assign(b, velocidades(b)); return Object.assign(Object.create(pista), b, { dist: undefined, recorrido: true, lim: 2.7 }); }
 
 // ---------- Personajes y capítulos
 const GENTE = { Tito: '#d3202b', Rulo: '#3db4ec', Tati: '#a8d820', Colo: '#e3127e', Mecha: '#ffcb1f', Pancho: '#d3202b', Abuelo: '#8c6a4a', Elsa: '#13a08a', Lito: '#7a3fd0' };
 const CAPITULOS = [
-  { fama: 0, n: 'El fierro del abuelo', dice: [['Tito', 'Tu abuelo estaría contento. Está oxidado, pero arranca. Seguí la cinta de luz: hay trabajo y carreras.'], ['Tito', 'Cuando juntes unos pesos pasá por mi taller, en la ciudad. Empezá por las ruedas y el motor.']] },
+  { fama: 0, n: 'El fierro del abuelo', dice: [['Tito', 'Tu abuelo estaría contento. Está oxidado, pero arranca. En el mapa tenés marcados el trabajo y las carreras.'], ['Tito', 'Cuando juntes unos pesos pasá por mi taller, en la ciudad. Empezá por las ruedas y el motor.']] },
   { fama: 60, n: 'La liga del pueblo', dice: [['Rulo', '¿Así que ahora corrés en serio? En la costanera y en el pinar no perdonamos.'], ['Elsa', 'Se habla de vos en la ciudad. Tengo encargos mejor pagos.']] },
   { fama: 170, n: 'Jugar con los grandes', dice: [['Mecha', 'Me dijeron que andás rápido. Si me ganás un mano a mano, te llevás mi auto de drift.'], ['Tito', 'Con lo que viene vas a necesitar piezas de competición.']] },
   { fama: 330, n: 'El rey del nevado', dice: [['Pancho', 'La última se corre en el cerro, hasta la nieve. Nadie que arrancó de abajo la ganó nunca.']] }
@@ -111,6 +113,8 @@ const ACTIVIDADES = [
   { id: 'c9', t: 'carrera', n: 'La vuelta grande', x: 0, z: -140, f: 230, quien: 'Rulo', dice: 'Toda la ruta de tierra. Llevá el tanque lleno y un auto sano.', r: [[0, -140], [-190, -272], [-262, -104], [-276, 186], [-90, 312], [112, 226], [252, 284], [282, 152], [136, 66], [-46, 2], [70, -30], [262, -118], [196, -288]], cerrada: 1, v: 1, cal: 2.6, niv: 1.4, $: 2400, g: 56 },
   { id: 'c11', t: 'carrera', n: 'Camino a las minas', x: -292, z: -684, f: 90, quien: 'Colo', dice: 'De los galpones hasta el playón de las minas. Camino de camiones, con piedra suelta.', r: [[-292, -684], [-380, -730], [-480, -770], [-580, -760], [-680, -730], [-812, -704]], v: 1, cal: 1.2, niv: .7, $: 820, g: 30 },
   { id: 'c12', t: 'carrera', n: 'Ruta del desierto', x: 300, z: 862, f: 170, quien: 'Tati', dice: 'Salimos del aeropuerto y cruzamos el desierto entero. Es la más rápida de todas.', r: [[300, 862], [420, 858], [520, 870], [660, 890], [800, 870], [900, 800], [930, 690], [880, 580], [790, 500], [690, 450], [604, 410]], v: 1, cal: 2, niv: 1, $: 1500, g: 40 },
+  { id: 'c13', t: 'carrera', n: 'Circuito de las dunas', x: 765, z: 584, f: 60, quien: 'Pancho', suelta: 1, dice: 'Dos vueltas por el medio del desierto, sin camino. Mirá las huellas: en la segunda vuelta la arena ya es otra.', r: [[765, 584], [815, 556], [872, 592], [943, 648], [947, 708], [875, 775], [810, 767], [756, 700], [730, 635]], cerrada: 1, v: 2, cal: 1, niv: .6, $: 850, g: 32 },
+  { id: 'c14', t: 'carrera', n: 'La gran travesía', x: 732, z: 782, f: 170, quien: 'Mecha', suelta: 1, dice: 'De una punta a la otra del desierto, por arriba de las dunas grandes. Desinflá un poco las ruedas.', r: [[732, 782], [774, 774], [838, 720], [906, 699], [928, 626], [945, 562], [876, 552], [804, 547], [735, 559], [709, 644]], v: 1, cal: 1.8, niv: 1, $: 1400, g: 40 },
   { id: 'c10', t: 'carrera', n: 'El rey del nevado', x: 560, z: -280, f: 330, quien: 'Pancho', dice: 'La final. Desde la ruta hasta la cumbre, contra los mejores autos del mundo abierto. Arriba hay nieve: llevá cubiertas de nieve o cadenas.', r: [[560, -280], [660, -130], [652, -30], [628, 10], [607, 53], [466, 170], [324, 34], [466, -70], [560, 34], [466, 100], [420, 34], [474, 24]], v: 1, cal: 3, niv: 1.7, $: 6000, g: 100, final: 1 },
   // de noche, en la ciudad: ganando las tres se consigue el Kumo GT
   { id: 'n1', t: 'carrera', noche: 1, n: 'Nocturna del centro', x: -68, z: -462, f: 90, quien: 'Colo', dice: 'De noche la ciudad es nuestra. Dos vueltas, sin preguntar.', r: [[-68, -462], [-68, -528], [44, -528], [44, -476], [-12, -476], [-12, -424], [-68, -424]], cerrada: 1, v: 2, cal: 1.2, niv: .8, $: 900, g: 24 },
@@ -148,8 +152,9 @@ const disponible = a => hist.fama >= a.f && (!a.noche || !window.Dia || Dia.noch
 const objetivo = () => { const l = ACTIVIDADES.filter(pendiente); return l.sort((a, b) => a.f - b.f)[0] || null; };
 
 // ---------- Cajones con repuestos y chasis escondidos
-const CAJAS = [[-150, -60], [-196, 60], [-228, 150], [-58, 222], [30, 180], [146, 100], [176, -172], [-120, -190], [-238, -240], [-260, 280], [300, 60], [110, -60], [-560, 0], [-645, 130], [-520, -140], [-600, 250], [486, -546], [420, -452], [360, -640], [664, -640], [470, -90], [352, 60], [540, 180], [672, 330], [540, 440], [640, 640], [380, 640], [-120, 660], [-478, 484], [-660, 640], [-560, -480], [-430, -540], [-660, -300], [-330, -660], [250, -500], [-420, 60], [92, 584], [-40, -505], [-300, 60], [60, 420]].map(([x, z], i) => { const r = azar(700 + i), lejos = Math.hypot(x, z + 200) / 700, s = RANURAS[i * 5 % 6].id; return { i, x, z, s, n: clamp(1 + (r() * 1.3 + lejos * 1.7 | 0), 1, 3), $: 60 + 20 * (r() * 12 | 0) }; });
-const CHASIS = [{ i: 0, c: 'monster', x: -640, z: -30 }, { i: 1, c: 'camion', x: 486, z: -448 }];
+// Cajones: pocos y escondidos. El número arranca en 100 para no pisar los que ya abrió una partida vieja (esos repuestos siguen en el garage)
+const CAJAS = [[165, -165], [-136, 109], [-245, 312], [405, -502], [411, 184], [505, 335], [-323, 451], [-680, 90], [-485, -515], [-955, -720], [1030, 635], [-824, 355], [465, -1030], [-730, -35], [915, -810], [-205, -170]].map(([x, z], i) => { const r = azar(900 + i), lejos = Math.hypot(x, z + 200) / 700; return { i: 100 + i, x, z, s: RANURAS[i * 5 % 6].id, n: clamp(1 + (r() * 1.3 + lejos * 1.7 | 0), 1, 3), $: 150 + 50 * (r() * 8 | 0) }; });
+const CHASIS = [{ i: 0, c: 'monster', x: -660, z: 70 }, { i: 1, c: 'camion', x: 395, z: -482 }];
 function abrirCaja(c) { hist.cajas.push(c.i); hist.inv.push({ s: c.s, n: c.n }); cobrarH(c.$); guardarHist(); }
 function tomarChasis(c) { hist.chas.push(c.i); const a = autoNuevo(hist.num++, c.c, -1, { ox: 1, suc: .8, e: .3, gan: 1 }); a.p.turbo = 0; a.p.chasis = 0; hist.autos.push(a); guardarHist(); return a; }
 
@@ -158,7 +163,7 @@ class Actividad {
   constructor(d, yo, rivales, pista, red) {
     Object.assign(this, { d, yo, pista, t: 0, queda: d.s ?? null, fin: false, gano: false, aviso: null, largada: 0, golpes: 0, sano: 1, i: 0, combo: 0, pts: 0, dura: 0, corte: 0, mult: 1, rivales: [] });
     if (d.t === 'carrera') {
-      const V = this.V = vistaDe(pista, red, d.r, d.cerrada), n = V.N; this.rivales = rivales; this.meta = d.cerrada ? n * d.v : n - 4; this.PC = Math.max(1, Math.round(this.meta / 90)); this.cadaPC = this.meta / this.PC; this.pc = 1; this.largada = 3.9;
+      const V = this.V = vistaDe(pista, red, d.r, d.cerrada, d.suelta), n = V.N; this.rivales = rivales; this.meta = d.cerrada ? n * d.v : n - 4; this.PC = Math.max(1, Math.round(this.meta / 90)); this.cadaPC = this.meta / this.PC; this.pc = 1; this.largada = 3.9;
       const g = [...rivales, yo]; g.forEach((a, i) => { a.ubicarEn(V, d.cerrada ? -4 - (g.length - 1 - i) * 3.4 + (g.length - 1) * 0 : 3 + (g.length - 1 - i) * 3.4, i % 2 ? -1.9 : 1.9); a.corre = true; a.fin = 0; a.ultima = false; a.preso = false; }); this.puesto = g.length;
     } else if (d.t === 'caza') { const V = this.V = vistaDe(pista, red, d.r, false); this.rivales = rivales; rivales[0].ubicarEn(V, 14, 0); rivales[0].corre = true; rivales[0].preso = false; }
     this.items = d.it ? d.it.map(([x, z]) => ({ x, z, y: pista.altura(x, z), ya: false })) : null;

@@ -24,9 +24,10 @@ const Gomas = {
     const C = conGomas(h).cub, piso = this.pisoDe(a), G = CUBIERTAS[C.t], av = Math.abs(a.vel), cad = h.cad > 0, moj = SUELO.mojado, F = a.F, B = a.F0; this.piso = piso;
     const K = C.d.map(d => this.agarre(C.t, piso, moj, d, cad)), m = (K[0] + K[1] + K[2] + K[3]) / 4; this.k = m; this.m = this.m === undefined ? m : lerp(this.m, m, Math.min(1, dt * 7)); F.mu = B.mu * this.m; a.dibG = K.map(k => k / m); if (B.trepa) F.trepa = B.trepa * (C.t === 'pantanera' ? 1.2 : C.t === 'lisa' ? .85 : 1); F.hunde = B.hunde * lerp(1.15, 1, Math.min(1, m)) * (cad ? .9 : G.hunde);
     const duro = cad && piso !== 'nieve' && piso !== 'barro'; F.velMax = B.velMax * (cad ? duro ? .5 : .72 : 1); if (duro && a.piso && av > 1) a.bacheV = (a.bacheV || 0) + Math.sin((this.vib = (this.vib || 0) + av * dt * 9)) * Math.min(1.6, av * .16);
+    const ds = a.des || 0; a.pisoDuro = piso === 'asfalto' ? 1 : /arena|barro|nieve/.test(piso) ? 0 : .5; if (ds) F.velMax *= 1 - .28 * ds * a.pisoDuro;
     if (!a.piso || dt <= 0) return null;
     // el dibujo se va andando, y mucho más rápido patinando o cruzado
-    const ab = G.vida[piso] ?? 1, r = dt / VIDA_GOMA * ab * (av / 20), pat = (a.patina || 0) * dt / VIDA_GOMA * 9 * ab, lad = Math.min(1, a.derrape || 0) * dt / VIDA_GOMA * 5 * ab; let av2 = null;
+    const ab = (G.vida[piso] ?? 1) * (1 + 2.5 * ds * a.pisoDuro), r = dt / VIDA_GOMA * ab * (av / 20), pat = (a.patina || 0) * dt / VIDA_GOMA * 9 * ab, lad = Math.min(1, a.derrape || 0) * dt / VIDA_GOMA * 5 * ab; let av2 = null;
     if (cad) { if (duro) { h.cad = Math.max(0, h.cad - dt * av / 20 / 150); if (!h.cad) { av2 = ['Se cortaron las cadenas', 2.4]; this.vestir(a, h); } } else h.cad = Math.max(.02, h.cad - dt * av / 20 / 1500); }
     else for (let i = 0; i < 4; i++) { const an = C.d[i]; if (h.rot[i] >= .7) continue; C.d[i] = Math.max(-.2, an - r - lad * (i > 1 ? 1 : .7) - pat * (i > 1 || F.trac4 > 0 ? 1 : 0));
       if (an > .25 && C.d[i] <= .25) av2 ||= ['Te queda poco dibujo en las cubiertas', 2.6]; if (an > 0 && C.d[i] <= 0) av2 = [`Cubierta pelada: ${RUEDA[i]}. Puede reventar`, 3.2];
@@ -83,6 +84,9 @@ const Gomas = {
     }); this.gastarVista({ modelo: M }, C, rev, true);
   },
   gastarVista(a, C, rev, ya) { a.modelo.ruedas.forEach((w, i) => { const o = w.goma; if (!o) return; const f = !!(rev || AV.on && a === yo && autoSel().rev)?.[i], d = Math.max(0, C.d[i]); if (ya || f !== o.f || Math.abs(d - o.d) > .02) { o.d = d; o.f = f; this.forma(o.q, o.g, d, f); } }); },
+  // presión: 0 normal, .5 baja, 1 muy baja. El auto trae un compresor chico
+  AIRE: [['Ruedas con presión normal', 0], ['Ruedas a media presión', .5], ['Ruedas casi desinfladas', 1]],
+  aire(h) { const k = this.AIRE.findIndex(q => q[1] === (h.des || 0)); h.des = this.AIRE[(k + 1) % 3][1]; yo.des = h.des; return this.AIRE[(k + 1) % 3][0]; },
   vestir(a, h) { this.poneModelo(a.modelo, conGomas(h).cub, h.cad > 0, h.rev); }
 };
 hist.gom ||= []; hist.cad ||= [];

@@ -53,7 +53,7 @@ class Zona {
     if (this.activa <= 0) return false; this.activa -= dt;
     if (this.tipo === 'barro') {
       const k = Math.min(.2, dt * 3.2), umbral = .085;
-      for (let a = 1; a < N - 1; a++) for (let b = 1; b < L - 1; b++) { const i = a * L + b, h = this.F[i] + d[i]; for (const j of [i + 1, i + L]) { const g = h - this.F[j] - d[j], e = Math.abs(g) - umbral; if (e > 0) { const q = Math.min(e * k, (g > 0 ? d[i] : d[j]) * .25); if (g > 0) { d[i] -= q; d[j] += q; } else { d[i] += q; d[j] -= q; } } } if (d[i] < this.inicial[i]) d[i] += (this.inicial[i] - d[i]) * dt * .012; }
+      for (let a = 1; a < N - 1; a++) for (let b = 1; b < L - 1; b++) { const i = a * L + b, h = this.F[i] + d[i]; for (const j of [i + 1, i + L]) { const g = h - this.F[j] - d[j], e = Math.abs(g) - umbral; if (e > 0) { const q = Math.min(e * k, (g > 0 ? d[i] : d[j]) * .25); if (g > 0) { d[i] -= q; d[j] += q; } else { d[i] += q; d[j] -= q; } } } if (d[i] < this.inicial[i]) d[i] += (this.inicial[i] - d[i]) * dt * .002; }
     } else {
       const sub = 2, c = 62, h = dt / sub; for (let s = 0; s < sub; s++) {
         for (let a = 1; a < N - 1; a++) for (let b = 1; b < L - 1; b++) { const i = a * L + b; if (this.nivel - this.F[i] < .01) { this.v[i] = 0; continue; } this.v[i] += (d[i - 1] + d[i + 1] + d[i - L] + d[i + L] - 4 * d[i]) * c * h; this.v[i] *= 1 - 1.5 * h; }
