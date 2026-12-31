@@ -1,8 +1,8 @@
 {
-"version": "1.4.0",
-"ref": "d6c720efa662c6dd7a1e2a69709bbbcae1866f60",
+"version": "1.4.1",
+"ref": "3d3fd6ab53be6900b13dcdf54a6cf9e2086fb154",
 "electron": "45.8.3",
-"notas": "choques vistosos: la chapa se abolla donde peg\u00e1s, el auto puede dar tumbos, saltan chispas y vidrios, y los golpes fuertes se ven en c\u00e1mara lenta",
+"notas": "el juego ya no tiene voz: los avisos salen en carteles y la m\u00fasica queda como estaba",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -33,8 +33,8 @@
 "87bea23eaaaeb69ed2a687734cdb54e8dd37f9abd02b19501d744a20e154e77a"
 ],
 "app/index.html": [
-41833,
-"616167d489dbe7487078294a6e0202e5d2278946adf30be393f8218caaa05030"
+41721,
+"c83b9fed61f8f5db2ec7206dcac1049377e65e99035a00ba55ab3664933a93b4"
 ],
 "app/js/auto.js": [
 34442,
@@ -89,8 +89,8 @@
 "6554af951beb300aef2585e54217520cc6074ea95f29502c7746c41c4585b117"
 ],
 "app/js/juego.js": [
-93322,
-"1b7a38ef89533afefbb94a9349a9946569ab374b60ac7b2a37144a6ea166a592"
+93073,
+"a58ee93efb325316579c35bd25836804a9697b3455c5aa34e3bfed5fc6838d40"
 ],
 "app/js/locos.js": [
 11958,
@@ -137,8 +137,8 @@
 "33e24a45fb5836b5789fb44a560848e088d5d7891a3f4bd2636c4d66c217d2b2"
 ],
 "app/js/sonido.js": [
-9717,
-"8b5e462304f1b24abd3259f5ee42546a341f30e21fbd601c9149432cdd49c8b1"
+9699,
+"f2b36019cf57eef9be56b7fcaec13017af586927517e64193035a03b2db1ca0f"
 ],
 "app/js/surcos.js": [
 6881,
@@ -157,8 +157,8 @@
 "a975d9144adc1b602a912380a2b1818901a268f2ecca536ab6d57b7e7f5362a2"
 ],
 "app/js/version.js": [
-313,
-"2060b4761c21ea5cc71f9f121099b99dd69ea0ca5ffc8481549ec8500b4cdbb1"
+253,
+"5429c278346fb19a43d643309dd5e3acd2dcae2ddace7dc028f17b89c58dcfef"
 ],
 "app/js/vivas.js": [
 14372,
@@ -173,8 +173,8 @@
 "e02976ec8db41b2547779567ecd50a9756cea5cd3a4335ae4119b45a509c9cb2"
 ],
 "app/js/voz.js": [
-5744,
-"39fe293b4645fb0a152114953c41c86a3af38469280c5605ed87371e2ee53990"
+1906,
+"ef933700cb231b1f59856b486ea87225db3a07dc9d2bf2193daabd35dd1d08ae"
 ],
 "app/js/zonas.js": [
 5709,
@@ -306,7 +306,7 @@
 ],
 "app/package.json": [
 104,
-"1c05aa36f7bde152ffe0a9a24cd9ee4db26b91e9ebe4cde83c46b94a55078af5"
+"aa8f96d618212f150608d70d43bda12f8f855328ae80fdf2324fa5c8272d9707"
 ],
 "app/preload.js": [
 490,
@@ -547,294 +547,6 @@
 "app/texturas/tierra_n.jpg": [
 26088241,
 "75807f71c0b7ed8b5d3e7c27d1c40df579a8f85845531b402d8d4c75bcedaa89"
-],
-"app/voces/afuera_0.ogg": [
-9065,
-"ddc43a6502bc47ab942683551085ac7c343f73846ca91fc26920306ffcfc0970"
-],
-"app/voces/afuera_1.ogg": [
-10174,
-"f9b9530922c0a73ade27dc66fc66aed35b883041bd9b38ce75ac38abc5580f70"
-],
-"app/voces/afuera_2.ogg": [
-11043,
-"ebeef95620274d9b931cdb7b54b793231848cd801a2a2e25afa217c91149a258"
-],
-"app/voces/atrapado_0.ogg": [
-9158,
-"c02e6e1f0f7530622194cdba41492b5c4fea68f7fd861f39aaa9e302180d5c51"
-],
-"app/voces/atrapado_1.ogg": [
-10065,
-"9fb7945ca536272481d1e71c22c9f139390d10f9876cc74b701604036378799f"
-],
-"app/voces/atrapado_2.ogg": [
-10228,
-"da5489024ae14a00a9ad750b9bcc0111eb09118eac8c59f0f54e73706b037e3a"
-],
-"app/voces/barro_0.ogg": [
-13509,
-"4b2df7575acc428f2a8ecc5fcadd832b8fbd88921e19f84bd57943401cbd8510"
-],
-"app/voces/barro_1.ogg": [
-12568,
-"f6be3c2362dec84814371fa3b639bef8749882840f4b0751b75d0b3bab83b50b"
-],
-"app/voces/bateria_0.ogg": [
-18852,
-"fa98df8027d64c919602ff1aaa95adc5529ce453389d59502a67d1a2e5dd9250"
-],
-"app/voces/bateria_1.ogg": [
-10637,
-"076484e1d5214173533c7ba03cc21640503bbbdadeb34ec2978ed5a117ced3d1"
-],
-"app/voces/bronca_Colo_0.ogg": [
-11686,
-"e38cb428641b4d4da3c2b798352bd70b66ee0767dc15c8045b18afe66cbf6ca5"
-],
-"app/voces/bronca_Mecha_0.ogg": [
-12306,
-"ffdcc2ef20675bae5c45aa9906f2babe4c7648f32e0dccb5f09f4f0eacb20c1f"
-],
-"app/voces/bronca_Pancho_0.ogg": [
-12478,
-"550676797d2d18a56b913b90cb9f32848e964e687f45d0a08b94ff1a3de3a8ad"
-],
-"app/voces/bronca_Rulo_0.ogg": [
-11660,
-"0948ce2b61d3421e1849ddb85d71cbd7ca711dd09b74773d532e3c4c66f0f1ef"
-],
-"app/voces/bronca_Tati_0.ogg": [
-12080,
-"018158ae937a1cd09162e2be3523794f8bf9b954f899453e1ec74fe23204dc50"
-],
-"app/voces/copa_0.ogg": [
-14488,
-"8bee175683e951520e762a16940a8c3b8c21f67cb4542cb8b2cc6fe2b82bb1f5"
-],
-"app/voces/cuenta_0.ogg": [
-12687,
-"c8ed28e7ac723d4a4957dc7f96421c578094d354b7f422e79157e5fb1447d9c1"
-],
-"app/voces/cuenta_1.ogg": [
-14143,
-"7b84966051d9624c30cda1d9eac7fa6c72f63bfe207f54140c2b1585ca5298f6"
-],
-"app/voces/derrape_0.ogg": [
-8159,
-"cb965717caaf2b9482481572dfe4856303a71b83a3811757852d8762f6a17de1"
-],
-"app/voces/derrape_1.ogg": [
-11693,
-"046da476942c3c7f1ca998c92e5ff19d072a13aa4856eefc4b3ea2d17bbde3d5"
-],
-"app/voces/derrape_2.ogg": [
-13390,
-"343732f48195ff4f092b85707ee656ea0915c91149451d4695ba006183a94c56"
-],
-"app/voces/gane_0.ogg": [
-18998,
-"a82e8174ba436478b9629fa007711b9a438127178457ac3628efc5b08e682081"
-],
-"app/voces/gane_1.ogg": [
-15048,
-"2ac1a0762afe79f6995a63b8c9a5888ac6dd88c927ce240ccc233fd0314b3044"
-],
-"app/voces/gane_2.ogg": [
-13222,
-"9f3c6a18d27c549ab9af7480af80ae4ee0c208b8e3c646b98a6c5d9fc1d84810"
-],
-"app/voces/gano_0.ogg": [
-13852,
-"ed85b8924e5bd28bec7a24fab78fed7cf4594d3bc39ac97bf0a9cc27a9a8909b"
-],
-"app/voces/gano_1.ogg": [
-14013,
-"c3c59226bbe03ff5f5f494b95d2c7ad8bef7b9c4772efa4da82087e466114135"
-],
-"app/voces/gano_2.ogg": [
-13649,
-"ff8e413855cc1553a6f16e67cbf96c124a5c0ea10bbc64a40b6fe9ba787dec1c"
-],
-"app/voces/golellos_0.ogg": [
-14393,
-"baea9a4b5c171a360dd798bdf97c65a5a9b9f9bcf4df938183f37a9e1ed26ccb"
-],
-"app/voces/golellos_1.ogg": [
-16808,
-"2885d2acddf4529abe8c3b52d6c8b7a7754b9f8603165ee4f4d86d8d158efe19"
-],
-"app/voces/golmio_0.ogg": [
-11946,
-"173df09dd97ce462824fe8cd7c80e6cddca642f3f39c15d96894b1220c49b6ac"
-],
-"app/voces/golmio_1.ogg": [
-12496,
-"adcb8d51d32d036fccd6078ef26e732d2fdd5ca03c75b8c4522f1b3dd8b95de5"
-],
-"app/voces/golmio_2.ogg": [
-11248,
-"6af730dc9b5edfde95d77167dbcc0e179f788241ea734a38e46680386effdab9"
-],
-"app/voces/golnos_0.ogg": [
-10955,
-"65c07d7e726ec10a52d496e8ce9c8cd0eb8285310dc262a21e15f5b7a26f37ec"
-],
-"app/voces/golnos_1.ogg": [
-14678,
-"0bd37ba27a6ef83a79ef35c97c2017d1ccb53bb00ed213e611f0c68f18a2521d"
-],
-"app/voces/golpe_0.ogg": [
-8950,
-"41950406de72839ae6b89e78ce049e7178c96401f67bb1dc48b87b6d3536077d"
-],
-"app/voces/golpe_1.ogg": [
-8688,
-"d59a89103a2e9a460136065dc5bca0ae4086066af1329b54034502306d7903fa"
-],
-"app/voces/golpe_2.ogg": [
-10741,
-"f9ccc0c967929a37f6086855b04be9262ab1a9caa6a6376cb24351af9d3d7b3d"
-],
-"app/voces/indice.json": [
-511,
-"0ff10c793dd2fab160b9be78fa01f5ed408fe3884b4301ded834254c079f629e"
-],
-"app/voces/largan_0.ogg": [
-10798,
-"15e86edc9ccf16a70d701e7c8273700a70e3d492353d7c6e3d7751bb4c5fc4d8"
-],
-"app/voces/largan_1.ogg": [
-14375,
-"62b6c22e139f11335e4a9181a43d96585183a1b4752e515ef73abec6ee365f32"
-],
-"app/voces/largan_2.ogg": [
-11360,
-"f330a89e65757f65385308897a7a320e06bf2be0f96791e7a36f0d10ff60e713"
-],
-"app/voces/lluvia_0.ogg": [
-15318,
-"73633c23ac82de878cc774bed4def068401364a11171aa0fcca6407b83e580dd"
-],
-"app/voces/lluvia_1.ogg": [
-17011,
-"10187dea928865bdb171bb99560b8e2c7cb5f1949360bc99a5e2340a5e1f3197"
-],
-"app/voces/oro_0.ogg": [
-18008,
-"4e0d6c46c156c4925e47c4f88fa3ed249335f6d987305f22e1963d2471a2c563"
-],
-"app/voces/perdi_0.ogg": [
-18226,
-"a204b4288cd550c7c0655ab7220051882f4432902acaffec8fb903a7899efc22"
-],
-"app/voces/perdi_1.ogg": [
-12812,
-"a98c7c3682ad14a69fb71a92726f2eb82cbf88f2b575dc55e62045f701f261c8"
-],
-"app/voces/pierdo_0.ogg": [
-14136,
-"de47e6412a8b96305739ebf135b3814e5d7caa3f6c8f4ea696eb714c1430fe82"
-],
-"app/voces/pierdo_1.ogg": [
-11723,
-"5a4eb8bb965011bb2229a57a9a532ab446c6f67c47853ff67ce7e70fe2e89b4d"
-],
-"app/voces/pierdo_2.ogg": [
-12034,
-"90d4855b5a795aaebbc211c0caca3f7218ce14f393edfe35ac2ebd374ac8b28d"
-],
-"app/voces/pieza_0.ogg": [
-12205,
-"6d4fdae8450d2542111b6c7eabcaf26041f6da5a1637e80f29ed3079b9b01583"
-],
-"app/voces/pieza_1.ogg": [
-14809,
-"8fd7748f11d8dff2246a1c03bb1f08e1a22c0abc8f1406ab6d1ae6d617d83420"
-],
-"app/voces/podio_0.ogg": [
-17591,
-"141cc3634a6fbb6a3a650c8573f8928fd6f5dacb6d6501e961a68d9598fbf202"
-],
-"app/voces/podio_1.ogg": [
-11094,
-"55fb49bb34a7ce96c2b59ef1f1511269fd537fe7dc8c975f102446f0416dea1c"
-],
-"app/voces/primero_0.ogg": [
-10810,
-"28d0525204ec98a78dc8172a4adbe4073904d65c8e3cb9b8957fcd1407d3bc4a"
-],
-"app/voces/primero_1.ogg": [
-13876,
-"52f958afeb6f6de9cc8397159dd0788011d2f72cb1e6c113f422173568c5e02d"
-],
-"app/voces/primero_2.ogg": [
-13615,
-"1f56c01f99d0565abf2b456a7ea990483e101746fe5e1a4be1f84ea07b7c0ec5"
-],
-"app/voces/punta_Colo_0.ogg": [
-11352,
-"045aa394e22b6f3db5f5426abc9e7da4b65abe0b0160e70b6cdf3ec176d9faea"
-],
-"app/voces/punta_Mecha_0.ogg": [
-11550,
-"5b17d0a2a5f257f14d961e86869b7127f2e1d8b39fa18a1841a8cc26f6dee1b9"
-],
-"app/voces/punta_Pancho_0.ogg": [
-12251,
-"14fdb4fdc0d805f5b90616a5ce166c047adfe72facf27f9fc7a2ec895816026e"
-],
-"app/voces/punta_Rulo_0.ogg": [
-11457,
-"6cb189e14ddde0de907e94dc45ac948618a9e81301c841ab8d970883858cbaeb"
-],
-"app/voces/punta_Tati_0.ogg": [
-11638,
-"f8369cc108d5b090bee4c0ebf6ae2e7d16601e9f0dc4db2f6a4a81e2e6c91f9f"
-],
-"app/voces/record_0.ogg": [
-15860,
-"8d4aa22a32ac599185292a82fae95d8be5840539e8ff90fc697d70390c200978"
-],
-"app/voces/record_1.ogg": [
-13944,
-"26a8b94c60d605d543d7cdb76c6c42008fa026499e3b2a8ba99cd99509961cf0"
-],
-"app/voces/salto_0.ogg": [
-9786,
-"b3e018492bbf95eda086a27c0c346fb3f932ed4623cf3c3379a86b3866beb105"
-],
-"app/voces/salto_1.ogg": [
-11751,
-"d8882d0a44e8ac7f7664073457c69258f6b9d4ab6e2752ef8018e12d499e27ea"
-],
-"app/voces/salto_2.ogg": [
-10898,
-"3bea1065f535cfc28706bad60562e5ff6e2e05c7f725db82948ed576c99b0c09"
-],
-"app/voces/trompo_0.ogg": [
-15442,
-"4f28e87c59b0ab0b29e5e682aaa5a4c7bbdd90ee6b0a4c527d80cd600ef69d56"
-],
-"app/voces/trompo_1.ogg": [
-10673,
-"7e3bf2a635a8f1648a9903702402a5a8ed454c30c649784c032acd0a1849196f"
-],
-"app/voces/ultimo_0.ogg": [
-17542,
-"3633abae245d39b06d2ab293629379d9c02756c733635469a5b9d762c6f01f29"
-],
-"app/voces/ultimo_1.ogg": [
-15301,
-"0f5615e79bae9dab698acd337c3fd007866f6e54cdd39ca7c6b748245a373943"
-],
-"app/voces/vuelta_0.ogg": [
-14116,
-"e9b9d45da0210c8a0ab6fa33d6315b220c97c4b0a3c02b7aa5f2a1df63dfba7c"
-],
-"app/voces/vuelta_1.ogg": [
-12242,
-"1ff12132386e8d47433ca65cbde0dc715f774f4586e069e74e99dc95cfa4d397"
 ],
 "volante.exe": [
 1127917,
