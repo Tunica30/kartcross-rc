@@ -1,7 +1,7 @@
 // RECURSOS: carga modelos (Blender) y texturas, y define los materiales PBR.
 const R = { tex: {}, mod: {} };
 const U = { // uniformes compartidos por todos los sombreadores
-  uT: { value: 0 }, uMojado: { value: 0 }, uLluvia: { value: 0 }, uViento: { value: 1 }, tRuido: { value: null }, uSolDir: { value: new THREE.Vector3(0, 1, 0) }, uSolCol: { value: new THREE.Color(1, 1, 1) }
+  uT: { value: 0 }, uMojado: { value: 0 }, uLluvia: { value: 0 }, uViento: { value: 1 }, tRuido: { value: null }, uSolDir: { value: new THREE.Vector3(0, 1, 0) }, uSolCol: { value: new THREE.Color(1, 1, 1) }, uNoche: { value: 0 }
 };
 // --- Retoques al sombreador estándar, una sola vez para todos los materiales
 {
@@ -61,16 +61,51 @@ const MATS = {
   pano: () => ({ color: '#ffffff', roughness: .95, normalMap: T('goma_n', 1.4), normalScale: v2(.5) }), maderaOscura: () => ({ color: '#a87650', map: T('madera_d', .3, .1), normalMap: T('madera_n', .3, .1), normalScale: v2(.35), roughness: .42 }), pantalla: () => ({ color: '#f6e7c4', emissive: '#ffdf9a', emissiveIntensity: .35, roughness: .9, side: 2 }), chocolate: () => ({ color: '#3a1d0e', roughness: .15 }),
   libroA: () => ({ color: '#8d2f2a', roughness: .7 }), libroB: () => ({ color: '#2f4f74', roughness: .7 }), libroC: () => ({ color: '#d3bd85', roughness: .75 }), libroD: () => ({ color: '#35604a', roughness: .7 }), libroE: () => ({ color: '#e3ded2', roughness: .75 }),
   revoque: () => ({ color: '#ffffff', roughness: .9, normalMap: T('goma_n', .35), normalScale: v2(.35), moja: .6 }), teja: () => ({ color: '#ffffff', roughness: .8, normalMap: T('goma_n', .5, .5), moja: .8 }), chapaGris: () => ({ color: '#8b9299', metalness: .5, roughness: .45, moja: .5 }), baldosa: () => ({ color: '#d9d5cc', roughness: .25 }),
+  // edificios: revoque con chorreaduras, ladrillo a la vista y vidrios con una habitación detrás
+  fachada: () => ({ color: '#ffffff', roughness: .92, normalMap: T('goma_n', .35), normalScale: v2(.4), muro: 1, moja: .6 }), ladrilloV: () => ({ color: '#ffffff', roughness: .9, muro: 2, moja: .8 }), piedraC: () => ({ color: '#cfc8ba', roughness: .85, normalMap: T('goma_n', .5), normalScale: v2(.3), muro: 3, moja: .6 }), vidrioN: () => ({ color: '#0b0f12', metalness: .15, roughness: .05, emissive: '#ffffff', emissiveIntensity: 1, cuarto: 1 }),
+  tejaN: () => ({ color: '#ffffff', roughness: .78, muro: 6, moja: .9 }), persiana: () => ({ color: '#d8d2c4', roughness: .6, muro: 4 }), hierro: () => ({ color: '#1d2023', metalness: .6, roughness: .5 }), cristalV: () => ({ color: '#8fb3b4', metalness: .3, roughness: .06, transparent: true, opacity: .34, depthWrite: false }), membrana: () => ({ color: '#8c8f90', roughness: .8, moja: 1 }), tanqueN: () => ({ color: '#3a4046', roughness: .6, moja: .5 }), lonaVerde: () => ({ color: '#2f6d4a', roughness: .85, side: 2, moja: .5 }),
+cartelL: () => ({ color: '#ffffff', roughness: .45, map: letreros(), emissive: '#ffffff', emissiveMap: letreros(), emissiveIntensity: .12, cartel: 1 }),
   ventana: () => ({ color: '#17222b', metalness: .6, roughness: .08, emissive: '#ffcf86', emissiveIntensity: 0 }), cristal: () => ({ color: '#b9d3dc', metalness: .2, roughness: .03, transparent: true, opacity: .22, depthWrite: false }), pantallaV: () => ({ color: '#0c1a14', emissive: '#37e08a', emissiveIntensity: 1.6, roughness: .2 }), aguaF: () => ({ color: '#3f8fa6', metalness: .1, roughness: .06 }),
   luzR: () => ({ color: '#5a0a08', emissive: '#ff2a12', emissiveIntensity: 1.6 }), luzA: () => ({ color: '#6a4a08', emissive: '#ffae12', emissiveIntensity: .12 }), luzV: () => ({ color: '#0a4a1a', emissive: '#2aff5a', emissiveIntensity: .25 }), pinturaE: () => ({ color: '#ffffff', metalness: .3, roughness: .3, clearcoat: 1, clearcoatRoughness: .06, fis: 1 }),
   plasticoAzul: () => ({ color: '#1f5fb0', roughness: .4, moja: .4 }), pelo: () => ({ color: '#3a2618', roughness: .8 }),
   hojaSeca: () => ({ color: '#b07a35', roughness: .8, side: 2, moja: .5 }), tela: () => ({ color: '#ffffff', roughness: .92, normalMap: T('goma_n', .5) }), gorra: () => ({ color: '#ffffff', roughness: .85 }), jean: () => ({ color: '#33476b', roughness: .95, normalMap: T('goma_n', .5) }), zapatilla: () => ({ color: '#e9e7e2', roughness: .7 }), piel: () => ({ color: '#c58f6a', roughness: .62 }), ojo: () => ({ color: '#15110e', roughness: .15 })
 };
+// Paredes: todo sale de la posición dentro del edificio, y cada edificio tiene sus propias manchas
+const MURO_GLSL = t => ({ clave: 'muro' + t, u: { tMr: U.tRuido }, vp: 'varying vec3 vOb,vOn;varying float vId;', v: '#ifdef USE_INSTANCING\nvId=instanceMatrix[3].x*.37+instanceMatrix[3].z*.71;\n#else\nvId=0.;\n#endif\nvOb=position;vOn=normal;',
+  fp: 'varying vec3 vOb,vOn;varying float vId;uniform sampler2D tMr;', color: `{vec3 an=abs(vOn);float u=an.x>an.z?vOb.z:vOb.x,y=vOb.y,h=an.y<.6?1.:0.;vec4 g=texture2D(tMr,vec2(u,y)*.045+vId),f=texture2D(tMr,vec2(u,y)*.31+vId*.3);
+    ${t === 2 ? 'vec2 q=vec2(u*2.1,y*6.2);float fi=floor(q.y);q.x+=mod(fi,2.)*.5;vec2 c=fract(q),aa=fwidth(q)+.02;float ju=max(smoothstep(.06+aa.x,.06,min(c.x,1.-c.x)*.5+.02),smoothstep(.12+aa.y,.12,min(c.y,1.-c.y)+.02));ju=mix(ju,.22,smoothstep(.35,.9,aa.y));float k=fract(sin(dot(vec2(floor(q.x),fi),vec2(12.99,78.23)))*43758.5);k=mix(k,.5,smoothstep(.5,1.4,aa.y));vec3 la=mix(vec3(.40,.145,.085),vec3(.56,.25,.15),k)*(.78+f.g*.45);diffuseColor.rgb*=mix(la,vec3(.52,.48,.43),ju*.8);' : ''}
+    ${t === 1 ? 'float de=smoothstep(.60,.66,g.r*.7+f.g*.4);diffuseColor.rgb*=mix(1.,.80,smoothstep(.35,.75,g.g));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.38,.33)*(.7+f.r*.5),de*.55*h);' : ''}
+    ${t === 4 ? 'float s=fract(y*7.),aw=fwidth(y*7.);diffuseColor.rgb*=mix(.55+.45*smoothstep(.0,.28,s)*smoothstep(1.,.86,s),.86,smoothstep(.4,1.,aw));' : ''}
+    ${t === 6 ? 'float su=smoothstep(.3,.5,abs(vOn.y)),r=vOb.z*2.3,fr=fract(r*sign(vOb.z)),fi=floor(r),x=vOb.x*2.7,ax=fwidth(x),az=fwidth(r);float on=mix(.62+.38*sqrt(abs(sin(x*3.1416))),.88,smoothstep(.4,1.2,ax)),es=mix(mix(.50,1.,smoothstep(0.,.22,1.-fr))*(.82+.18*fr),.86,smoothstep(.4,1.2,az));float k=fract(sin(dot(vec2(floor(x),fi),vec2(12.99,78.23)))*43758.5);diffuseColor.rgb*=mix(1.,on*es*mix(.80+.35*k,1.,smoothstep(.5,1.4,az)),su);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.17,.12),smoothstep(.62,.78,g.g*.7+f.r*.35)*.45*su);' : ''}
+    ${t < 4 ? 'float ch=texture2D(tMr,vec2(u*.42+vId,y*.018)).g;diffuseColor.rgb*=1.-h*.26*smoothstep(.48,.78,ch)*(.6+.4*g.r);diffuseColor.rgb*=mix(1.,.70+f.r*.25,h*smoothstep(1.9,.1,y+g.g));diffuseColor.rgb*=.90+f.g*.2;' : ''}}` });
+// Letreros de los locales: una sola imagen con todos, y cada local toma el suyo
+function letreros() {
+  if (R.letr) return R.letr; const N = [['FARMACIA', '#0f6b3a', '#fff'], ['PANADERÍA', '#6b3a1c', '#ffe2a8'], ['KIOSCO 24 HS', '#b3202a', '#fff'], ['FERRETERÍA', '#d9a01c', '#1b1d20'], ['VERDULERÍA', '#2f6d3a', '#fff6d0'], ['BAR EL PIÑÓN', '#16232f', '#ffcf7a'], ['ROTISERÍA', '#8d2a1c', '#fff'], ['HOBBY RC', '#1b4f9c', '#fff']];
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1024; const g = c.getContext('2d'); N.forEach(([t, a, b], i) => { g.fillStyle = a; g.fillRect(0, i * 128, 1024, 128); g.fillStyle = b; g.globalAlpha = .55; g.fillRect(16, i * 128 + 14, 992, 3); g.fillRect(16, i * 128 + 111, 992, 3); g.globalAlpha = 1; g.font = '800 84px "Barlow Condensed",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 512, i * 128 + 68, 900); });
+  const x = new THREE.CanvasTexture(c); x.flipY = false; x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 12; return R.letr = x;
+}
+const CARTEL_GLSL = { clave: 'cartel', v: `{vec2 q=vMapUv;float k=floor(q.x),f=0.;
+  #ifdef USE_INSTANCING
+  f=floor(abs(instanceMatrix[3].x*.31+instanceMatrix[3].z*.17));
+  #endif
+  vMapUv=vec2(q.x-k,(mod(k+f,8.)+clamp(q.y,.01,.99))/8.);vEmissiveMapUv=vMapUv;}` };
+const CUARTO_GLSL = { clave: 'cuarto', u: { uNoche: U.uNoche, uSolCol: U.uSolCol }, vp: 'varying vec2 vQ;varying vec3 vVd;flat varying vec2 vIn;', v: `{mat4 mm=modelMatrix;
+  #ifdef USE_INSTANCING
+  mm=modelMatrix*instanceMatrix;
+  #endif
+  vec3 w=(mm*vec4(position,1.)).xyz,N=normalize(mat3(mm)*normal),D=w-cameraPosition,T=normalize(cross(vec3(0.,1.,0.),N));vVd=vec3(dot(D,T),D.y,-dot(D,N));vQ=uv;vIn=fract(mm[3].xz*.137);}`,
+  fp: 'varying vec2 vQ;varying vec3 vVd;flat varying vec2 vIn;uniform float uNoche;uniform vec3 uSolCol;float hz(float a){return fract(sin(dot(vec3(floor(vQ.x),vIn*61.),vec3(12.99,7.23,3.71))+a*2.17)*437.5);}',
+  // la habitación: se busca contra qué pared, piso o techo choca la mirada
+  luz: `{vec3 d=normalize(vVd)/vec3(1.25,1.25,2.2);d.z=max(d.z,1e-3);vec3 p=vec3(vec2(fract(vQ.x),1.-vQ.y)*2.-1.,0.),iv=1./(d+vec3(1e-5));vec3 t=abs(iv)-vec3(p.xy,0.)*iv;t.z=iv.z;float k=min(min(t.x,t.y),t.z);vec3 q=p+d*k;
+    vec3 pa=mix(vec3(.62,.55,.45),vec3(.42,.50,.55),hz(1.)),c;if(k==t.z){c=pa;vec2 r=q.xy-vec2(hz(2.)-.5,.12);c=mix(c,vec3(.18,.13,.10)+hz(3.)*.3,step(abs(r.x),.34)*step(abs(r.y),.24));c=mix(c,vec3(.16,.11,.08),step(q.y,-.38)*step(abs(q.x+hz(4.)-.5),.55));}else if(k==t.x)c=pa*.72;else c=q.y>0.?vec3(.8):vec3(.30,.19,.11);
+    float so=mix(1.,.34,clamp(q.z,0.,1.));float cu=.18+.5*hz(5.)*step(.35,hz(6.)),bo=abs(p.x),pl=.75+.25*sin(p.x*38.);float co=smoothstep(1.-cu-.02,1.-cu,bo);c=mix(c*so,mix(vec3(.80,.76,.68),vec3(.55,.60,.62),hz(7.))*pl*.8,co);
+    float en=step(.45,hz(8.))*uNoche;vec3 li=mix(vec3(1.,.70,.36),vec3(.92,.95,1.),step(.8,hz(9.)));totalEmissiveRadiance=c*(uSolCol*.055+.10*(1.-uNoche)+li*en*1.5);}` };
 const hechos = {};
 function material(n, d, unico) {
   if (!unico && hechos[n]) return hechos[n];
-  const { fis, moja, rocosa, mate, ...o } = (MATS[n] || (() => ({ color: '#ff00ff' })))(d || AUTOS[0]), m = fis ? new THREE.MeshPhysicalMaterial(o) : new THREE.MeshStandardMaterial(o); m.name = n; m.vertexColors = true; if (mate) m.clearcoat = .001;
+  const { fis, moja, rocosa, mate, muro, cuarto, cartel, ...o } = (MATS[n] || (() => ({ color: '#ff00ff' })))(d || AUTOS[0]), m = fis ? new THREE.MeshPhysicalMaterial(o) : new THREE.MeshStandardMaterial(o); m.name = n; m.vertexColors = true; if (mate) m.clearcoat = .001;
   if (rocosa) parche(m, { clave: 'roca', u: { tT: { value: R.tex.tierra_d } }, fp: 'uniform sampler2D tT;', color: 'float rk=texture2D(tT,vNormalMapUv).r*.6+texture2D(tT,vNormalMapUv*.23).r*.4;diffuseColor.rgb*=.30+rk*1.25;' });
+  if (muro) parche(m, MURO_GLSL(muro)); if (cuarto) parche(m, CUARTO_GLSL); if (cartel) parche(m, CARTEL_GLSL);
   if (moja && !unico) mojable(m, moja); if (!unico) hechos[n] = m; return m;
 }
 // Mallas instanciadas de un modelo: una por cada material
@@ -84,7 +119,7 @@ function instanciar(nombre, lista, { sombra = true, tinte = null, mat = material
 }
 
 async function cargarRecursos(avance, tope = 4096) { // tope: lado máximo de las texturas según la calidad gráfica
-  const base = window.BASE || '', tx = { agua_n: 0, barro_n: 0, carbono_d: 1, carbono_n: 0, cesped_d: 2, cesped_n: 0, corteza_d: 2, corteza_n: 0, escamas_n: 0, goma_n: 0, hojas: 1, agujas: 1, madera_d: 2, madera_n: 0, ruido: 0, tierra_d: 0, tierra_n: 0 }, mods = ['auto', 'monster', 'rally', 'buggy', 'truggy', 'camion', 'drift', 'toro', 'kumo', 'gaviota', 'monte', 'cometa', 'pulga', 'chata', 'lobo', 'arenero', 'patio', 'arboles', 'lugares', 'publico', 'obra', 'skate', 'casa', 'ciudad', 'accesorios', 'transito']; let n = 0; const tot = Object.keys(tx).length + mods.length;
+  const base = window.BASE || '', tx = { agua_n: 0, barro_n: 0, carbono_d: 1, carbono_n: 0, cesped_d: 2, cesped_n: 0, corteza_d: 2, corteza_n: 0, escamas_n: 0, goma_n: 0, hojas: 1, agujas: 1, madera_d: 2, madera_n: 0, ruido: 0, tierra_d: 0, tierra_n: 0 }, mods = ['auto', 'monster', 'rally', 'buggy', 'truggy', 'camion', 'drift', 'toro', 'kumo', 'gaviota', 'monte', 'cometa', 'pulga', 'chata', 'lobo', 'arenero', 'patio', 'arboles', 'lugares', 'publico', 'obra', 'skate', 'casa', 'ciudad', 'accesorios', 'transito', 'edificios']; let n = 0; const tot = Object.keys(tx).length + mods.length;
   const ok = () => avance(++n / tot), traer = async u => { const r = await fetch(base + u); if (!r.ok && r.status) throw new Error(u); return r; };
   // terreno del mundo abierto ya calculado (datos/campo.bin) y su mapa; si faltan, se calculan en el momento
   const campo = async () => { try {

@@ -323,9 +323,10 @@ function tablaHud() {
 }
 // Mapa redondo que gira con el auto. marcas(g, k) dibuja encima, en coordenadas del mundo
 const Radar = {
+  capas(R) { return this.cap ||= [g => { g.beginPath(); g.arc(0, 0, R, 0, 7); g.shadowColor = '#000b'; g.shadowBlur = 12; g.fillStyle = '#4d5a3a'; g.fill(); }, g => { const m = g.createLinearGradient(0, -R, 0, R); m.addColorStop(0, '#f2f4f6'); m.addColorStop(.5, '#5d6268'); m.addColorStop(1, '#c6cbd0'); g.beginPath(); g.arc(0, 0, R, 0, 7); g.lineWidth = 9; g.strokeStyle = '#15171c'; g.stroke(); g.beginPath(); g.arc(0, 0, R + 4, 0, 7); g.lineWidth = 4; g.strokeStyle = m; g.stroke(); }].map(f => { const c = document.createElement('canvas'); c.width = c.height = 440; const g = c.getContext('2d'); g.translate(220, 220); f(g); return c; }); },
   z: 1.5, giro: 0, dibujar(marcas, D) {
-    const g = $('radar').getContext('2d'), R = 208, v = Math.abs(yo.vel); this.z += (lerp(1.75, 1.05, clamp(v / 32, 0, 1)) - this.z) * .03; const z = this.z, t = this.giro = yo.ang - Math.PI; g.clearRect(0, 0, 440, 440); g.save(); g.translate(220, 220); g.beginPath(); g.arc(0, 0, R, 0, 7); g.save(); g.shadowColor = '#000b'; g.shadowBlur = 12; g.fillStyle = '#4d5a3a'; g.fill(); g.restore(); g.save(); g.clip(); g.rotate(t); g.scale(z, z); g.translate(-yo.x, -yo.z); g.drawImage(plano, -pista.W / 2, -pista.H / 2, pista.W, pista.H); marcas(g, 1.75 / z); g.restore();
-    const m = g.createLinearGradient(0, -R, 0, R); m.addColorStop(0, '#f2f4f6'); m.addColorStop(.5, '#5d6268'); m.addColorStop(1, '#c6cbd0'); g.beginPath(); g.arc(0, 0, R, 0, 7); g.lineWidth = 9; g.strokeStyle = '#15171c'; g.stroke(); g.beginPath(); g.arc(0, 0, R + 4, 0, 7); g.lineWidth = 4; g.strokeStyle = m; g.stroke();
+    const g = $('radar').getContext('2d'), R = 208, v = Math.abs(yo.vel); this.z += (lerp(1.75, 1.05, clamp(v / 32, 0, 1)) - this.z) * .03; const z = this.z, t = this.giro = yo.ang - Math.PI; g.clearRect(0, 0, 440, 440); g.save(); g.translate(220, 220); g.drawImage(this.capas(R)[0], -220, -220); g.beginPath(); g.arc(0, 0, R, 0, 7); g.save(); g.clip(); g.rotate(t); g.scale(z, z); g.translate(-yo.x, -yo.z); g.drawImage(plano, -pista.W / 2, -pista.H / 2, pista.W, pista.H); marcas(g, 1.75 / z); g.restore();
+    g.drawImage(this.capas(R)[1], -220, -220);
     const cn = Math.cos(t - Math.PI / 2), sn = Math.sin(t - Math.PI / 2); g.beginPath(); g.arc(cn * R, sn * R, 15, 0, 7); g.fillStyle = '#d3202b'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = '800 21px "Barlow Condensed",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', cn * R, sn * R + 1);
     if (Dia.on) { g.beginPath(); g.roundRect(-52, R - 46, 104, 40, 20); g.fillStyle = '#15171ce0'; g.fill(); g.fillStyle = Dia.nk > .5 ? '#a9c4ff' : '#ffe08a'; g.font = '700 30px "Barlow Condensed",sans-serif'; g.fillText(Dia.texto(), 0, R - 25); }
     if (D) { const x = D.x - yo.x, y = D.z - yo.z, X = (x * Math.cos(t) - y * Math.sin(t)) * z, Y = (x * Math.sin(t) + y * Math.cos(t)) * z; if (Math.hypot(X, Y) > R - 12) { g.rotate(Math.atan2(Y, X)); g.translate(R - 20, 0); g.beginPath(); g.moveTo(17, 0); g.lineTo(-10, 13); g.lineTo(-4, 0); g.lineTo(-10, -13); g.closePath(); g.fillStyle = '#ffd21f'; g.strokeStyle = '#15171c'; g.lineWidth = 3.5; g.stroke(); g.fill(); } } g.restore();
@@ -363,10 +364,19 @@ function romper(a) {
 }
 
 let antes = 0, lentos = 0, cuadros = 0;
+// Si la placa no llega, baja un poco la nitidez. Cuando vuelve a sobrar, la recupera: antes quedaba baja para siempre.
+// Los tirones de la carga no cuentan, y si un escalón no aguantó no lo vuelve a intentar enseguida.
+const Nitidez = { bien: 0, espera: 8, desde: 0 };
+function nitidez(dr) {
+  const max = Math.min(devicePixelRatio || 1, op.cal > 1 ? 2 : op.cal ? 1.25 : 1), N = Nitidez; if (dr > .2 || document.hidden) { cuadros = lentos = 0; return; } cuadros++; if (dr > .021) lentos++; if (cuadros <= 150) return;
+  if (lentos > 90) { N.bien = 0; if (calidad > .6) { if (N.desde && performance.now() - N.desde < 2e4) N.espera = Math.min(80, N.espera * 2); N.desde = 0; calidad = Math.max(.6, calidad * .82); medida(); } }
+  else if (lentos < 12) { if (calidad < max - .01 && ++N.bien >= N.espera) { N.bien = 0; N.desde = performance.now(); calidad = Math.min(max, calidad / .82); medida(); } } else N.bien = 0;
+  cuadros = lentos = 0;
+}
 function cuadro(ahora) {
   requestAnimationFrame(cuadro);
   const dr = (ahora - antes) / 1000; antes = ahora; const dt = clamp(dr, .001, .05);
-  if (dr < .2) { cuadros++; if (dr > .021) lentos++; if (cuadros > 150) { if (lentos > 90 && calidad > .6) { calidad = Math.max(.6, calidad * .82); medida(); } cuadros = lentos = 0; } }
+  nitidez(dr);
   avanzar(dt); pintar();
 }
 let ultDt = .016;
