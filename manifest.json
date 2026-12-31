@@ -1,20 +1,20 @@
 {
-"version": "1.5.2",
-"ref": "498ae7ce0797e342ecf540b10cc64eceeefda969",
+"version": "1.6.0",
+"ref": "65cefeee45dc0200b7985c0dd93370d91686f4d3",
 "electron": "45.8.3",
-"notas": "Los autos trepan paredes bastante m\u00e1s empinadas.",
+"notas": "Mapa mucho m\u00e1s grande, ciudad de 56 manzanas con gente, negocios con detalle, aeropuerto y cinco actividades nuevas.",
 "archivos": {
 "app/actualizar.js": [
 4664,
 "1b7f42b0f80cf76cdbb0361f2b30e7ecb16ceb33401d8322dc19d24e35f9422f"
 ],
-"app/datos/campo.bin": [
-25831703,
-"f66d0bebf66a4f543b88db869abd92f36208d4cf65f9551b79960cfd3e56da3f"
+"app/datos/campo.gz": [
+14863472,
+"bd99d3c43c4cd5bed276213c25b2f522b16f6fe63fef0ebfe523e78d99b6a84d"
 ],
 "app/datos/mapa.jpg": [
-361105,
-"ef35b056dc7de2f3aa39743dfe3c7fe09db1a7bf49d39102e29c9bb68eefef2b"
+696701,
+"fb75fc634d712bceabf6d2cb17f6e9c28f1461628da6143e0d2ac45074fd4357"
 ],
 "app/efectos/Texture/Particle_Hard.png": [
 5737,
@@ -77,8 +77,8 @@
 "87bea23eaaaeb69ed2a687734cdb54e8dd37f9abd02b19501d744a20e154e77a"
 ],
 "app/index.html": [
-43301,
-"2f3722e3ef07d7d8bd3e7f20e240688bb4558c62287f16dbf551f25c2fdd3c4c"
+43336,
+"4215a68d1e6936356113b644c0bd7f2d279981a3bd74b45ba91fb06df10561e8"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -90,7 +90,7 @@
 ],
 "app/js/auto.js": [
 36974,
-"1f715626173b8f4cecb0af91481f40878e338a95e7aee4e7999068b2f16921ea"
+"dcfd9df8efbd9a03cbc812b29c17ef52f6cf89523a47eff0690f01596d3c114f"
 ],
 "app/js/auxilio.js": [
 12435,
@@ -101,16 +101,16 @@
 "68138b3d281ab4ba74eceb5c878e01fca93343f4092b9970658d4bf1ba7452a1"
 ],
 "app/js/bosque.js": [
-10415,
-"ca0aad553c23eba3c24fd8f8b30c7c9d889ba0751df966ba69362edc26da5ee3"
+10704,
+"48dd614b19ccf84c9fa53d93e82deae78c5de132235c3d4d61463ae65f25d4ec"
 ],
 "app/js/boxes.js": [
 2429,
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-48752,
-"99bc479bb46acf6e0de6fce5c6f7683f60347dbec60f8301f51911d24681891e"
+53119,
+"a5a01239a89f2dcdf32cdbec42de830ca22590b4621325407c23565ea42acc41"
 ],
 "app/js/choques.js": [
 5391,
@@ -121,8 +121,8 @@
 "f9d4d2a58ccde76da9634b06a76e7e77dc8d4450e33d8cd7f44112996ab36d44"
 ],
 "app/js/ciudad.js": [
-11919,
-"5192ec6079512fc6d4b12d0e81c2db19fb1f30235af79d3c4d4624994021ea2e"
+23594,
+"bfa9ee23952bceedc6ae043148d76a40608ae343c3d8feb25d891da01cb23cb7"
 ],
 "app/js/desafios.js": [
 4465,
@@ -152,25 +152,29 @@
 11151,
 "eda71ac2ffe9a2c242f3889cd044d394fe59c41cafcd6ea3b97a321f15d12a28"
 ],
+"app/js/gente.js": [
+6534,
+"956af73fb2b7b44a9fa3d29605508bc13e0ee7160081acc36d3b63e02e4f508b"
+],
 "app/js/golpes.js": [
 10884,
 "960b8484dc4981e3aee469e19112cecda4cf6a01195f420a2df14e77b0f99c1f"
 ],
 "app/js/gomas.js": [
-14943,
-"fedef6a8217d949725218731afcf481ebb0526a63f82132d67e7f7a5f6254dc8"
+15032,
+"545361dba6d4832c76b5fc25f1c26b9597b4bded8a9e4fbd58645869ef0f601d"
 ],
 "app/js/historia.js": [
-34663,
-"e23d87eb0ebeceb67c61727841c3534f13d2a8094a144f392f4f1328546f7aed"
+36280,
+"394b8f826efbd39edebd21fc6bc359762777243a25aeef294dc1ed06cceb7150"
 ],
 "app/js/jolt.min.js": [
 4016607,
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-96486,
-"a0f84f869652054f74bafaf7a1009156283446053c97c15e50967327635fc15c"
+96662,
+"247b120c163710d29a70d06bd1b412c8ba2b3f1b9fae5ab2fd2dab7be8e8eacb"
 ],
 "app/js/locos.js": [
 11958,
@@ -213,8 +217,8 @@
 "874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
 ],
 "app/js/recursos.js": [
-32248,
-"91d5c6acd4e97f41fbef70094019999cdeea92a88f5ffe1c34c4f4807c99ed5d"
+32384,
+"80cb9f6095a626648d43c027154177ca7b1e8c7a073760fa2202314f8230244f"
 ],
 "app/js/rotos.js": [
 4702,
@@ -241,12 +245,12 @@
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
 "app/js/transito.js": [
-17736,
-"a38735896105e6df8ec8deb5ab3bf941b7aa4c77282c206df41f16a6faf288a6"
+17701,
+"469640142ec314c1105496515cb3119ab262edbc2754db6678ee808b1dcdedbd"
 ],
 "app/js/version.js": [
-217,
-"7d1a27bea95b04d658943cb05255dd76ea0958e694fc9ea6be17bd169fc191c4"
+285,
+"a2d86f98589decdf3780e4afdcbf526f534da1a429d8e80050cbe835c8996c12"
 ],
 "app/js/vivas.js": [
 14372,
@@ -320,9 +324,21 @@
 11756292,
 "c0d2064e70a4f0f94741e7f7c607aad9e43e0cca12ae6d75b7fb4fae6dc1b38b"
 ],
+"app/modelos/edificios2.glb": [
+13628012,
+"a1e8aa2f02c120b51da73014a668610c31316b7d6183c3b1fc6bcf148d92e5a3"
+],
+"app/modelos/edificios3.glb": [
+1004288,
+"5d300bbb9f6916ddab70dac8c5eeaa60ce32648122ffcfe3d3174a239d9c6898"
+],
 "app/modelos/gaviota.glb": [
 2492260,
 "596257d6d9b6a42b0b453d602e49faa4aa38acb843f728045e7e6bac2fc067c8"
+],
+"app/modelos/gente.glb": [
+313332,
+"86a8cacfeb5a918b3d717d62ae4dd6ce2734c1461d28370185382b6e876f3749"
 ],
 "app/modelos/kumo.glb": [
 2383148,
@@ -398,7 +414,7 @@
 ],
 "app/package.json": [
 104,
-"09b5004a70c1158c0e995781e515c045886be834f5dfe9aa275bc372422d0229"
+"400fbd18c3aafe75bc9445b7a2a0b4360a65199a9f9ca679ac3ae22593bc5e21"
 ],
 "app/preload.js": [
 490,
