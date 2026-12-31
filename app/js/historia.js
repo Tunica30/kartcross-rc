@@ -4,12 +4,12 @@
 // ---------- Piezas: cinco calidades por ranura. Los números multiplican los del vehículo
 const CALIDAD = ['Gastado', 'De serie', 'Deportivo', 'Competición', 'Prototipo'], COLCAL = ['#8a6a4a', '#8d9399', '#2f6fd0', '#d9a21f', '#c0209a'];
 const RANURAS = [
-  { id: 'motor', nombre: 'Motor', que: 'Fuerza y velocidad final', precio: [90, 380, 950, 2300, 5200], f: (F, n) => ({ empuje: F.empuje * [.66, .87, 1, 1.15, 1.34][n], velMax: F.velMax * [.70, .87, 1, 1.10, 1.24][n] }) },
-  { id: 'turbo', nombre: 'Turbo', que: 'Empujón extra cuando derrapás', precio: [0, 260, 700, 1600, 3600], cal: ['Sin turbo', 'Chico', 'Mediano', 'Grande', 'Doble'], f: (F, n) => ({ turboEmpuje: F.turboEmpuje * [0, .7, 1, 1.3, 1.65][n], turboVel: 1 + (F.turboVel - 1) * [0, .7, 1, 1.15, 1.35][n], turboGasto: F.turboGasto * [12, 1.2, 1, .85, .7][n] }) },
-  { id: 'ruedas', nombre: 'Llantas', que: 'Más anchas y livianas: agarran mejor y se hunden menos', precio: [60, 240, 650, 1500, 3200], f: (F, n) => ({ mu: F.mu * [.88, .96, 1, 1.035, 1.07][n], hunde: F.hunde * [1.25, 1.1, 1, .82, .7][n] }) },
-  { id: 'susp', nombre: 'Suspensión', que: 'Copia los pozos y aguanta los saltos', precio: [50, 220, 600, 1400, 3000], f: (F, n) => ({ bache: F.bache * [1.5, 1.15, 1, .8, .6][n], balanceo: F.balanceo * [1.7, 1.25, 1, .85, .7][n], despeje: F.despeje * [.85, 1, 1.05, 1.25, 1.4][n] }) },
-  { id: 'chasis', nombre: 'Chasis', que: 'Resiste golpes y dobla más parejo', precio: [120, 420, 1100, 2500, 5600], f: (F, n) => ({ inercia: F.inercia * [1.12, 1.03, 1, .96, .92][n], alto: F.alto * [1.1, 1.03, 1, .95, .9][n], velMax: F.velMax * [.97, 1, 1, 1.02, 1.04][n] }) },
-  { id: 'freno', nombre: 'Frenos', que: 'Frena antes', precio: [40, 160, 450, 1100, 2400], f: (F, n) => ({ freno: F.freno * [.72, .9, 1, 1.15, 1.32][n] }) }
+  { id: 'motor', nombre: 'Motor', que: 'Fuerza y velocidad final', precio: [90, 380, 950, 2550, 7500], f: (F, n) => ({ empuje: F.empuje * [.66, .87, 1, 1.15, 1.34][n], velMax: F.velMax * [.70, .87, 1, 1.10, 1.24][n] }) },
+  { id: 'turbo', nombre: 'Turbo', que: 'Empujón extra cuando derrapás', precio: [0, 260, 700, 1750, 5100], cal: ['Sin turbo', 'Chico', 'Mediano', 'Grande', 'Doble'], f: (F, n) => ({ turboEmpuje: F.turboEmpuje * [0, .7, 1, 1.3, 1.65][n], turboVel: 1 + (F.turboVel - 1) * [0, .7, 1, 1.15, 1.35][n], turboGasto: F.turboGasto * [12, 1.2, 1, .85, .7][n] }) },
+  { id: 'ruedas', nombre: 'Llantas', que: 'Más anchas y livianas: agarran mejor y se hunden menos', precio: [60, 240, 650, 1650, 4600], f: (F, n) => ({ mu: F.mu * [.88, .96, 1, 1.035, 1.07][n], hunde: F.hunde * [1.25, 1.1, 1, .82, .7][n] }) },
+  { id: 'susp', nombre: 'Suspensión', que: 'Copia los pozos y aguanta los saltos', precio: [50, 220, 600, 1550, 4300], f: (F, n) => ({ bache: F.bache * [1.5, 1.15, 1, .8, .6][n], balanceo: F.balanceo * [1.7, 1.25, 1, .85, .7][n], despeje: F.despeje * [.85, 1, 1.05, 1.25, 1.4][n] }) },
+  { id: 'chasis', nombre: 'Chasis', que: 'Resiste golpes y dobla más parejo', precio: [120, 420, 1100, 2750, 8000], f: (F, n) => ({ inercia: F.inercia * [1.12, 1.03, 1, .96, .92][n], alto: F.alto * [1.1, 1.03, 1, .95, .9][n], velMax: F.velMax * [.97, 1, 1, 1.02, 1.04][n] }) },
+  { id: 'freno', nombre: 'Frenos', que: 'Frena antes', precio: [40, 160, 450, 1200, 3450], f: (F, n) => ({ freno: F.freno * [.72, .9, 1, 1.15, 1.32][n] }) }
 ];
 const nomCal = (s, n) => n < 0 ? 'Falta' : RANURAS.find(r => r.id === s).cal?.[n] || CALIDAD[n], RESISTE = [1.5, 1.15, 1, .68, .42];
 const ACCESORIOS = [
@@ -21,16 +21,18 @@ const NAFTA = { kart: 1, monster: 1, rally: 1, camion: 1, toro: 1, kumo: 1, mont
 const CARGA = { nafta: { dura: 520, precio: 130, seg: 5, cap: 50, u: 'L', un: 'litro' }, elec: { dura: 380, precio: 55, seg: 9, cap: 50, u: 'kWh', un: 'kWh' } };
 const energiaDe = c => CARGA[esNafta(c) ? 'nafta' : 'elec'];
 // catálogo de las concesionarias. Lo que no está acá se consigue ganando o encontrándolo
-const CATALOGO = { conce: [['pulga', 1400], ['kart', 1900], ['chata', 3200], ['arenero', 3900], ['rally', 4300], ['buggy', 5600], ['truggy', 7200], ['lobo', 9500]], usados: [['pulga', 520], ['kart', 750], ['chata', 1500], ['arenero', 1950], ['rally', 2100], ['buggy', 2900], ['truggy', 3900]] };
+const CATALOGO = { conce: Object.entries(ECO.autos).map(([k, q]) => [k, q.nuevo]), usados: Object.entries(ECO.autos).filter(([, q]) => q.usado).map(([k, q]) => [k, q.usado]) };
 const COMO = { monster: 'Su chasis está perdido en el cañadón colorado.', camion: 'Su chasis quedó en el fondo de la cantera vieja.', drift: 'Se lo ganás a Mecha en un mano a mano.', ...EXO_COMO };
-const valorDe = a => { const c = [...CATALOGO.conce, ['monster', 5200], ['camion', 6400], ['drift', 6000], ['toro', 14000], ['kumo', 15000], ['gaviota', 16000], ['monte', 15000], ['cometa', 30000]].find(q => q[0] === a.c)[1]; let v = c * .35; for (const r of RANURAS) for (let k = 1; k <= (a.p[r.id] ?? 0); k++) v += r.precio[k] * .22; return Math.round(v / 10) * 10; };
+// lo que paga el concesionario. Los ganados o encontrados no se venden: null
+const valorDe = a => { const q = ECO.autos[a.c]; if (!q || a.gan) return null; let v = q.nuevo * ECO.vender.auto; for (const r of RANURAS) if (a.p[r.id] > 0) v += r.precio[a.p[r.id]] * ECO.vender.piezaEnAuto; if (a.usado || a.viejo) v = Math.min(v, q.usado * .8 + RANURAS.reduce((s, r) => s + (a.p[r.id] > 0 ? r.precio[a.p[r.id]] * ECO.vender.piezaEnAuto : 0), 0)); return Math.round(v / 10) * 10; };
 
 // ---------- Partida
 const HIST0 = { v: 1, plata: 250, fama: 0, sel: 1, num: 2, autos: null, inv: [], hechas: {}, cajas: [], chas: [], gom: [], cad: [], piso: 0, pos: null, dichos: {}, seg: 0 };
 const autoNuevo = (id, c, n = 1, mas = {}) => ({ id, c, p: { motor: n, turbo: n, ruedas: n, susp: n, chasis: n, freno: n }, ac: {}, col: {}, ox: 0, e: 1, rot: [0, 0, 0, 0], dm: 0, suc: 0, ...((EXO_PINTA[c] || CALLE_PINTA[c]) ? { col: { ...(EXO_PINTA[c] || CALLE_PINTA[c]) } } : {}), ...mas });
-const hist = Guardado.leer('hist', HIST0); hist.autos ||= [autoNuevo(1, 'kart', 0, { ox: 1, e: .7, suc: .35, col: { a: '#8c4a2c', b: '#a39a88' }, viejo: 1 })]; if (hist.mapa !== 2) { hist.mapa = 2; hist.pos = null; } // el mapa cambió: arranca en su garage
+const hist = Guardado.leer('hist', HIST0); hist.autos ||= (hist.ini = 0, [autoNuevo(1, 'kart', 0, { ox: 1, e: .7, suc: .35, col: { a: '#8c4a2c', b: '#a39a88' }, viejo: 1 })]); if (hist.mapa !== 2) { hist.mapa = 2; hist.pos = null; } // el mapa cambió: arranca en su garage
+if (!hist.casa) { hist.casa = 1; const p = hist.pos; if (hist.ini === undefined && p && p.x > -172 && p.x < -118 && p.z > 266 && p.z < 293) hist.pos = { x: -127, z: 297, a: 0 }; } // donde ahora está la casa del abuelo antes no había nada
 const guardarHist = () => Guardado.escribir('hist', hist);
-function reiniciarHist() { for (const k in hist) delete hist[k]; Object.assign(hist, JSON.parse(JSON.stringify(HIST0))); hist.autos = [autoNuevo(1, 'kart', 0, { ox: 1, e: .7, suc: .35, col: { a: '#8c4a2c', b: '#a39a88' }, viejo: 1 })]; guardarHist(); }
+function reiniciarHist() { for (const k in hist) delete hist[k]; Object.assign(hist, JSON.parse(JSON.stringify(HIST0))); hist.ini = 0; hist.casa = 1; hist.mapa = 2; hist.autos = [autoNuevo(1, 'kart', 0, { ox: 1, e: .7, suc: .35, col: { a: '#8c4a2c', b: '#a39a88' }, viejo: 1 })]; guardarHist(); }
 const autoSel = () => hist.autos.find(a => a.id === hist.sel) || hist.autos[0], faltaA = a => RANURAS.filter(r => r.id !== 'turbo' && a.p[r.id] < 0);
 const ajusteHist = a => { const cl = CLASES.find(c => c.id === a.c), F = { ...FISICA, ...cl.fis }, o = {}; for (const r of RANURAS) Object.assign(o, r.f({ ...F, ...o }, Math.max(0, a.p[r.id]))); if (!esNafta(a.c)) o.empuje *= 1.07; if (a.ac.aleron) o.trompa = F.trompa * (1 - .006 * a.ac.aleron); if (F.trepa < 1) o.trepa = F.trepa + .06 * Math.max(0, a.p.ruedas) + .035 * Math.max(0, a.p.susp); /* los pesados trepan poco si no están preparados */ return o; };
 // el óxido se va con mejores piezas y del todo con pintura nueva
@@ -39,16 +41,16 @@ const aspecto = (a, base) => ({ ...base, num: a.col.num || (a.viejo ? 57 : base.
 const potencia = a => { const F = { ...FISICA, ...CLASES.find(c => c.id === a.c).fis, ...ajusteHist(a) }; return Math.round((F.empuje / 23 * .4 + F.velMax / 30 * .4 + F.mu / .93 * .2) ** 1.6 * 100); };
 
 // ---------- Compras. Cada función devuelve si se pudo
-const pagar = $ => hist.plata >= $ && (hist.plata -= $, true), cobrarH = $ => { hist.plata += $; hist.ganado = (hist.ganado || 0) + Math.max(0, $); };
-function comprarPieza(a, s, n) { const r = RANURAS.find(q => q.id === s); if (a.p[s] === n || !pagar(r.precio[n])) return false; if (a.p[s] >= 0 && !(s === 'turbo' && !a.p[s])) hist.inv.push({ s, n: a.p[s] }); a.p[s] = n; guardarHist(); return true; }
+const pagar = $ => hist.plata >= $ && (hist.plata -= $, true), cobrarH = $ => { hist.ganado = (hist.ganado || 0) + Math.max(0, $); if (hist.debe > 0 && $ > 0) { const c = Math.min(hist.debe, Math.ceil($ * ECO.gastos.auxilioDeudaRetiene)); hist.debe -= c; $ -= c; cartel(hist.debe ? `Pagaste ${pesos(c)} de la deuda del auxilio` : 'Terminaste de pagar el auxilio', 2.2); } hist.plata += $; };
+function comprarPieza(a, s, n) { const r = RANURAS.find(q => q.id === s); if (a.p[s] === n || capituloDe(hist.fama) < Eco.capPieza(n) || !pagar(Eco.pieza(s, n))) return false; if (a.p[s] >= 0 && !(s === 'turbo' && !a.p[s])) hist.inv.push({ s, n: a.p[s] }); a.p[s] = n; guardarHist(); return true; }
 function ponerDeInv(a, k) { const q = hist.inv[k]; if (!q) return false; hist.inv.splice(k, 1); if (a.p[q.s] >= 0 && !(q.s === 'turbo' && !a.p[q.s])) hist.inv.push({ s: q.s, n: a.p[q.s] }); a.p[q.s] = q.n; guardarHist(); return true; }
 function sacarPieza(a, s) { if (!(a.p[s] >= (s === 'turbo' ? 1 : 0))) return false; hist.inv.push({ s, n: a.p[s] }); a.p[s] = s === 'turbo' ? 0 : -1; guardarHist(); return true; }
 function cambiarPieza(a, b, s) { const t = a.p[s]; a.p[s] = b.p[s]; b.p[s] = t; guardarHist(); return true; }
-const precioUsada = q => Math.max(20, Math.round(RANURAS.find(r => r.id === q.s).precio[q.n] * .4 / 10) * 10);
+const precioUsada = q => Math.max(10, Math.floor(Math.min(RANURAS.find(r => r.id === q.s).precio[q.n] * ECO.vender.piezaSuelta, (OBJ[`${q.s}_${q.n}`]?.valor ?? 1e9) * ECO.vender.topePiezaPorMateriales) / 10) * 10);
 function venderPieza(k) { const q = hist.inv.splice(k, 1)[0]; if (!q) return false; hist.plata += precioUsada(q); guardarHist(); return true; }
-function comprarAutoH(c, precio, usado) { if (!pagar(precio)) return null; const a = autoNuevo(hist.num++, c, usado ? 0 : 1, usado ? { ox: .75, suc: .4, e: .5 } : {}); hist.autos.push(a); guardarHist(); return a; }
-function venderAuto(id) { if (hist.autos.length < 2) return false; const i = hist.autos.findIndex(a => a.id === id); if (i < 0 || !hist.autos.some(a => a.id !== id && !faltaA(a).length)) return false; hist.plata += valorDe(hist.autos[i]); hist.autos.splice(i, 1); if (hist.sel === id) hist.sel = hist.autos.find(a => !faltaA(a).length).id; guardarHist(); return true; }
-const costoArreglo = a => { const c = a.rot.map(v => v > .04 ? Math.round((25 + 95 * v) * (1 + .3 * Math.max(0, a.p.ruedas)) / 5) * 5 : 0), m = a.dm > .04 ? Math.round((40 + 260 * a.dm) / 10) * 10 : 0; const ch = a.ab?.length ? Math.max(15, Math.round(Abolla.hondo(a) * 160 / 5) * 5) : 0; return { ruedas: c, motor: m, chapa: ch, piezas: (a.sin?.length || 0) * 45, total: c.reduce((s, v) => s + v, 0) + m + ch + (a.sin?.length || 0) * 45 }; };
+function comprarAutoH(c, precio, usado) { if (capituloDe(hist.fama) < Eco.capAuto(c) || !pagar(precio)) return null; const a = autoNuevo(hist.num++, c, usado ? 0 : 1, usado ? { ox: .75, suc: .4, e: .5, usado: 1 } : {}); hist.autos.push(a); guardarHist(); return a; }
+function venderAuto(id) { if (hist.autos.length < 2) return false; const i = hist.autos.findIndex(a => a.id === id); if (i < 0 || valorDe(hist.autos[i]) == null || !hist.autos.some(a => a.id !== id && !faltaA(a).length)) return false; hist.plata += valorDe(hist.autos[i]); hist.autos.splice(i, 1); if (hist.sel === id) hist.sel = hist.autos.find(a => !faltaA(a).length).id; guardarHist(); return true; }
+const costoArreglo = a => { const K = factorAuto(a), c = a.rot.map(v => v > .04 ? Math.round(K * (25 + 95 * v) * (1 + .3 * Math.max(0, a.p.ruedas)) / 5) * 5 : 0), m = a.dm > .04 ? Math.round(K * (40 + 260 * a.dm) / 10) * 10 : 0; const ch = a.ab?.length ? Math.max(15, Math.round(K * Abolla.hondo(a) * 160 / 5) * 5) : 0; return { ruedas: c, motor: m, chapa: ch, piezas: Math.round((a.sin?.length || 0) * 45 * K / 5) * 5, total: c.reduce((s, v) => s + v, 0) + m + ch + Math.round((a.sin?.length || 0) * 45 * K / 5) * 5 }; };
 function arreglar(a, que) { const c = costoArreglo(a), $ = que === 'todo' ? c.total : que === 'motor' ? c.motor : que === 'chapa' ? c.chapa : que === 'piezas' ? c.piezas : c.ruedas[que]; if (!$ || !pagar($)) return false; if (que === 'todo') { a.rot.forEach((v, i) => { if (v >= .7) Gomas.arreglada(a, i); }); a.rot = [0, 0, 0, 0]; a.dm = 0; a.sin = []; a.ab = []; } else if (que === 'chapa') a.ab = []; else if (que === 'motor') a.dm = 0; else if (que === 'piezas') a.sin = []; else { if (a.rot[que] >= .7) Gomas.arreglada(a, que); a.rot[que] = 0; } guardarHist(); return true; }
 const precioU = k => (CARGA[k].precio / CARGA[k].cap).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), dec = (v, n = 1) => v.toLocaleString('es-AR', { minimumFractionDigits: n, maximumFractionDigits: n });
 const costoLlenar = a => Math.ceil((1 - a.e) * energiaDe(a.c).precio);
@@ -88,7 +90,7 @@ function vistaDe(pista, red, pts, cerrada) { const P = red.ruta(pts, cerrada); P
 // ---------- Personajes y capítulos
 const GENTE = { Tito: '#d3202b', Rulo: '#3db4ec', Tati: '#a8d820', Colo: '#e3127e', Mecha: '#ffcb1f', Pancho: '#d3202b', Abuelo: '#8c6a4a', Elsa: '#13a08a', Lito: '#7a3fd0' };
 const CAPITULOS = [
-  { fama: 0, n: 'El fierro del abuelo', dice: [['Tito', 'Ese KartCross era de tu abuelo. Está oxidado, pero arranca. Seguí la flecha amarilla: hay trabajo y carreras.'], ['Tito', 'Cuando juntes unos pesos pasá por mi taller, en la ciudad. Empezá por las ruedas y el motor.']] },
+  { fama: 0, n: 'El fierro del abuelo', dice: [['Tito', 'Tu abuelo estaría contento. Está oxidado, pero arranca. Seguí la cinta de luz: hay trabajo y carreras.'], ['Tito', 'Cuando juntes unos pesos pasá por mi taller, en la ciudad. Empezá por las ruedas y el motor.']] },
   { fama: 60, n: 'La liga del pueblo', dice: [['Rulo', '¿Así que ahora corrés en serio? En la costanera y en el pinar no perdonamos.'], ['Elsa', 'Se habla de vos en la ciudad. Tengo encargos mejor pagos.']] },
   { fama: 170, n: 'Jugar con los grandes', dice: [['Mecha', 'Me dijeron que andás rápido. Si me ganás un mano a mano, te llevás mi auto de drift.'], ['Tito', 'Con lo que viene vas a necesitar piezas de competición.']] },
   { fama: 330, n: 'El rey del nevado', dice: [['Pancho', 'La última se corre en el cerro, hasta la nieve. Nadie que arrancó de abajo la ganó nunca.']] }
@@ -149,7 +151,7 @@ const objetivo = () => { const l = ACTIVIDADES.filter(pendiente); return l.sort(
 const CAJAS = [[-150, -60], [-196, 60], [-228, 150], [-58, 222], [30, 180], [146, 100], [176, -172], [-120, -190], [-238, -240], [-260, 280], [300, 60], [110, -60], [-560, 0], [-645, 130], [-520, -140], [-600, 250], [486, -546], [420, -452], [360, -640], [664, -640], [470, -90], [352, 60], [540, 180], [672, 330], [540, 440], [640, 640], [380, 640], [-120, 660], [-478, 484], [-660, 640], [-560, -480], [-430, -540], [-660, -300], [-330, -660], [250, -500], [-420, 60], [92, 584], [-40, -505], [-300, 60], [60, 420]].map(([x, z], i) => { const r = azar(700 + i), lejos = Math.hypot(x, z + 200) / 700, s = RANURAS[i * 5 % 6].id; return { i, x, z, s, n: clamp(1 + (r() * 1.3 + lejos * 1.7 | 0), 1, 3), $: 60 + 20 * (r() * 12 | 0) }; });
 const CHASIS = [{ i: 0, c: 'monster', x: -640, z: -30 }, { i: 1, c: 'camion', x: 486, z: -448 }];
 function abrirCaja(c) { hist.cajas.push(c.i); hist.inv.push({ s: c.s, n: c.n }); cobrarH(c.$); guardarHist(); }
-function tomarChasis(c) { hist.chas.push(c.i); const a = autoNuevo(hist.num++, c.c, -1, { ox: 1, suc: .8, e: .3 }); a.p.turbo = 0; a.p.chasis = 0; hist.autos.push(a); guardarHist(); return a; }
+function tomarChasis(c) { hist.chas.push(c.i); const a = autoNuevo(hist.num++, c.c, -1, { ox: 1, suc: .8, e: .3, gan: 1 }); a.p.turbo = 0; a.p.chasis = 0; hist.autos.push(a); guardarHist(); return a; }
 
 // ---------- Una actividad en curso. cuando(evento) avisa a la pantalla
 class Actividad {
@@ -190,11 +192,11 @@ class Actividad {
     if (a.preso || a.fin || this.largada > 0) { Object.assign(a.ctl, { gas: 0, freno: a.vel > 1 ? .7 : 0, mano: a.vel > 1 ? 0 : 1, giro: 0, turbo: false }); if (a.fin && a.vel > 1 && this.d.cerrada) { a.pensar(this.rivales, NIVELES_H[0], null, dt); a.ayuda = .5; } return; }
     a.pensar([...this.rivales, this.yo], nivel, this.d.t === 'carrera' ? this.yo : null, dt); if (this.d.t === 'caza') { const l = Math.hypot(a.x - this.yo.x, a.z - this.yo.z); a.ayuda = nivel.v * (l < 40 ? .82 : .68); }
   }
-  premio() { // plata y fama según cómo salió; repetir algo ya hecho paga un tercio
+  premio() { // plata y fama según cómo salió; repetir algo ya hecho paga mucho menos
     const d = this.d, ya = hist.hechas[d.id]; let k = this.gano ? 1 : 0; if (d.t === 'carrera' && !d.solo) k = [1, .6, .35, .12, .06, .03][this.puesto - 1] ?? 0; if (d.frag) k *= .5 + .5 * this.sano;
-    const paso = d.t === 'carrera' && !d.solo ? this.puesto <= 3 : this.gano, plata = Math.round(d.$ * k * (ya && ya.p <= (this.puesto || 1) ? .35 : 1) / 10) * 10, fama = paso && !ya ? (d.t === 'carrera' && this.puesto > 1 ? Math.round(d.g * .7) : d.g) : ya && ya.p > 1 && this.puesto === 1 ? Math.round(d.g * .3) : 0, c0 = capituloDe(hist.fama);
-    cobrarH(plata); hist.fama += fama; const r = { plata, fama, paso, primera: paso && !ya }; if (paso) hist.hechas[d.id] = { p: Math.min(ya?.p ?? 9, d.t === 'carrera' ? this.puesto : 1) };
-    if (this.gano && d.da && !ya) { hist.inv.push({ ...d.da }); r.da = d.da; } if (this.gano && d.abre && !hist.autos.some(a => a.c === d.abre)) { hist.autos.push(autoNuevo(hist.num++, d.abre, 2)); r.abre = d.abre; } r.exo = exoGanado();
+    const paso = d.t === 'carrera' && !d.solo ? this.puesto <= 3 : this.gano, PU = ECO.premios.puestos, mejora = ya && d.t === 'carrera' && !d.solo && ya.p > this.puesto ? k - PU[ya.p - 1] : 0, plata = Math.round(d.$ * Math.max(mejora, k * Eco.parte(d)) / 10) * 10, fama = paso && !ya ? (d.t === 'carrera' && this.puesto > 1 ? Math.round(d.g * .7) : d.g) : ya && ya.p > 1 && this.puesto === 1 ? Math.round(d.g * .3) : 0, c0 = capituloDe(hist.fama);
+    if (ya && !mejora) Eco.anotar(d); cobrarH(plata); hist.fama += fama; const r = { plata, fama, paso, primera: paso && !ya }; if (paso) hist.hechas[d.id] = { p: Math.min(ya?.p ?? 9, d.t === 'carrera' ? this.puesto : 1) };
+    if (this.gano && d.da && !ya) { hist.inv.push({ ...d.da }); r.da = d.da; } if (this.gano && d.abre && !hist.autos.some(a => a.c === d.abre)) { hist.autos.push(autoNuevo(hist.num++, d.abre, 2, { gan: 1 })); r.abre = d.abre; } r.exo = exoGanado();
     const c1 = capituloDe(hist.fama); if (c1 > c0) r.cap = c1; if (d.final && this.gano && !hist.termino) { hist.termino = 1; r.final = true; } guardarHist(); return r;
   }
 }

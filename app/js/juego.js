@@ -282,10 +282,12 @@ function camTv(dt) {
 // en la ciudad, la cámara no se mete adentro de los edificios
 function libreAtras(a, ang, D, y) {
   const c = pista.ciudad; if (!c) return D; if (!pista.solidos) pista.solidos = c.L.filter(l => l.w > 5 && l.d > 5 && l.m !== 'autoE' && l.neg !== 'estacion'); const s = Math.sin(ang), k = Math.cos(ang);
-  for (const l of pista.solidos) { if (Math.abs(l.x - a.x) > 34 || Math.abs(l.z - a.z) > 34) continue; const cr = Math.cos(l.r || 0), sr = Math.sin(l.r || 0); for (let t = 1.2; t <= D; t += .4) { const x = a.x - s * t - l.x, z = a.z - k * t - l.z; if (Math.abs(x * cr - z * sr) < l.w / 2 + .5 && Math.abs(x * sr + z * cr) < l.d / 2 + .5) { D = Math.max(1.6, t - .4); break; } } } return D;
+  for (const l of pista.solidos) { if (Math.abs(l.x - a.x) > 34 || Math.abs(l.z - a.z) > 34) continue; const cr = Math.cos(l.r || 0), sr = Math.sin(l.r || 0); for (let t = 1.2; t <= D; t += .4) { const x = a.x - s * t - l.x, z = a.z - k * t - l.z; if (Math.abs(x * cr - z * sr) < l.w / 2 + .5 && Math.abs(x * sr + z * cr) < l.d / 2 + .5) { D = Math.max(1.6, t - .4); break; } } }
+  if (AV.on) for (let t = 1; t <= D; t += .2) if (Abuelo.tapa(a.x - s * t, a.z - k * t)) return Math.max(1.6, t - .3); return D;
 }
 function ponerCam(dt, salto) {
-  mundo.uCor.value = 5.5; const yy = estado === 'repe' ? rep.a : yo, cq = estado === 'repe' ? rep.cam - 1 : op.cam;
+  if (Pie.on && estado !== 'repe') return Pie.camara(dt, salto);
+  mundo.uCor.value = 5.5; if (mundo.uPj) mundo.uPj.value.w = 0; const yy = estado === 'repe' ? rep.a : yo, cq = estado === 'repe' ? rep.cam - 1 : op.cam;
   yy.modelo.cabeza.forEach(m => { m.visible = cq !== 1; });
   const v = Math.abs(yy.vel), k = r => salto ? 1 : 1 - Math.exp(-r * dt);
   if (cq === 1) {
@@ -315,7 +317,7 @@ function planito() {
 }
 function hud() {
   Tablero.dibujar();
-  $('vel').textContent = Math.round(Math.abs(yo.vel) * 2.1); $('barra').style.transform = `scaleX(${yo.turbo})`; tablaHud(); if (desa) return hudDesafio(); if (AV.on) return AV.hud(); if (loco) return hudLoco(); if (pista.abierto) return Explora.hud();
+  $('vel').textContent = Math.round(Math.abs(yo.vel) * 2.1); $('barra').style.transform = `scaleX(${yo.turbo})`; tablaHud(); if (desa) return hudDesafio(); if (AV.on) { if (Pie.on) Pie.hud(); return AV.hud(); } if (loco) return hudLoco(); if (pista.abierto) return Explora.hud();
   const o = orden(), p = o.indexOf(yo) + 1; $('puesto').textContent = p; const cr = op.modo === 1, df = cr && estado === 'carrera' && yo.vuelta ? Fantasma.dif(yo.s - (yo.vuelta - 1) * pista.N, reloj - yo.inicioVuelta) : null;
   $('puesto').hidden = cr; $('vuelta').textContent = cr ? `Contrarreloj, vuelta ${Math.max(1, yo.vuelta)}` : `Vuelta ${clamp(yo.vuelta, 1, ses.vueltas)} de ${ses.vueltas}`; $('dif').textContent = df == null ? '' : (df < 0 ? '−' : '+') + Math.abs(df).toFixed(2); $('dif').className = 'grande ' + (df < 0 ? 'gana' : 'pierde');
   $('tVuelta').textContent = estado === 'largada' ? '0:00.00' : yo.fin ? tiempo(yo.fin) : tiempo(Math.max(.001, reloj - yo.inicioVuelta)); $('tMejor').textContent = 'Mejor ' + tiempo(cr ? Fantasma.dato?.t : yo.mejor);
@@ -333,11 +335,11 @@ function tablaHud() {
 const Radar = {
   capas(R) { return this.cap ||= [g => { g.beginPath(); g.arc(0, 0, R, 0, 7); g.shadowColor = '#000b'; g.shadowBlur = 12; g.fillStyle = '#4d5a3a'; g.fill(); }, g => { const m = g.createLinearGradient(0, -R, 0, R); m.addColorStop(0, '#f2f4f6'); m.addColorStop(.5, '#5d6268'); m.addColorStop(1, '#c6cbd0'); g.beginPath(); g.arc(0, 0, R, 0, 7); g.lineWidth = 9; g.strokeStyle = '#15171c'; g.stroke(); g.beginPath(); g.arc(0, 0, R + 4, 0, 7); g.lineWidth = 4; g.strokeStyle = m; g.stroke(); }].map(f => { const c = document.createElement('canvas'); c.width = c.height = 440; const g = c.getContext('2d'); g.translate(220, 220); f(g); return c; }); },
   z: 1.5, giro: 0, dibujar(marcas, D) {
-    const g = $('radar').getContext('2d'), R = 208, v = Math.abs(yo.vel); this.z += (lerp(1.75, 1.05, clamp(v / 32, 0, 1)) - this.z) * .03; const z = this.z, t = this.giro = yo.ang - Math.PI; g.clearRect(0, 0, 440, 440); g.save(); g.translate(220, 220); g.drawImage(this.capas(R)[0], -220, -220); g.beginPath(); g.arc(0, 0, R, 0, 7); g.save(); g.clip(); g.rotate(t); g.scale(z, z); g.translate(-yo.x, -yo.z); g.drawImage(plano, -pista.W / 2, -pista.H / 2, pista.W, pista.H); marcas(g, 1.75 / z); g.restore();
+    const g = $('radar').getContext('2d'), R = 208, v = Math.abs(quien().vel); this.z += (lerp(1.75, 1.05, clamp(v / 32, 0, 1)) - this.z) * .03; const z = this.z, t = this.giro = quien().ang - Math.PI; g.clearRect(0, 0, 440, 440); g.save(); g.translate(220, 220); g.drawImage(this.capas(R)[0], -220, -220); g.beginPath(); g.arc(0, 0, R, 0, 7); g.save(); g.clip(); g.rotate(t); g.scale(z, z); g.translate(-quien().x, -quien().z); g.drawImage(plano, -pista.W / 2, -pista.H / 2, pista.W, pista.H); marcas(g, 1.75 / z); g.restore();
     g.drawImage(this.capas(R)[1], -220, -220);
     const cn = Math.cos(t - Math.PI / 2), sn = Math.sin(t - Math.PI / 2); g.beginPath(); g.arc(cn * R, sn * R, 15, 0, 7); g.fillStyle = '#d3202b'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = '800 21px "Barlow Condensed",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', cn * R, sn * R + 1);
     if (Dia.on) { g.beginPath(); g.roundRect(-52, R - 46, 104, 40, 20); g.fillStyle = '#15171ce0'; g.fill(); g.fillStyle = Dia.nk > .5 ? '#a9c4ff' : '#ffe08a'; g.font = '700 30px "Barlow Condensed",sans-serif'; g.fillText(Dia.texto(), 0, R - 25); }
-    if (D) { const x = D.x - yo.x, y = D.z - yo.z, X = (x * Math.cos(t) - y * Math.sin(t)) * z, Y = (x * Math.sin(t) + y * Math.cos(t)) * z; if (Math.hypot(X, Y) > R - 12) { g.rotate(Math.atan2(Y, X)); g.translate(R - 20, 0); g.beginPath(); g.moveTo(17, 0); g.lineTo(-10, 13); g.lineTo(-4, 0); g.lineTo(-10, -13); g.closePath(); g.fillStyle = '#ffd21f'; g.strokeStyle = '#15171c'; g.lineWidth = 3.5; g.stroke(); g.fill(); } } g.restore();
+    if (D) { const x = D.x - quien().x, y = D.z - quien().z, X = (x * Math.cos(t) - y * Math.sin(t)) * z, Y = (x * Math.sin(t) + y * Math.cos(t)) * z; if (Math.hypot(X, Y) > R - 12) { g.rotate(Math.atan2(Y, X)); g.translate(R - 20, 0); g.beginPath(); g.moveTo(17, 0); g.lineTo(-10, 13); g.lineTo(-4, 0); g.lineTo(-10, -13); g.closePath(); g.fillStyle = '#ffd21f'; g.strokeStyle = '#15171c'; g.lineWidth = 3.5; g.stroke(); g.fill(); } } g.restore();
   }
 };
 // Tamaño y ubicación de la pantalla de carrera: útil en monitores ultraanchos
@@ -390,13 +392,13 @@ function cuadro(ahora) {
 let ultDt = .016;
 function pintar() {
   if (estado === 'menu' || estado === 'local' && AV.adentro) { ren.info.reset(); cam.updateMatrixWorld(); return Garage.dibujar(); }
-  ren.info.reset(); cam.updateMatrixWorld(); const q = estado === 'repe' ? rep.a : yo, cq = estado === 'repe' ? (rep.cam ? rep.cam - 1 : 2) : op.cam, d = Math.hypot(cam.position.x - q.x, cam.position.y - q.y - .6, cam.position.z - q.z), menu = estado === 'menu';
+  ren.info.reset(); cam.updateMatrixWorld(); const q = estado === 'repe' ? rep.a : yo, cq = estado === 'repe' ? (rep.cam ? rep.cam - 1 : 2) : op.cam, d = Pie.on ? 3.4 : Math.hypot(cam.position.x - q.x, cam.position.y - q.y - .6, cam.position.z - q.z), menu = estado === 'menu';
   // cuánto se desenfoca el fondo: mucho en el menú y desde la tarima (parece una maqueta), poco manejando, nada a bordo
   post.dibujar(mundo.esc, cam, U.uSolDir.value, { fx: Efectos, auto: q.modelo.grupo.matrixWorld, caja: q.clase.caja, dt: ultDt, obt: menu || estado === 'pausa' ? 0 : 1, foco: menu ? d - .5 : d, dof: menu ? 4.5 : cq === 1 ? 0 : cq === 2 ? d * .45 : 1.1 });
 }
 function avanzar(dt) {
   const dtR = ultDt = dt;
-  Mando.vel = yo ? Math.abs(yo.vel || 0) : 0; const m = Mando.leer(dt); if (estado === 'local') return AV.pasoLocal(dt, m);
+  Mando.vel = yo ? Math.abs(yo.vel || 0) : 0; const m = Mando.leer(dt); if (Pie.on || Moch.abierta) { m.giro = m.gas = m.freno = 0; m.turbo = m.camara = m.volver = false; if (Moch.abierta && m.pausa) { m.pausa = false; Moch.cerrar(); } } if (estado === 'local') return AV.pasoLocal(dt, m);
   if (m.pausa) { if (estado === 'repe') salirRep(); else if (!$('mando').hidden) cerrarMando(); else if (['taller', 'opciones', 'pintura', 'garage', 'logros', 'editor', 'teclado'].some(q => !$(q).hidden)) { mostrar('menu'); pintarMenu(); } else if (estado === 'pausa') pausar(false); else if (estado === 'carrera' || estado === 'largada') pausar(true); }
   if (estado === 'menu') {
     Menu.paso(dt, m); Sonido.motor(yo, false, [], dt); sentir(dt); return;
@@ -413,7 +415,7 @@ function avanzar(dt) {
     if (semaforo <= 0) { estado = 'carrera'; cartel('¡Dale!', 1); Relator.decir('largan', 2, 0); setTimeout(() => { $('semaforo').className = ''; }, 900); }
   } else reloj += dt;
   if (ses.clima === 3 && (proxClima -= dt) < 0) { const i = ['nublado', 'lluvia', 'despejado'], q = i[(i.indexOf(mundo.clima) + 1) % 3]; mundo.fijar(q); proxClima = AV.on ? (q === 'lluvia' ? 55 : 110) : q === 'lluvia' ? 60 : 32; if (q === 'lluvia') cartel('Se viene la lluvia', 2); }
-  dt = ultDt = Choque.tiempo(dt); const n = Math.max(1, Math.round(dt * 240)); for (let i = 0; i < n; i++) pasoCarrera(dt / n);
+  dt = ultDt = Choque.tiempo(dt); const n = Math.max(1, Math.round(dt * 240)); for (let i = 0; i < n; i++) { pasoCarrera(dt / n); if (Cable.f === 'atado') Cable.tirar(dt / n); } if (Pie.on && AV.on) Pie.paso(Math.min(dt, .05));
   if (estado !== 'largada' && cinta) cinta.grabar(autos, dt);
   if (op.modo === 1 && estado === 'carrera') Fantasma.mostrar(yo.vuelta ? reloj - yo.inicioVuelta : -1, dt, pista);
   if (estado === 'carrera' && !yo.fin) { Relator.paso(dt, { yo, orden: pista.abierto || op.modo === 1 || desa || loco ? null : orden(), reloj, ultimaV: op.modo !== 1 && !loco && yo.vuelta === ses.vueltas && ses.vueltas > 1, loco }); progresar(dt); }
@@ -427,10 +429,10 @@ function avanzar(dt) {
   }
   for (const a of autos) if (a.rencor?.nuevo) { a.rencor.nuevo = false; if (a.rencor.o === yo && reloj - (a.avisoR ?? -99) > 25) { a.avisoR = reloj; cartel(`${a.nombre} se enojó con vos`, 1.6, 'aviso'); Relator.decir('bronca_' + a.nombre, 2, 40); } }
   if (estado === 'carrera') { const mo = SUELO.mojado, f = mundo.est.lluvia > .3 && mo > .35 ? 1 : mo < .25 ? 0 : avisoPista === 1 && mundo.est.lluvia < .1 && mo < .85 ? 2 : avisoPista; if (f !== avisoPista) { if (f) cartel(f === 1 ? 'La pista se está embarrando' : 'Dejó de llover: buscá la huella seca', 2.4); avisoPista = f; } }
-  gente?.paso(dt, yo, AV.on ? AV.vivos : autos, !AV.act || AV.act.d.t !== 'carrera'); trafico?.paso(dt, yo, AV.on ? AV.vivos : autos, !AV.act || AV.act.d.t === 'entrega' || AV.act.d.t === 'juntar');
+  gente?.paso(dt, quien(), AV.on ? AV.vivos : autos, !AV.act || AV.act.d.t !== 'carrera'); trafico?.paso(dt, quien(), AV.on ? Pie.on ? [...AV.vivos, Pie] : AV.vivos : autos, !AV.act || AV.act.d.t === 'entrega' || AV.act.d.t === 'juntar');
   if (pista.abierto && !desa && !loco && !AV.act) Explora.paso(dt); if (AV.on && estado === 'carrera') { AV.paso(dt, m); if (estado === 'local') return; } if (loco) dibujarLoco(dt);
   Golpe.suelto = op.vuelcos !== 1; Rotos.paso(dt); Roturas.paso(autos, dt, pista); Sueltos.paso(dt, yo, autos, trafico?.L, mundo.bosque); if (Sueltos.golpe > 3) { Sonido.golpe(Math.min(6, Sueltos.golpe * .35), true); if (Sueltos.golpe > 9) sacude = Math.max(sacude, .5); Sueltos.golpe = 0; } if (Sueltos.bums) { const k = clamp(1 - Math.hypot(Sueltos.bx - yo.x, Sueltos.bz - yo.z) / 60, 0, 1); Sonido.explosion(k); sacude = Math.max(sacude, k * 3); Sueltos.bums = 0; } Efectos.paso(dt, autos, yo);
-  post.u.uLente.value = lerp(post.u.uLente.value, op.cam === 2 ? 0 : U.uLluvia.value * .8, .05); post.u.uFrio.value = mundo.est.gris; post.u.uExp.value = (1.22 + .26 * mundo.est.gris) * (pista.abierto ? 1 + .45 * mundo.nk : 1); { const b = post.u.uBar, en = op.cam < 2 && yo.medio === 'barro' ? yo.hund * (Math.abs(yo.vel) * .16 + yo.patina * 1.2) * (op.cam === 1 ? 1 : .3) : 0; b.value = clamp(b.value + en * dt * .55 - dt * (.13 + U.uLluvia.value * .15), 0, op.cam === 1 ? .55 : .2); post.u.uColB.value.set(PISTAS[ses.pista].barro); } ponerCam(dt); mundo.paso(dt, yo.modelo.grupo.position, cam, post.h); Tablero.paso(dt); hud(); Sonido.motor(yo, true, autos.filter(a => a !== yo), dt); sentir(dtR);
+  post.u.uLente.value = lerp(post.u.uLente.value, op.cam === 2 ? 0 : U.uLluvia.value * .8, .05); post.u.uFrio.value = mundo.est.gris; post.u.uExp.value = (1.22 + .26 * mundo.est.gris) * (pista.abierto ? 1 + .45 * mundo.nk : 1); { const b = post.u.uBar, en = op.cam < 2 && yo.medio === 'barro' ? yo.hund * (Math.abs(yo.vel) * .16 + yo.patina * 1.2) * (op.cam === 1 ? 1 : .3) : 0; b.value = clamp(b.value + en * dt * .55 - dt * (.13 + U.uLluvia.value * .15), 0, op.cam === 1 ? .55 : .2); post.u.uColB.value.set(PISTAS[ses.pista].barro); } ponerCam(dt); mundo.paso(dt, Pie.on ? Pie.g.position : yo.modelo.grupo.position, cam, post.h); Tablero.paso(dt); hud(); Sonido.motor(yo, true, autos.filter(a => a !== yo), dt); sentir(dtR);
   if (estado === 'fin' && !$('final').hidden && (avanzar.t = (avanzar.t || 0) + dt) > .5) { avanzar.t = 0; pintarFinal(); }
 }
 

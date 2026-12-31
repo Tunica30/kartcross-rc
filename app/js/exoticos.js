@@ -30,7 +30,7 @@ const EXO_COMO = { toro: 'Está desarmado: sus cinco piezas están repartidas po
 const EXO_PIDE = { kumo: ['n1', 'n2', 'n3'], monte: ['c5', 'c6', 'c8'], cometa: ['c10'], gaviota: ['g88'] };
 const PARTES_TORO = [{ i: 0, m: 'toro_p_compresor', n: 'el compresor', x: -196, z: -330, e: 1.5, y: .1 }, { i: 1, m: 'toro_ruedaT', n: 'las ruedas', x: 330, z: 330, e: 1.5, y: .75 }, { i: 2, m: 'toro_p_paragolpe', n: 'el paragolpe', x: -430, z: 210, e: 1.1, y: .7 }, { i: 3, m: 'toro_p_aleron', n: 'la cola', x: 610, z: -330, e: 1.1, y: .5 }, { i: 4, m: 'toro_p_cola', n: 'el chasis', x: -30, z: 640, e: 1.1, y: .7 }];
 const tieneExo = c => !c.exo || hist.autos.some(a => a.c === c.id);
-function darExo(c) { if (hist.autos.some(a => a.c === c)) return null; const a = autoNuevo(hist.num++, c, 2); hist.autos.push(a); guardarHist(); return c; }
+function darExo(c) { if (hist.autos.some(a => a.c === c)) return null; const a = autoNuevo(hist.num++, c, 2, { gan: 1, ...(Eco.puesta(c) ? { pm: Eco.puesta(c) } : {}) }); hist.autos.push(a); guardarHist(); return c; }
 const exoGanado = () => { for (const c in EXO_PIDE) if (!hist.autos.some(a => a.c === c) && EXO_PIDE[c].every(i => hist.hechas[i]?.p === 1)) return darExo(c); return null; };
 
 // ---------- Tableros propios

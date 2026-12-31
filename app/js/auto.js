@@ -127,6 +127,7 @@ class Auto {
     // Al soltar el gas retiene un poco, y eso descarga la cola en plena curva
     const gt = this.giraT, gd = this.giraD; let motor = 0, frT = 0, frD = 0, atras = false;
     if (gas > 0) motor = gas * (F.empuje * (this.pot ?? 1) * ayuda + (this.usando ? F.turboEmpuje : 0)) * clamp(1.15 * (1 - Math.sign(gt) * (gt / vm) ** 2), -0.4, 1);
+    if (this.bultos) { if (motor > 0) motor *= 1 - .25 * this.bultos; } // cargado acelera menos
     if (this.dura && motor > 0) motor *= 1 + .75 * this.dura * clamp(1 - av / 14, 0, 1); // en primera: menos velocidad, más fuerza para trepar
     if (fre > 0) { if (vf > 0.6) { frT += F.freno * (1 - (F.frenoD || .46)) * fre; frD += F.freno * (F.frenoD || .46) * fre; } else if (gas < .1) { atras = true; motor = gt > -F.reversa ? -13 * fre : 0; } }
     if (this.enA) frT += 2.4; // el atajo es de tierra suelta: se ahorra camino pero se frena algo

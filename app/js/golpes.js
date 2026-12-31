@@ -65,7 +65,7 @@ const Golpe = {
     else this.contra(a, Nx, Nz, rx, rz, f.reb ?? .14, 1e9, .4); a.x -= Nx * ex; a.z -= Nz * ex; a.lat = Math.sign(nx) || 1;
   },
   // barranca o pared de tierra: si lo que hay adelante es casi recto, no se trepa, se choca. Lo inclinado lo resuelve la tracción (auto.js)
-  pared(a) {
+  pared(a) { if (a.izado) return; // lo sube el malacate
     const v = Math.hypot(a.vx, a.vz); if (v < .4) return; const m = this.medidas(a), ux = a.vx / v, uz = a.vz / v, s = Math.sin(a.ang), c = Math.cos(a.ang), ad = ux * s + uz * c, la = ux * c - uz * s, t = Math.min(m.hl / Math.max(.05, Math.abs(ad)), m.hw / Math.max(.05, Math.abs(la))), A = a.pista.altura;
     for (const k of [0, 1, -1]) { // al medio y en las dos puntas
       const lx = clamp(la * t + (k && Math.abs(ad) > .5 ? k * m.hw * .85 : 0), -m.hw, m.hw), lz = clamp(ad * t + (k && Math.abs(ad) <= .5 ? k * m.hl * .85 : 0), -m.hl, m.hl), rx = lx * c + lz * s, rz = -lx * s + lz * c, x = a.x + rx, z = a.z + rz, h = A(x, z) - a.y; if (h < .5) continue;

@@ -38,7 +38,8 @@ const Gomas = {
   // qué conviene decirle al que maneja según dónde está pisando
   consejo(h) { const p = this.piso, k = this.k; if (p === 'nieve' && k < .6) return hist.cad.length || h.cad > 0 ? 'Acá hay nieve: con estas gomas no subís. Pará y poné las cadenas desde la pausa.' : 'Acá hay nieve: con estas gomas no subís. En la gomería venden cubiertas de nieve y cadenas.'; if (p === 'barro' && k < .6) return 'Con esas gomas no agarrás nada en el barro. Para acá van las pantaneras.'; return null; },
   // ---------- compras
-  comprar(h, t) { if (!pagar(CUBIERTAS[t].$)) return false; this.guardar(h); h.cub = { t, d: [1, 1, 1, 1] }; this.sanar(h); guardarHist(); return true; },
+  precio(h, t) { return Math.round(CUBIERTAS[t].$ * factorAuto(h) / 5) * 5; },
+  comprar(h, t) { if (!pagar(this.precio(h, t))) return false; this.guardar(h); h.cub = { t, d: [1, 1, 1, 1] }; this.sanar(h); guardarHist(); return true; },
   guardar(h) { const C = conGomas(h).cub; if (Math.min(...C.d) > .12 && !h.rot.some(v => v >= .7)) hist.gom.push({ t: C.t, d: C.d.slice() }); },
   poner(h, k) { const q = hist.gom[k]; if (!q) return false; hist.gom.splice(k, 1); this.guardar(h); h.cub = { t: q.t, d: q.d }; this.sanar(h); guardarHist(); return true; },
   sanar(h) { h.rot = h.rot.map(() => 0); h.rev = [0, 0, 0, 0]; }, precioU(q) { return Math.max(10, Math.round(CUBIERTAS[q.t].$ * .45 * (q.d[0] + q.d[1] + q.d[2] + q.d[3]) / 4 / 10) * 10); },

@@ -42,7 +42,6 @@ const Auxilio = {
   },
   hud(t, u) { const h = $('hAux'); h.hidden = false; const s = `<b>Auxilio</b><span>${t}</span>`; if (s !== this.hT) { this.hT = s; h.firstElementChild.innerHTML = s; } h.lastElementChild.style.width = `${clamp(u, 0, 1) * 100}%`; },
   paso(dt) {
-    if (hist.debe > 0 && hist.plata > 0) { const c = Math.min(hist.debe, hist.plata); hist.debe -= c; hist.plata -= c; cartel(hist.debe ? `Pagaste ${pesos(c)} de la deuda del auxilio` : 'Terminaste de pagar el auxilio', 2.2); }
     this.vigilar(dt); const e = this.e; if (!e) return; if (AV.act) { if (e.f === 'viene') { this.quitar(); } return; }
     if (e.f === 'viene') { e.t -= dt; this.hud(e.t > 1 ? `Llega en ${tiempoAux(e.t)}` : 'Está llegando', 1 - e.t / e.tot); if (e.t <= 0) this.llegar(); return; }
     const U = e.P.length - 1; if (e.f === 'llega') { const f = U - e.s; e.v = Math.min(13, Math.max(1, Math.sqrt(f * 9))); e.s = Math.min(U, e.s + e.v * dt); this.poner(dt); this.hud('Llegó: esperá quieto', 1); if (f < .1) { const a = this.g.position; if (Math.hypot(a.x - yo.x, a.z - yo.z) > 170) { cartel('Te fuiste lejos: el auxilio se volvió', 2.4); return this.quitar(); } e.v = 0; e.f = 'engancha'; e.t = 2; e.fin = U; } return; }

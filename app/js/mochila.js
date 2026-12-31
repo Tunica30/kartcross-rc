@@ -1,0 +1,82 @@
+// MOCHILA: lo que llevás encima, el baúl de cada auto, el depósito del garage y la fabricación con recetas.
+const OBJ = {}; for (const [k, c] of [['materias', 'materia'], ['materiales', 'material'], ['objetos', '']]) for (const o of RECETAS[k]) OBJ[o.id] = c ? { ...o, cat: c } : o;
+const pilaDe = o => o.cat === 'municion' ? 50 : o.cat === 'rescate' && o.id !== 'malacate' ? 10 : RECETAS.pila[o.cat] || 1;
+// kilos de cada cosa y cuánto lleva cada auto
+const kgDe = id => OBJ[id].peso ?? 1.5, kg = v => `${v < 10 ? dec(v, 1).replace(/,0$/, '') : Math.round(v)} kg`, KG_AUTO = RECETAS.cargaVehiculo;
+const NOMC = { cub_lisa: 'lisa', cub_mixta: 'mixta', cub_pant: 'pantanera', cub_nieve: 'nieve' };
+const Moch = {
+  abierta: false, sel: -1, tab: 'mano', cat: 'herr', caja: '', vende: false,
+  get L() { const m = hist.moch ||= { L: Array(RECETAS.mochilaInicial).fill(null), m: 0 }; return m.L; },
+  baul(h = autoSel()) { const n = (RECETAS.baul[h.c] || 8) + (h.ac.techo === 1 ? 6 : 0), b = h.baul ||= []; while (b.length < n) b.push(null); return b; },
+  get dep() { return hist.dep ||= Array(60).fill(null); },
+  cuenta(id, F = [this.L]) { let n = 0; for (const L of F) for (const q of L) if (q?.i === id) n += q.n; return n; },
+  peso: L => L.reduce((s, q) => s + (q ? q.n * kgDe(q.i) : 0), 0),
+  tope(L) { return L === this.L ? [40, 60, 80][hist.moch.m || 0] : L === hist.dep ? 1e9 : L === hist.car?.L ? 150 : KG_AUTO[autoSel().c] || 120; },
+  libre(L, id) { return Math.floor((this.tope(L) - this.peso(L)) / kgDe(id) + 1e-6); },
+  entra(L, id, n) { if (this.libre(L, id) < n) return false; const p = pilaDe(OBJ[id]); for (const q of L) n -= !q ? p : q.i === id ? p - q.n : 0; return n <= 0; },
+  // devuelve lo que no entró
+  sumar(L, it) { const p = pilaDe(OBJ[it.i]); const t = Math.max(0, it.n - Math.max(0, this.libre(L, it.i))); let n = it.n - t; if (p > 1) for (const q of L) if (q?.i === it.i && n > 0) { const m = Math.min(p - q.n, n); q.n += m; n -= m; } for (let k = 0; k < L.length && n > 0; k++) if (!L[k]) { const m = Math.min(p, n); L[k] = { ...it, n: m }; n -= m; } return n + t; },
+  gastar(id, n, F = [this.L]) { for (const L of F) for (let k = L.length - 1; k >= 0 && n > 0; k--) if (L[k]?.i === id) { const m = Math.min(L[k].n, n); L[k].n -= m; n -= m; if (!L[k].n) L[k] = null; } return n; },
+  nuevo: id => ({ i: id, n: 1, ...(OBJ[id].dura && OBJ[id].cat !== 'rescate' ? { d: OBJ[id].dura } : id === 'malacate' ? { d: 40 } : {}) }),
+  // la mejor herramienta de un tipo que haya en la mochila
+  mejor(uso) { let k = -1; this.L.forEach((q, i) => { const o = q && OBJ[q.i]; if (o?.uso === uso && (k < 0 || o.nivel > OBJ[this.L[k].i].nivel)) k = i; }); return k; },
+  // de dónde salen los materiales: lo que llevás, más el baúl si el auto está al lado, más el depósito en la ciudad
+  fuentes() { const F = [this.L]; if (estado === 'local' || !Pie.on || Pie.lejosAuto() < 6) F.push(this.baul()); if (Pie.on && Pie.carCerca()) F.push(hist.car.L); if (estado === 'local') F.push(this.dep); return F; },
+  sirve(o) { return /^(materia|material|herramienta|pieza|rescate)$/.test(o.cat) || NOMC[o.id] || o.id === 'cub_cad' || o.id === 'cadenas' || o.acc && ACCESORIOS.some(a => a.id === o.acc) || /^mochila_/.test(o.id) || /^(banco|carretilla|esc_mano|esc_soga|piolet)$/.test(o.id); },
+  recetas(est) { return Object.values(OBJ).filter(o => o.receta && est.includes(o.estacion) && this.sirve(o)); },
+  puede(r, F = this.fuentes()) { return Object.entries(r).every(([k, n]) => this.cuenta(k, F) >= n); },
+  fabricar(id) {
+    const o = OBJ[id], F = this.fuentes(); let r = o.receta; if (!this.puede(r, F)) { if (o.alternativa && this.puede(o.alternativa, F)) r = o.alternativa; else return false; }
+    const guarda = !(o.cat === 'pieza' || o.cat === 'cubierta' || o.acc || /^mochila_/.test(id)), da = o.da || 1, it = { ...this.nuevo(id), n: da };
+    if (/^mochila_/.test(id) && this.L.length >= o.lugares) { cartel('Ya tenés una mochila igual o más grande', 2, 'aviso'); return false; }
+    for (const [k, n] of Object.entries(r)) this.gastar(k, n, F);
+    if (/^(banco|carretilla)$/.test(id) && Pie.on && estado === 'carrera') { if (Pie.plantar(id)) { this.cerrar(); guardarHist(); return true; } for (const [k, n] of Object.entries(r)) { const q = this.sumar(this.L, { i: k, n }); if (q) this.sumar(F.find(L => this.entra(L, k, q)) || this.L, { i: k, n: q }); } return false; } // pesados: quedan armados adelante
+    if (guarda) { const d = F.find(L => this.entra(L, id, da)); if (!d) { for (const [k, n] of Object.entries(r)) this.sumar(F.find(L => this.entra(L, k, n)) || this.L, { i: k, n }); cartel('No tenés lugar para guardarlo', 2, 'aviso'); return false; } this.sumar(d, it); }
+    else if (o.cat === 'pieza') { hist.inv.push({ s: o.ranura, n: o.nivelPieza }); cartel(`${o.nombre}: está en tu garage`, 2.2, 'bien'); }
+    else if (o.acc) { autoSel().ac[o.acc] = o.op; if (AV.adentro) AV.vista(); }
+    else if (NOMC[id]) { hist.gom.push({ t: NOMC[id], d: [1, 1, 1, 1] }); cartel('Cubiertas guardadas en la gomería', 2.2, 'bien'); }
+    else if (o.cat === 'cubierta') { hist.cad.push(1); cartel('Cadenas guardadas en el baúl', 2.2, 'bien'); }
+    else { while (this.L.length < o.lugares) this.L.push(null); hist.moch.m = +id.slice(-1) - 1; }
+    guardarHist(); Sonido.martillo?.(); return true;
+  },
+  ic: (id, n, d) => `<img src="iconos/${id}.webp" alt="">${n > 1 ? `<b>${n}</b>` : ''}${d != null && OBJ[id].dura || d != null && id === 'malacate' ? `<u><i style="width:${Math.max(4, d / (OBJ[id].dura || 40) * 100)}%"></i></u>` : ''}`,
+  chips(r, F) { return Object.entries(r).map(([k, n]) => { const t = this.cuenta(k, F); return `<span class="ing ${t >= n ? '' : 'no'}" title="${OBJ[k].nombre}"><img src="iconos/${k}.webp" alt="${OBJ[k].nombre}">${t}/${n}</span>`; }).join(''); },
+  // la lista de lo que se puede hacer en una estación
+  lista(est, pref = 'fab') {
+    const C = { herr: ['Herramientas', o => /^(herramienta|rescate|guardado|mueble|carga|escalar)$/.test(o.cat)], mat: ['Materiales', o => o.cat === 'material'], pie: ['Piezas', o => o.cat === 'pieza'], aut: ['Para el auto', o => o.cat === 'cubierta' || o.acc] }, R = this.recetas(est), F = this.fuentes(), H = Object.entries(C).filter(([, [, f]]) => R.some(f)); if (!H.some(([k]) => k === this.cat)) this.cat = H[0]?.[0];
+    const L = R.filter(C[this.cat]?.[1] || (() => false)).map(o => [o, this.puede(o.receta, F) || o.alternativa && this.puede(o.alternativa, F)]).sort((a, b) => b[1] - a[1]);
+    return `<div class="op tabs">${H.map(([k, [t]]) => `<button type="button" data-k="catF:${k}" aria-pressed="${this.cat === k}">${t}</button>`).join('')}</div><div class="fabs">${L.map(([o, si]) => `<div class="fab ${si ? 'si' : ''}"><img src="iconos/${o.id}.webp" alt=""><div><b>${o.nombre}${o.da > 1 && !/\(/.test(o.nombre) ? ` x${o.da}` : ''}</b><p>${this.chips(o.receta, F)}</p>${o.alternativa ? `<p>o ${this.chips(o.alternativa, F)}</p>` : ''}</div><button type="button" class="${si ? '' : 'suave'}" data-k="${pref}:${o.id}" ${si ? '' : 'disabled'}>Hacer</button></div>`).join('')}</div>`;
+  },
+  venta() {
+    const F = this.fuentes(), T = {}, p = Eco.pedido(), t = this.cuenta(p.id, F); for (const L of F) for (const q of L) if (q && /^materia/.test(OBJ[q.i].cat)) T[q.i] = (T[q.i] || 0) + q.n; const l = Object.entries(T).map(([k, n]) => [k, n, Eco.venta(k, n)[0]]).sort((a, b) => b[2] - a[2]);
+    return `<h2>Pedido de la herrería</h2><div class="lin"><img class="icL" src="iconos/${p.id}.webp" alt=""><span>${p.n} de ${OBJ[p.id].nombre.toLowerCase()}<small>${p.ya ? 'Entregado. En un rato piden otra cosa.' : `Pagan 50 % más que lo común. Tenés ${t}.${OBJ[p.id].donde ? ` Se encuentra en ${OBJ[p.id].donde}.` : ''}`}</small></span><button type="button" data-k="pedido" ${p.ya || t < p.n ? 'disabled' : ''}>${pesos(p.$)}</button></div><h2>Vender materiales</h2>` + (l.length ? l.map(([k, n, $]) => { const e = Math.min(2, Math.floor((Eco.demanda().v[k] || 0) / ECO.vender.demanda.porMaterial)); return `<div class="lin"><img class="icL" src="iconos/${k}.webp" alt=""><span>${OBJ[k].nombre}<small>Tenés ${n}, a $ ${dec(OBJ[k].valor, 1)} cada uno${e ? `. Ya trajiste mucho: ahora pagan ${ECO.vender.demanda.escalones[e] * 100} %` : ''}</small></span><button type="button" class="suave" data-k="venM:${k}">${pesos(Math.floor($))}</button></div>`; }).join('') : '<p class="sub">No trajiste materiales para vender.</p>');
+  },
+  vender(id) { const F = this.fuentes(), n = this.cuenta(id, F); if (!n) return; const [$, ya] = Eco.venta(id, n); Eco.demanda().v[id] = ya; this.gastar(id, n, F); cobrarH(Math.floor($)); Sonido.luz(true); guardarHist(); },
+  compras() { const cap = capituloDe(hist.fama); return '<p class="sub">Lo que compres va al depósito de tu garage.</p>' + RECETAS.materias.concat(RECETAS.materiales).filter(m => m.valor < 60 && (m.nivel ?? 1) <= 1 + cap && !/cuero|hueso|veneno|nucleo|escarcha|pescado/.test(m.id)).map(m => `<div class="lin"><img class="icL" src="iconos/${m.id}.webp" alt=""><span>${m.nombre}<small>Cinco unidades. Tenés ${this.cuenta(m.id, this.fuentes())}</small></span><button type="button" class="suave" data-k="comM:${m.id}" ${hist.plata < Eco.compra(m.id) * 5 ? 'disabled' : ''}>${pesos(Eco.compra(m.id) * 5)}</button></div>`).join(''); },
+  comprar(id) { if (!this.entra(this.dep, id, 5) || !pagar(Eco.compra(id) * 5)) return; this.sumar(this.dep, { i: id, n: 5 }); Sonido.luz(true); guardarHist(); },
+  // ---------- pantalla
+  abrir() { if (this.abierta || estado !== 'carrera' || !AV.on || AV.act || AV.quieto) return; this.abierta = true; this.sel = -1; document.exitPointerLock?.(); document.body.classList.remove('corriendo'); this.pintar(); },
+  cerrar() { if (!this.abierta) return; this.abierta = false; $('moch').hidden = true; document.body.classList.add('corriendo'); document.activeElement?.blur(); guardarHist(); Pie.mano(); },
+  grilla(L, q) { return `<div class="celdas">${L.map((s, k) => `<button type="button" data-k="${q}:${k}" class="${s ? '' : 'vac'} ${q === 'm' && k < 6 ? 'rap' : ''}" aria-pressed="${this.sel === q + k}" title="${s ? OBJ[s.i].nombre : ''}">${s ? this.ic(s.i, s.n, s.d) : q === 'm' && k < 6 ? `<em>${k + 1}</em>` : ''}</button>`).join('')}</div>`; },
+  pintar() {
+    const e = $('moch'), cerca = !Pie.on || Pie.lejosAuto() < 6, car = Pie.on && Pie.carCerca(), H2 = (t, L) => { const p = this.peso(L), m = this.tope(L); return `<h2>${t} <span class="kg ${p > m * .92 ? 'lleno' : ''}">${kg(p)} de ${kg(m)}</span></h2>`; }, banco = Pie.bancoCerca?.(), y = e.querySelector('.der')?.scrollTop || 0; e.hidden = false; const s = this.sel !== -1 ? [this.cual(this.sel), +this.sel.slice(1)] : null, it = s && s[0][s[1]], o = it && OBJ[it.i]; let D = '';
+    if (it) { const a = []; if (this.sel[0] === 'm') { if (cerca) a.push(['pasarb', 'Pasar al baúl']); if (car) a.push(['pasarc', 'Poner en la carretilla']); if (o.uso && s[1] > 5) a.push(['barra', 'Poner en la barra']); if (it.i === 'malacate' && cerca) a.push(['montar', 'Instalar en el auto']); if (/^estaca/.test(it.i) && Pie.on) a.push(['clavar', 'Clavar acá adelante']); if (it.i === 'esc_mano' && Pie.on) a.push(['clavar', 'Apoyar en la pared']); if (it.i === 'esc_soga' && Pie.on) a.push(['clavar', 'Colgar hacia abajo']); if (/^(banco|carretilla)$/.test(it.i) && Pie.on) a.push(['armar', 'Armar acá adelante']); if (Pie.on) a.push(['soltar', 'Dejar en el piso']); } else { if (/^(banco|carretilla)$/.test(it.i) && Pie.on) a.push(['armar', 'Armar acá adelante']); a.push(['pasarm', 'Pasar a la mochila']); if (this.sel[0] === 'c' && cerca) a.push(['pasarb', 'Pasar al baúl']); if (this.sel[0] === 'b' && car) a.push(['pasarc', 'Poner en la carretilla']); } D = `<div class="ficha"><img src="iconos/${it.i}.webp" alt=""><div><b>${o.nombre}</b><small>${kg(kgDe(it.i))}${it.n > 1 ? ` cada uno, ${kg(kgDe(it.i) * it.n)} en total` : ''}. ${o.efecto || (o.uso ? `${{ hacha: 'Para talar', pico: 'Para romper piedra y vetas', pala: 'Para juntar arena y arcilla', cuchillo: 'Para sacar resina de los pinos', cana: 'Para pescar en los lagos' }[o.uso] || ''}` : o.donde ? `Se encuentra en ${o.donde}` : 'Material para fabricar')}</small>${it.d != null ? `<small>Le quedan ${it.d} usos</small>` : ''}<p>${a.map(([k, t]) => `<button type="button" class="suave" data-k="h:${k}">${t}</button>`).join('')}</p></div></div>`; }
+    e.innerHTML = `<header class="fila"><h1>Mochila</h1><button type="button" class="suave" data-k="cerrar">Cerrar</button></header><div class="cuer"><div class="izq">${H2('Encima', this.L)}${this.grilla(this.L, 'm')}<small>Los seis primeros lugares son los de las teclas 1 a 6.</small>${car ? `${H2('Carretilla', hist.car.L)}${this.grilla(hist.car.L, 'c')}` : ''}${cerca ? `${H2(`Baúl de ${CLASES.find(c => c.id === autoSel().c).nombre}`, this.baul())}${this.grilla(this.baul(), 'b')}<button type="button" class="suave" data-k="todo">Pasar todos los materiales al baúl</button>${autoSel().mal ? `<div class="lin"><span>Malacate instalado<small>Le quedan ${autoSel().mal.d} tirones de 40</small></span><button type="button" class="suave" data-k="cableN" ${this.puede({ soga: 4 }) && autoSel().mal.d < 40 ? '' : 'disabled'}>Cable nuevo (4 sogas)</button></div>` : ''}` : '<small>Acercate al auto para abrir el baúl.</small>'}${D}</div><div class="der"><h2>${banco ? 'Fabricar en el banco de trabajo' : 'Fabricar a mano'}</h2>${this.lista(banco ? ['mano', 'banco'] : ['mano'])}${banco && cerca ? '<button type="button" class="suave" data-k="desar">Desarmar el banco y guardarlo en el baúl</button>' : ''}<small>${banco ? '' : 'Con el auto al lado también se usa lo que hay en el baúl. Con un banco de trabajo se hacen tablas, tela, goma y más. '}Los metales se funden en la herrería de la ciudad, y las piezas del auto se arman en el taller.</small></div></div>`;
+    e.querySelector('.der').scrollTop = y;
+  },
+  tocar(k, doble) {
+    const [q, a] = k.split(':'); if (q === 'cerrar') return this.cerrar(); if (q === 'desar') { const i = hist.pue.findIndex(b => b.i === 'banco' && Math.hypot(b.x - Pie.x, b.z - Pie.z) < 3); if (i < 0) return; if (!this.entra(this.baul(), 'banco', 1)) { cartel('No entra en el baúl', 1.8, 'aviso'); return; } this.sumar(this.baul(), this.nuevo('banco')); hist.pue.splice(i, 1); Pie.dibCosas(); guardarHist(); } else if (q === 'catF') this.cat = a; else if (q === 'fab') this.fabricar(a);
+    else if (q === 'cableN') { this.gastar('soga', 4, this.fuentes()); autoSel().mal.d = 40; Sonido.martillo?.(); guardarHist(); } else if (q === 'todo') { for (const L of [this.L, ...(Pie.on && Pie.carCerca() ? [hist.car.L] : [])]) L.forEach((it, i) => { if (it && /^materia/.test(OBJ[it.i].cat)) { const n = this.sumar(this.baul(), it); if (n) it.n = n; else L[i] = null; } }); this.sel = -1; guardarHist(); } else if (/^[mbc]$/.test(q)) { const L = this.cual(q), id = q + a; if (this.sel === id && doble) { this.sel = -1; } else if (this.sel !== -1 && this.sel !== id && !L[+a]) { const O = this.cual(this.sel), i = +this.sel.slice(1); if (O[i] && O !== L) { const r = this.sumar(L, O[i]); if (r) { O[i].n = r; cartel('No entra todo', 1.6, 'aviso'); } else O[i] = null; this.sel = -1; } else if (O[i]) { L[+a] = O[i]; O[i] = null; this.sel = id; } else this.sel = -1; } else this.sel = L[+a] ? id : -1; }
+    else if (q === 'h') this.con(a); Pie.mano(); if (this.abierta) this.pintar();
+  },
+  cual(q) { return q[0] === 'm' ? this.L : q[0] === 'c' ? hist.car?.L || this.L : this.baul(); },
+  con(a) {
+    const [L, i] = [this.cual(this.sel), +this.sel.slice(1)], it = L[i]; if (!it) return;
+    if (/^pasar/.test(a)) { const o = this.cual(a[5]), r = this.sumar(o, it); if (r) { it.n = r; cartel('No entra todo', 1.6, 'aviso'); } else { L[i] = null; this.sel = -1; } }
+    else if (a === 'barra') { let k = 0; while (k < 5 && L[k]) k++; [L[k], L[i]] = [L[i], L[k]]; this.sel = 'm' + k; }
+    else if (a === 'montar') { const h = autoSel(); if (h.mal) this.sumar(this.L, { i: 'malacate', n: 1, d: h.mal.d }); h.mal = { d: it.d }; L[i] = null; this.sel = -1; cartel('Malacate instalado', 2, 'bien'); }
+    else if (a === 'clavar' || a === 'armar') { if (Pie.plantar(it.i)) { if (--it.n <= 0) L[i] = null; this.sel = -1; this.cerrar(); } }
+    else if (a === 'soltar') { Pie.dejar(it); L[i] = null; this.sel = -1; } guardarHist();
+  }
+};
+$('moch').onclick = e => { const b = e.target.closest('button[data-k]'); if (b && !b.disabled) Moch.tocar(b.dataset.k, true); };
