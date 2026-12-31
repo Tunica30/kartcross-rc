@@ -78,7 +78,7 @@ const LADO = { paragolpe: 'frente', faros: 'frente', cola: 'atras', aleron: 'atr
 const PIEZA = { paragolpe: 'el paragolpes', faros: 'los faros', cola: 'la defensa trasera', aleron: 'el alerón', techo: 'el techo', arco: 'el arco con las luces', trompetas: 'las trompetas del motor' };
 const Roturas = {
   sueltos: [],
-  arreglar(autos, esc) { for (const s of this.sueltos) s.g.removeFromParent(); this.sueltos = []; for (const a of autos) { a.F = { ...a.F0 }; Abolla.poner(a.modelo); a.tum = null; a.tumA = 0; for (const p of a.modelo.piezas) { p.dano = 0; p.fuera = false; p.g.position.copy(p.c); p.g.rotation.set(0, 0, 0); p.g.visible = true; a.modelo.chasis.add(p.g); } } },
+  arreglar(autos, esc) { for (const s of this.sueltos) s.g.removeFromParent(); this.sueltos = []; Sueltos.olvidar(); for (const a of autos) { a.F = { ...a.F0 }; Abolla.poner(a.modelo); a.tum = null; a.tumA = 0; for (const p of a.modelo.piezas) { p.dano = 0; p.fuera = false; p.g.position.copy(p.c); p.g.rotation.set(0, 0, 0); p.g.visible = true; a.modelo.chasis.add(p.g); } } },
   // f: fuerza del golpe; dx, dz: hacia dónde pegó, en el mundo
   golpear(a, f, caida, dx = 0, dz = 0) {
     const lista = a.modelo.piezas.filter(p => !p.fuera); if (!lista.length || f < (caida ? 9 : 3.5)) return null;
@@ -87,11 +87,11 @@ const Roturas = {
   },
   sacar(a, p, afecta) {
     if (p.fuera) return; p.fuera = true; const g = p.g, esc = a.modelo.grupo.parent; if (!esc) return; a.modelo.grupo.updateMatrixWorld(true); esc.attach(g);
-    this.sueltos.push({ g, a, p, vx: a.vx * .7 + (Math.random() - .5) * 3, vy: 3.5 + Math.random() * 3, vz: a.vz * .7 + (Math.random() - .5) * 3, gx: (Math.random() - .5) * 14, gz: (Math.random() - .5) * 14, q: 0 });
+    this.sueltos.push({ g, a, p, vx: a.vx * .7 + (Math.random() - .5) * 3, vy: 3.5 + Math.random() * 3, vz: a.vz * .7 + (Math.random() - .5) * 3, gx: (Math.random() - .5) * 14, gz: (Math.random() - .5) * 14, q: 0 }); const s = this.sueltos[this.sueltos.length - 1]; s.fis = Sueltos.pieza(s);
     if (afecta) { if (p.nombre === 'aleron') a.F.trompa *= 1.05; else a.F.velMax *= .985; }
   },
   paso(autos, dt, pista) {
     for (const a of autos) for (const p of a.modelo.piezas) if (!p.fuera) { const d = clamp((p.dano - .4) / .6, 0, 1); if (d) { const v = clamp(Math.abs(a.vel) / 14, .1, 1), t = U.uT.value; p.g.rotation.set(Math.sin(t * 31 + p.c.z * 9) * .05 * d * v + d * .05, Math.sin(t * 23) * .03 * d * v, Math.sin(t * 27 + p.c.x) * .06 * d * v + d * .06); p.g.position.y = p.c.y - d * .03; } else if (p.g.rotation.x) { p.g.rotation.set(0, 0, 0); p.g.position.copy(p.c); } }
-    for (const s of this.sueltos) { if (s.q > 1.2) continue; s.vy -= 26 * dt; const o = s.g.position; o.x += s.vx * dt; o.y += s.vy * dt; o.z += s.vz * dt; s.g.rotation.x += s.gx * dt; s.g.rotation.z += s.gz * dt; const y = pista.altura(o.x, o.z) + .12; if (o.y < y) { o.y = y; s.vy = Math.abs(s.vy) * .32; s.vx *= .55; s.vz *= .55; s.gx *= .5; s.gz *= .5; if (s.vy < 1) { s.vy = 0; s.q += dt * 4; } } }
+    for (const s of this.sueltos) { if (s.fis || s.q > 1.2) continue; s.vy -= 26 * dt; const o = s.g.position; o.x += s.vx * dt; o.y += s.vy * dt; o.z += s.vz * dt; s.g.rotation.x += s.gx * dt; s.g.rotation.z += s.gz * dt; const y = pista.altura(o.x, o.z) + .12; if (o.y < y) { o.y = y; s.vy = Math.abs(s.vy) * .32; s.vx *= .55; s.vz *= .55; s.gx *= .5; s.gz *= .5; if (s.vy < 1) { s.vy = 0; s.q += dt * 4; } } }
   }
 };

@@ -25,7 +25,7 @@ class Bosque {
     if (t.r === undefined) { const b = new THREE.Box3(); for (const g of t.G) { g.geo.computeBoundingBox(); b.union(g.geo.boundingBox); } t.c = b.getCenter(new THREE.Vector3()); t.r = b.getSize(new THREE.Vector3()).length() / 2; }
     for (const g of t.H ? [...t.G, ...t.H] : t.G) lista.forEach((p, i) => { if (tinte) { c.set(tinte(g.m, i, p) || '#fff'); g.col.push(c.r, c.g, c.b); } });
     const bx = new THREE.Box3(); let rm = 0; for (const p of lista) { O.position.set(p.x, p.y, p.z); O.rotation.set(p.rx || 0, p.r || 0, p.rz || 0); O.scale.setScalar(p.e || 1); if (p.es) O.scale.set(...p.es); O.updateMatrix(); for (const v of O.matrix.elements) t.M.push(v); q.copy(t.c).applyMatrix4(O.matrix); const r = t.r * Math.max(O.scale.x, O.scale.y, O.scale.z) + .6; t.E.push(q.x, q.y, q.z, r); bx.expandByPoint(q); rm = Math.max(rm, r); t.n++; }
-    const ce = bx.getCenter(new THREE.Vector3()); t.tr.push({ a: ini, b: t.n, x: ce.x, y: ce.y, z: ce.z, r: bx.getSize(q).length() / 2 + rm, tope, cx, cz, d: 0 });
+    const ce = bx.getCenter(new THREE.Vector3()); t.tr.push({ a: ini, b: t.n, x: ce.x, y: ce.y, z: ce.z, r: bx.getSize(q).length() / 2 + rm, tope, cx, cz, d: 0 }); return { t, i: ini, tr: t.tr[t.tr.length - 1] };
   }
   listo() {
     for (const k in this.T) {
@@ -35,16 +35,23 @@ class Bosque {
     }
     this.esc.onBeforeRender = (r, e, cam) => this.preparar(cam, r.shadowMap.autoUpdate);
   }
+  // cambia de lugar una copia (la mueve la física)
+  mover(t, i, tr, m) { t.M.set(m.elements, i * 16); const q = this.qm ||= new THREE.Vector3(); q.copy(t.c).applyMatrix4(m); t.E[i * 4] = tr.x = tr.cx = q.x; t.E[i * 4 + 1] = tr.y = q.y; t.E[i * 4 + 2] = tr.z = tr.cz = q.z; }
   mete(t, s, i) { const M = t.M, A = s.m.array, o = s.n * 16, e = i * 16; for (let k = 0; k < 16; k++) A[o + k] = M[e + k]; if (s.c) for (let j = 0; j < s.c.length; j++) { const C = s.G[j].col, B = s.c[j].array, u = s.n * 3, v = i * 3; B[u] = C[v]; B[u + 1] = C[v + 1]; B[u + 2] = C[v + 2]; } s.n++; }
   sube(s) { if (s.n) for (const a of s.c ? [s.m, ...s.c] : [s.m]) { a.clearUpdateRanges(); a.addUpdateRange(0, s.n * a.itemSize); a.needsUpdate = true; } for (const im of s.L) { im.count = s.n; im.visible = s.n > 0; } }
   preparar(cam, sombra) {
+    if (this.calor) { // precalentado: una copia de cada cosa, para que la placa ya tenga todo listo antes de salir
+      for (const t of this.L) for (const s of [t.V, t.F, t.S]) if (s) { s.n = 0; this.mete(t, s, 0); s.cerca = 1; this.sube(s); } return;
+    }
     const X = cam.position.x, Y = cam.position.y, Z = cam.position.z, p = this.f.setFromProjectionMatrix(this.m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)).planes, S = this.S, todo = this.sol2.shadow.needsUpdate, F = this.foco;
     // cuánto agranda la cámara: a bordo, con el lente cerrado, el detalle se conserva más lejos
     const Z5 = cam.projectionMatrix.elements[5] / 1.5, afuera = (x, y, z, r) => { for (let k = 0; k < 6; k++) { const n = p[k].normal; if (n.x * x + n.y * y + n.z * z + p[k].constant < -r) return true; } return false; };
     const lx = this.lx.set(0, 1, 0).cross(S).normalize(), ly = this.ly.copy(S).cross(lx), caja = l => [l.target.position.dot(lx), l.target.position.dot(ly), l.shadow.camera.right], [ax, ay, ak] = caja(this.sol), [bx, by, bk] = caja(this.sol2), en = (x, y, z, r, cx, cy, k) => Math.abs(x * lx.x + y * lx.y + z * lx.z - cx) < k + r && Math.abs(x * ly.x + y * ly.y + z * ly.z - cy) < k + r, RF = 46; // alcance de los faros y las luces de la calle
     for (const t of this.L) {
       const K = t.k * Z5, E = t.E, V = t.V, L = t.F, s = t.S; V.n = 0; if (L) L.n = 0; const ver = this.ver ||= []; ver.length = 0;
-      for (const q of t.tr) { if (Math.hypot(q.cx - X, q.cz - Z) >= q.tope || afuera(q.x, q.y, q.z, q.r)) continue; q.d = Math.hypot(q.x - X, q.y - Y, q.z - Z); ver.push(q); } ver.sort((a, b) => a.d - b.d);
+      // para los reflejos alcanza con lo grande y en su versión liviana
+      if (this.reflejo) { const D = L || V; for (const q of t.tr) { if (afuera(q.x, q.y, q.z, q.r)) continue; for (let i = q.a, e = i * 4; i < q.b; i++, e += 4) { const x = E[e], y = E[e + 1], z = E[e + 2], r = E[e + 3], d2 = (x - X) ** 2 + (y - Y) ** 2 + (z - Z) ** 2; if (d2 < 9e4 && r * r > d2 * .0022 && !afuera(x, y, z, r)) this.mete(t, D, i); } } this.sube(V); if (L) this.sube(L); if (!sombra) { for (const im of s.L) im.visible = false; continue; } }
+      for (const q of t.tr) { if (this.reflejo) break; if (Math.hypot(q.cx - X, q.cz - Z) >= q.tope || afuera(q.x, q.y, q.z, q.r)) continue; q.d = Math.hypot(q.x - X, q.y - Y, q.z - Z); ver.push(q); } ver.sort((a, b) => a.d - b.d);
       for (const q of ver) for (let i = q.a, e = i * 4; i < q.b; i++, e += 4) { const x = E[e], y = E[e + 1], z = E[e + 2], r = E[e + 3]; if (afuera(x, y, z, r)) continue; if (L && (x - X) ** 2 + (y - Y) ** 2 + (z - Z) ** 2 > (K * r) ** 2) this.mete(t, L, i); else this.mete(t, V, i); }
       this.sube(V); if (L) this.sube(L); if (!sombra) { for (const im of s.L) im.visible = false; continue; }
       s.n = 0; const cer = q => en(q.x, q.y, q.z, q.r, ax, ay, ak) || Math.hypot(q.x - F.x, q.z - F.z) < RF + q.r, c1 = e => { const x = E[e], y = E[e + 1], z = E[e + 2], r = E[e + 3]; return en(x, y, z, r, ax, ay, ak) || Math.hypot(x - F.x, z - F.z) < RF + r; };
