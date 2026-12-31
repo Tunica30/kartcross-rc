@@ -22,7 +22,7 @@ const Gomas = {
   // cada cuadro: pone el agarre del auto y gasta. Devuelve el aviso, si hay
   paso(a, h, dt) {
     const C = conGomas(h).cub, piso = this.pisoDe(a), G = CUBIERTAS[C.t], av = Math.abs(a.vel), cad = h.cad > 0, moj = SUELO.mojado, F = a.F, B = a.F0; this.piso = piso;
-    const K = C.d.map(d => this.agarre(C.t, piso, moj, d, cad)), m = (K[0] + K[1] + K[2] + K[3]) / 4; this.k = m; this.m = this.m === undefined ? m : lerp(this.m, m, Math.min(1, dt * 7)); F.mu = B.mu * this.m; a.dibG = K.map(k => k / m); F.hunde = B.hunde * lerp(1.15, 1, Math.min(1, m)) * (cad ? .9 : G.hunde);
+    const K = C.d.map(d => this.agarre(C.t, piso, moj, d, cad)), m = (K[0] + K[1] + K[2] + K[3]) / 4; this.k = m; this.m = this.m === undefined ? m : lerp(this.m, m, Math.min(1, dt * 7)); F.mu = B.mu * this.m; a.dibG = K.map(k => k / m); if (B.trepa) F.trepa = B.trepa * (C.t === 'pantanera' ? 1.2 : C.t === 'lisa' ? .85 : 1); F.hunde = B.hunde * lerp(1.15, 1, Math.min(1, m)) * (cad ? .9 : G.hunde);
     const duro = cad && piso !== 'nieve' && piso !== 'barro'; F.velMax = B.velMax * (cad ? duro ? .5 : .72 : 1); if (duro && a.piso && av > 1) a.bacheV = (a.bacheV || 0) + Math.sin((this.vib = (this.vib || 0) + av * dt * 9)) * Math.min(1.6, av * .16);
     if (!a.piso || dt <= 0) return null;
     // el dibujo se va andando, y mucho más rápido patinando o cruzado

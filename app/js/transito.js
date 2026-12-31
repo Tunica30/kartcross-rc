@@ -19,7 +19,7 @@ class Transito {
   }
   // verde para los que van de norte a sur (0) o de este a oeste (1)
   verde(eje) { const f = this.t % 18; return eje ? f > 9 && f < 16.5 : f < 7.5; }
-  cruce(x, z) { return Math.abs(z - CIUDAD.Z[1]) < 1 || Math.abs(z - CIUDAD.Z[2]) < 1 ? CIUDAD.X.slice(2, 5).some(q => Math.abs(q - x) < 1) : false; }
+  cruce(x, z) { return CRUCES.Z.some(q => Math.abs(q - z) < 1) && CRUCES.X.some(q => Math.abs(q - x) < 1); }
   // próximo punto del recorrido: prefiere seguir derecho y a veces dobla
   sigue(a, i, dx, dz) {
     const { X, Z, v } = this.red, op = []; let tot = 0; for (const j of v[i]) { if (j === a) continue; const ex = X[j] - X[i], ez = Z[j] - Z[i], l = Math.hypot(ex, ez); if (l < .2) continue; const c = (ex * dx + ez * dz) / l; if (c < -.25) continue; const p = c > .85 ? 1 : .55; op.push([j, p]); tot += p; } if (!op.length) return -1; let r = Math.random() * tot; for (const [j, p] of op) if ((r -= p) <= 0) return j; return op[0][0];
@@ -51,7 +51,7 @@ class Transito {
       px += -tz * 1.75; pz += tx * 1.75; const er = envolver(Math.atan2(px - q.x, pz - q.z) - q.a), cu = 2 * Math.sin(er) / Math.max(2.5, Math.hypot(px - q.x, pz - q.z));
       // velocidad: curva, semáforo y lo que tenga adelante
       const ci = this.calle[q.ant], sn = Math.sin(q.a), cs = Math.cos(q.a); let vo = (ci ? 9.5 : 13.5) * T.v * q.cruza * (1 - .25 * SUELO.mojado); vo = Math.min(vo, Math.sqrt(5.5 / Math.max(.012, Math.abs(cu)))); let freno = 1e9;
-      if (ci) for (const x of [CIUDAD.X[2], CIUDAD.X[3], CIUDAD.X[4]]) for (const z of [CIUDAD.Z[1], CIUDAD.Z[2]]) { const ex = x - q.x, ez = z - q.z, ad = ex * sn + ez * cs - 6 - T.L, la = Math.abs(ex * cs - ez * sn); if (ad > -.6 && ad < 16 && la < 4 && !this.verde(Math.abs(sn) > .7 ? 1 : 0)) freno = Math.min(freno, ad); }
+      if (ci) for (const x of CRUCES.X) if (Math.abs(x - q.x) < 24) for (const z of CRUCES.Z) if (Math.abs(z - q.z) < 24) { const ex = x - q.x, ez = z - q.z, ad = ex * sn + ez * cs - 6 - T.L, la = Math.abs(ex * cs - ez * sn); if (ad > -.6 && ad < 16 && la < 4 && !this.verde(Math.abs(sn) > .7 ? 1 : 0)) freno = Math.min(freno, ad); }
       let quien = null; const mira = (o, r, vel) => { const ex = o.x - q.x, ez = o.z - q.z, ad = ex * sn + ez * cs - T.L - r, la = Math.abs(ex * cs - ez * sn - cu * ad * ad * .5 * 0); if (ad > -.8 && ad < 4 + q.v * 1.3 && la < 1.75 + Math.max(0, r - 1.5) * .2) { const lib = ad - 1.4 + Math.max(0, vel) * .5; if (lib < freno) { freno = lib; quien = o; } } };
       if (q.paso > 0) { q.paso -= dt; vo = Math.min(vo, 3.5); } else { for (const o of this.L) if (o !== q) mira(o, o.T.L + .3, o.v * Math.cos(o.a - q.a)); } if (Auxilio.g?.parent) mira(Auxilio.g.position, 1.7, 0); for (const o of vivos) mira(o, 1.2, (o.vx || 0) * sn + (o.vz || 0) * cs);
       vo = Math.min(vo, freno < 1e8 ? Math.sqrt(Math.max(0, freno) * 13) : 1e9); q.fr = vo < q.v - .4 || q.v < .3 && vo < .3; q.v = Math.max(0, q.v + clamp(vo - q.v, -17 * dt, 4.2 * dt)); if (q.v < .25 && freno < 1.5) q.para += dt; else q.para = Math.max(0, q.para - dt * 2);
