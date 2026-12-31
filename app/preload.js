@@ -1,0 +1,2 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('nativo', { enviar: l => ipcRenderer.send('volante', l), alRecibir: f => ipcRenderer.on('volante', (_, l) => l.forEach(x => f(x))), salir: () => ipcRenderer.send('salir'), buscarAct: () => ipcRenderer.invoke('act-buscar'), bajarAct: () => ipcRenderer.invoke('act-bajar'), avanceAct: f => ipcRenderer.on('act-avance', (_, a, t) => f(a, t)), reiniciarAct: () => ipcRenderer.send('act-reiniciar') });
