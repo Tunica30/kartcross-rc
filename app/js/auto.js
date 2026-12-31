@@ -127,6 +127,7 @@ class Auto {
     // Al soltar el gas retiene un poco, y eso descarga la cola en plena curva
     const gt = this.giraT, gd = this.giraD; let motor = 0, frT = 0, frD = 0, atras = false;
     if (gas > 0) motor = gas * (F.empuje * (this.pot ?? 1) * ayuda + (this.usando ? F.turboEmpuje : 0)) * clamp(1.15 * (1 - Math.sign(gt) * (gt / vm) ** 2), -0.4, 1);
+    if (this.dura && motor > 0) motor *= 1 + .75 * this.dura * clamp(1 - av / 14, 0, 1); // en primera: menos velocidad, más fuerza para trepar
     if (fre > 0) { if (vf > 0.6) { frT += F.freno * (1 - (F.frenoD || .46)) * fre; frD += F.freno * (F.frenoD || .46) * fre; } else if (gas < .1) { atras = true; motor = gt > -F.reversa ? -13 * fre : 0; } }
     if (this.enA) frT += 2.4; // el atajo es de tierra suelta: se ahorra camino pero se frena algo
     if (gas < .1 && !atras) frT += 1.6 + Math.min(2.2, Math.abs(gt) * .12);
@@ -139,7 +140,7 @@ class Auto {
       // En una cuesta fuerte la goma apoya menos y el peso se va a las ruedas de abajo: por eso trepar depende de la tracción, la cubierta y el motor
       const cu = this.pista.abierto && this.cuesta, cL = cu ? cu[0] * sn + cu[1] * cs : 0, cT = cu ? cu[0] * cs - cu[1] * sn : 0, cQ = Math.hypot(cL, cT), dura = this.humano ? suave(.34, .75, cQ) : 0, cosQ = 1 / Math.sqrt(1 + cQ * cQ), cosL = lerp(1, 1 / Math.sqrt(1 + cL * cL), dura); this.dura = dura;
       const G = F.gravedad * this.carga * lerp(1, cosQ, dura), tl = clamp((this.acel + F.gravedad * cL * cosQ * dura) * F.alto / largo, -.30 * G, .30 * G), tt = clamp(this.acelL * F.alto / (2 * F.medioAncho), -.21 * G, .21 * G);
-      const sD = Math.sin(delta), cD = Math.cos(delta), mu0 = F.mu * lerp(1, F.trepa || 1, dura) * SUELO.agarre * (1 - ch * .25) * (!zona && this.pista.vivo ? this.pista.vivo.agarre(this.x, this.z, SUELO.mojado) : 1) * (facil ? FACIL.agarre : 1), resb0 = facil ? FACIL.resbala : F.resbala, v0 = 2.6;
+      const sD = Math.sin(delta), cD = Math.cos(delta), mu0 = F.mu * lerp(1, (F.trepa || 1) * (D4 ? 1.62 : 1.5), dura) * SUELO.agarre * (1 - ch * .25) * (!zona && this.pista.vivo ? this.pista.vivo.agarre(this.x, this.z, SUELO.mojado) : 1) * (facil ? FACIL.agarre : 1), resb0 = facil ? FACIL.resbala : F.resbala, v0 = 2.6;
       let X = 0, Y = 0, M = 0, FT = 0, KT = 0, FD = 0, KD = 0, tor = 0, capD = .01, adhT = 0, capT = .01, satD = 0;
       for (let i = 0; i < 4; i++) {
         const del = i < 2, izq = i % 2 === 0, f = del ? F.ejeDel : -F.ejeTra, l = izq ? F.medioAncho : -F.medioAncho;
