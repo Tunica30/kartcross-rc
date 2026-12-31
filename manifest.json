@@ -1,8 +1,8 @@
 {
-"version": "1.6.1",
-"ref": "658e5c0712a6c8429f6bc779b83de3ba6c983980",
+"version": "1.6.2",
+"ref": "9b543b375cf65c7cb3d024fdde8cd9c9c46c1117",
 "electron": "45.8.3",
-"notas": "Precios por litro y por kWh en la estaci\u00f3n, y tr\u00e1nsito y rivales que esquivan mejor.",
+"notas": "Menos tr\u00e1nsito en el campo y todo de campo: 4x4, areneros, cuatriciclos y tractores. Los autos comunes se quedan en la ciudad.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -245,12 +245,12 @@
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
 "app/js/transito.js": [
-19614,
-"626af6feceb590ac6c722e0fd79c9579a6d82753625a93b9c385a2f2242159a1"
+20735,
+"204f7ec6be508f725e7df4a891319cefbd835e4b4f2d334136fe94b90a99a360"
 ],
 "app/js/version.js": [
-254,
-"e8a978a586f08b42b5d932ba3a6ad3ba706f2dc75783abf396ab12922775c08e"
+295,
+"0995a535d9ab45ed4b918c02eea1bad3d905ca57494f0ebb7b3bf8d83a39fea2"
 ],
 "app/js/vivas.js": [
 14372,
@@ -389,8 +389,8 @@
 "0a2c3a8277819e85684684734e3aec4039a6eabc6847f415690325925a2ffe4c"
 ],
 "app/modelos/transito.glb": [
-1539276,
-"e511a00a9b27c5338ffbc784579c2c5b25c2609f48fe9ab0687139989931732e"
+2374048,
+"41642722f7916abf83f8d5ce7ef2bf1e582e7cbf47d75d6da85d46d0a470fa04"
 ],
 "app/modelos/truggy.glb": [
 2917676,
@@ -414,7 +414,7 @@
 ],
 "app/package.json": [
 104,
-"753e70bb42ebbf782014d535c919f0766fd68e6ee2ba8ce1d3a9cb2baf9dc7a6"
+"dac51faf08a35266db3b5e04bf3f15ce6ba6ff999e053cccdee7468439f6b32d"
 ],
 "app/preload.js": [
 490,
