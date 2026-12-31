@@ -49,7 +49,7 @@ const Sueltos = {
   olvidar() { for (const o of this.P) this.sacar(o); this.P = []; },
   // tambor rojo: explota, empuja lo que tiene cerca y prende a los otros rojos. A los autos no los mueve
   explota(o, bosque) {
-    const B = this.B; o.bum = 0; this.bums++; this.bx = o.x; this.bz = o.z; Efectos.explotar(o.x, o.y + .8, o.z, .44); mundo.estallar(o.x, o.y, o.z, 12, 6); mundo.part.chispas(o.x, o.y + .6, o.z, 30, 0, 0); this.sacar(o); bosque?.mover(o.t, o.i, o.tr, this.M.makeScale(0, 0, 0)); o.x = o.z = 1e5;
+    const B = this.B; o.bum = 0; this.bums++; this.bx = o.x; this.bz = o.z; Efectos.explotar(o.x, o.y + .8, o.z, 1); mundo.estallar(o.x, o.y, o.z, 12, 6); mundo.part.chispas(o.x, o.y + .6, o.z, 30, 0, 0); this.sacar(o); bosque?.mover(o.t, o.i, o.tr, this.M.makeScale(0, 0, 0)); o.x = o.z = 1e5;
     for (const q of [...this.L, ...this.P]) { if (!q.b) continue; const g = q.g?.position || q, dx = g.x - this.bx, dz = g.z - this.bz, d = Math.hypot(dx, dz); if (d > 8) continue; const f = (1 - d / 8) * 13; this.w.Set(dx / (d + .3) * f, 5 + f * .7, dz / (d + .3) * f); B.ActivateBody(q.b); B.AddLinearVelocity(q.b, this.w); this.w.Set((Math.random() - .5) * 12, 0, (Math.random() - .5) * 12); B.SetAngularVelocity(q.b, this.w); if (q.bum && !q.mecha && d < 5) q.mecha = .15 + Math.random() * .3; }
   },
   paso(dt, foco, autos, calle, bosque) {

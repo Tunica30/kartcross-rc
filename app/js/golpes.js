@@ -64,12 +64,12 @@ const Golpe = {
     if (f.fuerza) { if (vn > 0) { const M = a.clase.masa, j = this.contra(a, Nx, Nz, rx, rz, .08, f.fuerza, f.alto || .5); abre(f, Nx, Nz, j * M, vn, M); } if (f.roto) return; }
     else this.contra(a, Nx, Nz, rx, rz, f.reb ?? .14, 1e9, .4); a.x -= Nx * ex; a.z -= Nz * ex; a.lat = Math.sign(nx) || 1;
   },
-  // barranca o pared de tierra: si lo que hay adelante es muy empinado, no se trepa, se choca
+  // barranca o pared de tierra: si lo que hay adelante es casi recto, no se trepa, se choca. Lo inclinado lo resuelve la tracción (auto.js)
   pared(a) {
     const v = Math.hypot(a.vx, a.vz); if (v < .4) return; const m = this.medidas(a), ux = a.vx / v, uz = a.vz / v, s = Math.sin(a.ang), c = Math.cos(a.ang), ad = ux * s + uz * c, la = ux * c - uz * s, t = Math.min(m.hl / Math.max(.05, Math.abs(ad)), m.hw / Math.max(.05, Math.abs(la))), A = a.pista.altura;
     for (const k of [0, 1, -1]) { // al medio y en las dos puntas
       const lx = clamp(la * t + (k && Math.abs(ad) > .5 ? k * m.hw * .85 : 0), -m.hw, m.hw), lz = clamp(ad * t + (k && Math.abs(ad) <= .5 ? k * m.hl * .85 : 0), -m.hl, m.hl), rx = lx * c + lz * s, rz = -lx * s + lz * c, x = a.x + rx, z = a.z + rz, h = A(x, z) - a.y; if (h < .5) continue;
-      const gx = (A(x + .5, z) - A(x - .5, z)), gz = (A(x, z + .5) - A(x, z - .5)), G = Math.hypot(gx, gz); if (G < 1) continue; const base = h - Math.abs((a.cuesta?.[0] || 0) * rx + (a.cuesta?.[1] || 0) * rz); if (base < .32) continue; const nx = gx / G, nz = gz / G, q = suave(.95, 1.45, G), vn = (a.vx + a.w * rz) * nx + (a.vz - a.w * rx) * nz; if (vn <= 0) continue;
+      const gx = (A(x + .5, z) - A(x - .5, z)), gz = (A(x, z + .5) - A(x, z - .5)), G = Math.hypot(gx, gz); if (G < 1.4) continue; const base = h - Math.abs((a.cuesta?.[0] || 0) * rx + (a.cuesta?.[1] || 0) * rz); if (base < .32) continue; const nx = gx / G, nz = gz / G, q = suave(1.4, 2.1, G), vn = (a.vx + a.w * rz) * nx + (a.vz - a.w * rx) * nz; if (vn <= 0) continue;
       const vy = a.vy; this.contra(a, nx, nz, rx, rz, .1, q > .98 ? 1e9 : a.clase.masa * vn * q, .4); a.vy = Math.min(vy, 2.5); const ex = Math.min(.12, (h - .45) / G * .5) * q; if (ex > 0) { a.x -= nx * ex; a.z -= nz * ex; } a.lat = Math.sign(lx) || 1;
     }
   }

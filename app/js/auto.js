@@ -43,7 +43,7 @@ const CLASES = [
   { id: 'truggy', nombre: 'Truggy', detalle: 'Mezcla de buggy y monster: aguanta barro, saltos y piedras sin perder velocidad', pre: 'truggy_', motor: 'buggy', ruedas: rds(.96, .52, 1.10, .42, .96, .52, -1.02), lejos: 1.12, masa: 1.05, radio: .98, cam: [1.46, 0, .8], caja: [1.3, 1.75, 1.75], antena: [-.2, .95, -.3], techo: 1.35, faros: [.24, .74, 1.4], llanta: '#f4f4f0',
     fis: { ejeDel: 1.10, ejeTra: 1.02, medioAncho: .96, inercia: 1.14, pesoDel: .48, alto: .34, mu: .94, empuje: 26, velMax: 30.5, freno: 24, masaRueda: .2, trompa: 1.20, trac4: .32, centro: 2.2, salta: 1.16, hunde: .62, despeje: .2, balanceo: 1.15, dureza: .9 } },
   { id: 'camion', nombre: 'Camión de carreras', corto: 'Camión', detalle: 'Pesado y con mucha fuerza: cuesta frenarlo, pero el que lo choca pierde', pre: 'camion_', motor: 'monster', ruedas: rds(.86, .50, 1.05, .36, .86, .50, -.95, .52), lejos: 1.3, masa: 2.6, radio: 1.0, cam: [1.86, 0, 1.12], caja: [1.2, 2.4, 1.8], antena: null, techo: 2.1, faros: [.62, .53, 1.7], llanta: '#e4e6ea',
-    fis: { ejeDel: 1.05, ejeTra: .95, medioAncho: .86, inercia: 1.5, pesoDel: .54, alto: .46, mu: .92, empuje: 23, velMax: 28.5, freno: 19, masaRueda: .32, dobla: .58, trompa: 1.22, trac4: .22, centro: 2, hunde: .85, despeje: .2, balanceo: 1.5, dureza: .8 } },
+    fis: { ejeDel: 1.05, ejeTra: .95, medioAncho: .86, inercia: 1.5, pesoDel: .54, alto: .46, mu: .92, empuje: 23, velMax: 28.5, freno: 19, masaRueda: .32, dobla: .58, trompa: 1.22, trac4: .22, centro: 2, trepa: .8, hunde: .85, despeje: .2, balanceo: 1.5, dureza: .8 } },
   { id: 'drift', nombre: 'Auto de drift', corto: 'Drift', detalle: 'Gomas lisas y mucha dirección: se cruza enseguida y se sostiene cruzado', pre: 'drift_', motor: 'rally', ruedas: rds(.78, .35, 1.02, .27, .78, .35, -.92, .31), lejos: 1.04, masa: 1, radio: .9, cam: [.93, .55, .78], caja: [1.05, 1.4, 1.65], antena: null, techo: 1.15, faros: [.5, .44, 1.5], llanta: '#d9b64a',
     fis: { ejeDel: 1.02, ejeTra: .92, medioAncho: .78, inercia: 1.0, pesoDel: .52, alto: .26, mu: .91, empuje: 29, velMax: 30, dobla: .72, picoY: .18, resbala: .94, trompa: 1.24, hunde: 1.35, despeje: .07, balanceo: .6, dureza: 1.6, deriva: 1.2, sigue: 13 } }
 ];
@@ -72,7 +72,7 @@ class Auto {
   }
   bordes(dt, facil) {
     // Borde de la pista: caño de drenaje, rebota y raspa. En el mundo abierto no hay borde: piedras, árboles y agua honda
-    if (this.pista.abierto) this.pista.limites(this, dt); else if (this.pista.def.cancha) limitesCancha(this);
+    if (this.pista.abierto) { if (!this.remolque) this.pista.limites(this, dt); } else if (this.pista.def.cancha) limitesCancha(this);
     if (!this.pista.abierto || !this.humano) { const u = this.pista.situar ? this.pista.situar(this) : this.pista.ubicar(this.x, this.z, this.idx), n = u.p, LM = u.lim || LIM; this.kA = u.k; if (this.pista.subeBaja) this.pista.subeBaja.paso(this, dt);
     this.idx = u.i; this.s = u.s; this.lat = u.lat; this.maxS = Math.max(this.maxS, this.s);
     if (Math.abs(u.lat) > LM && !this.pista.abierto && !this.pista.def.cancha) {
@@ -136,8 +136,10 @@ class Auto {
     if (tc && motor > 0) { const q = (gt - Math.max(0, vf)) / Math.max(av, 3) / F.picoX, cola = this.humano ? 0 : Math.abs(Math.atan2(vl, Math.max(4, av))) * .9; motor *= 1 - tc * clamp((q - (this.humano ? 1.6 : .9)) * .7 + cola, 0, .92); }
     if (pegado) {
       // Peso en cada rueda: se va atrás al acelerar, adelante al frenar y afuera al doblar; en las lomas el auto se aliviana
-      const G = F.gravedad * this.carga, tl = clamp(this.acel * F.alto / largo, -.24 * G, .24 * G), tt = clamp(this.acelL * F.alto / (2 * F.medioAncho), -.21 * G, .21 * G);
-      const sD = Math.sin(delta), cD = Math.cos(delta), mu0 = F.mu * SUELO.agarre * (1 - ch * .25) * (!zona && this.pista.vivo ? this.pista.vivo.agarre(this.x, this.z, SUELO.mojado) : 1) * (facil ? FACIL.agarre : 1), resb0 = facil ? FACIL.resbala : F.resbala, v0 = 2.6;
+      // En una cuesta fuerte la goma apoya menos y el peso se va a las ruedas de abajo: por eso trepar depende de la tracción, la cubierta y el motor
+      const cu = this.pista.abierto && this.cuesta, cL = cu ? cu[0] * sn + cu[1] * cs : 0, cT = cu ? cu[0] * cs - cu[1] * sn : 0, cQ = Math.hypot(cL, cT), dura = this.humano ? suave(.34, .75, cQ) : 0, cosQ = 1 / Math.sqrt(1 + cQ * cQ), cosL = lerp(1, 1 / Math.sqrt(1 + cL * cL), dura); this.dura = dura;
+      const G = F.gravedad * this.carga * lerp(1, cosQ, dura), tl = clamp((this.acel + F.gravedad * cL * cosQ * dura) * F.alto / largo, -.30 * G, .30 * G), tt = clamp(this.acelL * F.alto / (2 * F.medioAncho), -.21 * G, .21 * G);
+      const sD = Math.sin(delta), cD = Math.cos(delta), mu0 = F.mu * lerp(1, F.trepa || 1, dura) * SUELO.agarre * (1 - ch * .25) * (!zona && this.pista.vivo ? this.pista.vivo.agarre(this.x, this.z, SUELO.mojado) : 1) * (facil ? FACIL.agarre : 1), resb0 = facil ? FACIL.resbala : F.resbala, v0 = 2.6;
       let X = 0, Y = 0, M = 0, FT = 0, KT = 0, FD = 0, KD = 0, tor = 0, capD = .01, adhT = 0, capT = .01, satD = 0;
       for (let i = 0; i < 4; i++) {
         const del = i < 2, izq = i % 2 === 0, f = del ? F.ejeDel : -F.ejeTra, l = izq ? F.medioAncho : -F.medioAncho;
@@ -163,9 +165,9 @@ class Auto {
         const gx = del ? fx * cD - fy * sD : fx, gy = del ? fx * sD + fy * cD : fy;
         X += gx; Y += gy; M += f * gy - l * gx;
       }
-      X -= vf * .16 + Math.sign(vf) * Math.min(av * 2, .8); if (!zona && this.pista.vivo) X -= vf * .10 * this.pista.vivo.barro(this.x, this.z, SUELO.mojado);
+      X *= cosL; if (dura && cL * vf > 0) X -= vf * dura * Math.min(1.4, Math.abs(cL)) * .75; X -= vf * .16 + Math.sign(vf) * Math.min(av * 2, .8); if (!zona && this.pista.vivo) X -= vf * .10 * this.pista.vivo.barro(this.x, this.z, SUELO.mojado);
       // En el campo las cuestas pesan: hacia abajo empuja, hacia arriba frena
-      if (this.pista.abierto && this.cuesta) { const gl = this.cuesta[0] * sn + this.cuesta[1] * cs, gt2 = this.cuesta[0] * cs - this.cuesta[1] * sn, q = Math.hypot(gl, gt2), k = F.gravedad * .55 * suave(.05, .16, q) / Math.sqrt(1 + q * q); X -= gl * k; Y -= gt2 * k * .6; }
+      if (this.pista.abierto && this.cuesta) { const gl = this.cuesta[0] * sn + this.cuesta[1] * cs, gt2 = this.cuesta[0] * cs - this.cuesta[1] * sn, q = Math.hypot(gl, gt2), k = F.gravedad * lerp(.55, .97 * cosL, dura) * suave(.05, .16, q) / Math.sqrt(1 + q * q); X -= gl * k; Y -= gt2 * k * .6; }
       if (F.sigue && this.derrape && gas > .5) { const v2 = Math.hypot(vf, vl) || 1, k = F.sigue * gas * clamp(1.5 - v2 / 16, 0, 1); X += k * vf / v2; Y += k * vl / v2; } // el auto de drift no pierde velocidad cruzado
       // Eje trasero: motor contra piso. Si el motor puede más, patina (y si clavás el freno de mano, se bloquea)
       // En los 4x4 un acople une los dos ejes; el freno de mano lo suelta y bloquea solo atrás
@@ -249,7 +251,7 @@ class Auto {
     const alt = (dx, dz) => AL(this.x + dx, this.z + dz);
     if (this.y - g < 0.15) {
       const p = Math.atan2(alt(-sn * F.ejeTra, -cs * F.ejeTra) - alt(sn * F.ejeDel, cs * F.ejeDel), F.ejeDel + F.ejeTra), r = Math.atan2(alt(cs * F.medioAncho, -sn * F.medioAncho) - alt(-cs * F.medioAncho, sn * F.medioAncho), 2 * F.medioAncho);
-      this.cab += (clamp(p, -.95, .95) - this.cab) * Math.min(1, 22 * dt); this.rol += (clamp(r, -.8, .8) - this.rol) * Math.min(1, 22 * dt);
+      this.cab += (clamp(p, -1.15, 1.15) - this.cab) * Math.min(1, 22 * dt); this.rol += (clamp(r, -.8, .8) - this.rol) * Math.min(1, 22 * dt);
     } else { // en el aire: la trompa acompaña la caída, y con el gas o el freno la subís o la bajás
       const vh = Math.max(6, Math.hypot(this.vx, this.vz)); this.cab += (clamp(-Math.atan2(this.vy, vh) * .75 - (c.gas - c.freno) * .10, -.5, .5) - this.cab) * Math.min(1, 2.6 * dt); this.rol *= 1 - 1.4 * dt; }
   }
