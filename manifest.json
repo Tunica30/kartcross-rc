@@ -1,8 +1,8 @@
 {
-"version": "1.6.0",
-"ref": "65cefeee45dc0200b7985c0dd93370d91686f4d3",
+"version": "1.6.1",
+"ref": "658e5c0712a6c8429f6bc779b83de3ba6c983980",
 "electron": "45.8.3",
-"notas": "Mapa mucho m\u00e1s grande, ciudad de 56 manzanas con gente, negocios con detalle, aeropuerto y cinco actividades nuevas.",
+"notas": "Precios por litro y por kWh en la estaci\u00f3n, y tr\u00e1nsito y rivales que esquivan mejor.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -89,16 +89,16 @@
 "9907e3cd4976e88e7b4d8aee1a035ffa7d3ebe84993d00b6b273f716c74b794c"
 ],
 "app/js/auto.js": [
-36974,
-"dcfd9df8efbd9a03cbc812b29c17ef52f6cf89523a47eff0690f01596d3c114f"
+37706,
+"25cccbc182c4a21db7f823c88e1e19e059834d651ddd9f00e24ca21ccd75fdab"
 ],
 "app/js/auxilio.js": [
 12435,
 "46d0e8e1579d7e03e7c38aac05802780aba9875804ad002855cc044ea7ebb265"
 ],
 "app/js/aventura.js": [
-54657,
-"68138b3d281ab4ba74eceb5c878e01fca93343f4092b9970658d4bf1ba7452a1"
+55799,
+"87fba6783b33774368184b870d6485490fb3d11cd5ff895c80bdac768f1d3866"
 ],
 "app/js/bosque.js": [
 10704,
@@ -121,8 +121,8 @@
 "f9d4d2a58ccde76da9634b06a76e7e77dc8d4450e33d8cd7f44112996ab36d44"
 ],
 "app/js/ciudad.js": [
-23594,
-"bfa9ee23952bceedc6ae043148d76a40608ae343c3d8feb25d891da01cb23cb7"
+25265,
+"247117a58ac832f68109ee6788d3d05aea204832f647f3fc601ed187ae4ee30c"
 ],
 "app/js/desafios.js": [
 4465,
@@ -165,8 +165,8 @@
 "545361dba6d4832c76b5fc25f1c26b9597b4bded8a9e4fbd58645869ef0f601d"
 ],
 "app/js/historia.js": [
-36280,
-"394b8f826efbd39edebd21fc6bc359762777243a25aeef294dc1ed06cceb7150"
+36566,
+"2c286c34893889f5f6a1ee8afd3df9e3df04efd72234099f8d080c59d17a3e14"
 ],
 "app/js/jolt.min.js": [
 4016607,
@@ -245,12 +245,12 @@
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
 "app/js/transito.js": [
-17701,
-"469640142ec314c1105496515cb3119ab262edbc2754db6678ee808b1dcdedbd"
+19614,
+"626af6feceb590ac6c722e0fd79c9579a6d82753625a93b9c385a2f2242159a1"
 ],
 "app/js/version.js": [
-285,
-"a2d86f98589decdf3780e4afdcbf526f534da1a429d8e80050cbe835c8996c12"
+254,
+"e8a978a586f08b42b5d932ba3a6ad3ba706f2dc75783abf396ab12922775c08e"
 ],
 "app/js/vivas.js": [
 14372,
@@ -329,8 +329,8 @@
 "a1e8aa2f02c120b51da73014a668610c31316b7d6183c3b1fc6bcf148d92e5a3"
 ],
 "app/modelos/edificios3.glb": [
-1004288,
-"5d300bbb9f6916ddab70dac8c5eeaa60ce32648122ffcfe3d3174a239d9c6898"
+990824,
+"83bee84f918c98065e22e041d3ef5d8fb110f936e1adce0cdffc8c75d37b40cc"
 ],
 "app/modelos/gaviota.glb": [
 2492260,
@@ -414,7 +414,7 @@
 ],
 "app/package.json": [
 104,
-"400fbd18c3aafe75bc9445b7a2a0b4360a65199a9f9ca679ac3ae22593bc5e21"
+"753e70bb42ebbf782014d535c919f0766fd68e6ee2ba8ce1d3a9cb2baf9dc7a6"
 ],
 "app/preload.js": [
 490,
