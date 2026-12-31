@@ -490,9 +490,9 @@ $('oVueltas').innerHTML = [3, 5, 10, VUELTAS_BOX].map(n => `<button type="button
 $('mAnt').onclick = () => Menu.otro(-1); $('mSig').onclick = () => Menu.otro(1); $('correr').onclick = Menu.salir; $('revancha').onclick = largar; $('reiniciar').onclick = () => AV.on ? AV.abandonar() : largar(); $('aMenu').onclick = $('aMenu2').onclick = irMenu; $('seguir').onclick = () => pausar(false);
 $('salir').onclick = () => window.nativo ? window.nativo.salir() : 0;
 $('vol').value = op.vol; Sonido.vol = op.vol; $('volM').value = op.volMotor; Sonido.volMotor = op.volMotor; $('volM').oninput = e => { op.volMotor = +e.target.value; Sonido.volumenMotor(op.volMotor); guardar(); };
-op.volRel ??= .8; op.volMus ??= .35; op.tema ??= 0; Relator.vol = op.volRel; Musica.vol = op.volMus; Musica.elegido = op.tema; $('volR').value = op.volRel; $('volMu').value = op.volMus; $('oTema').innerHTML = TEMAS.map((t, i) => `<option value="${i}">${t[0]}</option>`).join(''); $('oTema').value = op.tema;
+op.volMus ??= .35; op.tema ??= 0; Musica.vol = op.volMus; Musica.elegido = op.tema; $('volMu').value = op.volMus; $('oTema').innerHTML = TEMAS.map((t, i) => `<option value="${i}">${t[0]}</option>`).join(''); $('oTema').value = op.tema;
 const ponerMusica = () => estado === 'menu' ? Musica.para('menu') : Musica.para(pista.def.lugar === 'cancha' || pista.def.cancha ? 'cancha' : pista.def.id === 'colorada' ? 'colorada' : pista.def.lugar || 'patio', ses.noche);
-$('volR').oninput = e => { op.volRel = +e.target.value; Relator.volumen(op.volRel); guardar(); }; $('volR').onchange = () => { Sonido.iniciar(); Relator.decir('gano', 3, 0); }; $('volMu').oninput = e => { op.volMus = +e.target.value; Sonido.iniciar(); Musica.volumen(op.volMus); ponerMusica(); guardar(); }; $('oTema').onchange = e => { op.tema = Musica.elegido = +e.target.value; Sonido.iniciar(); ponerMusica(); guardar(); };
+$('volMu').oninput = e => { op.volMus = +e.target.value; Sonido.iniciar(); Musica.volumen(op.volMus); ponerMusica(); guardar(); }; $('oTema').onchange = e => { op.tema = Musica.elegido = +e.target.value; Sonido.iniciar(); ponerMusica(); guardar(); };
 addEventListener('pointerdown', () => { if (!Sonido.ctx && Sonido.crudo) { Sonido.iniciar(); ponerMusica(); } });
 $('vol').oninput = e => { op.vol = +e.target.value; Sonido.volumen(op.vol); guardar(); };
 

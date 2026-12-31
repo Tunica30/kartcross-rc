@@ -6,4 +6,3 @@ Juego de carreras de autos a radio control para Windows, pensado para jugar con 
 - `volante.exe`: lectura del volante y fuerza
 - `manifest.json`: versión publicada y huella de cada archivo
 
-Voz del relator: Piper, voz "daniela" (es_AR), entrenada con datos de openslr.org/61 (CC BY-SA 4.0).

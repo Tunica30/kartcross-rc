@@ -29,7 +29,7 @@ const Sonido = {
   // Las muestras se leen al cargar el juego; el audio arranca recién con el primer clic
   async cargar(avance) {
     const n = ['tierra', 'derrape', 'barro', 'agua', 'lluvia', 'viento', 'amb_patio', 'amb_cantera', 'amb_bosque', 'amb_playa', 'amb_obra', 'amb_skate', 'amb_casa', 'golpe_0', 'golpe_1', 'golpe_2', 'caida_0', 'caida_1', 'chapuzon_0', 'chapuzon_1', 'trueno_0', 'trueno_1', 'valvula', 'luz', 'verde', 'meta', ...Object.keys(MOTOR).flatMap(k => [0, 1, 2, 3].map(i => `motor_${k}_${i}`))];
-    Relator.cargar(); this.crudo = await Promise.all(n.map(async k => [k, await (await fetch(`sonidos/${k}.wav`)).arrayBuffer()])); avance?.();
+    this.crudo = await Promise.all(n.map(async k => [k, await (await fetch(`sonidos/${k}.wav`)).arrayBuffer()])); avance?.();
   },
   iniciar() {
     if (this.ctx) return this.ctx.resume(); if (!this.crudo) return;
