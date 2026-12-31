@@ -275,10 +275,13 @@ class Auto {
   // Rival: apunta a un punto adelante sobre la línea ideal y respeta la velocidad de cada curva
   pensar(autos, nivel, jugador, dt) {
     const P = this.pista, lim = P.lim || LIM, N = P.N, v = Math.max(0, this.vel), mira = 4.5 + v * 0.34, per = this.per || PERSONA0, malo = nivel.malo ?? 0;
-    let esq = 0, frena = 1; if (this.rencor && (this.rencor.t -= dt) <= 0) this.rencor = null; if (this.pifia > 0) this.pifia -= dt;
+    let esq = 0, frena = 1, cerca = 1e9; if (this.rencor && (this.rencor.t -= dt) <= 0) this.rencor = null; if (this.pifia > 0) this.pifia -= dt;
     for (const o of autos) if (o !== this) {
       const ad = (o.s - this.s) * P.ds, lt = o.lat - this.lat;
-      if (ad > 0 && ad < 9 && Math.abs(lt) < 2.1 && o.vel < v + 1.5) { esq = (lt > 0 ? -1 : 1) * (2.4 - Math.abs(lt)); if (Math.abs(o.lat + esq) > lim) esq *= -1; if (ad < 3) frena = lerp(.90, 1, per.choca * malo); }
+      // cuanto más rápido se le acerca, antes lo mira. Elige el lado con más lugar y que no tenga otro auto
+      const cie = v - o.vel, al = clamp(5 + cie * 1.0, 5, 20); if (ad > 0 && ad < al && cie > -1.5 && Math.abs(lt) < 2.1 && ad < cerca) {
+        cerca = ad; const libre = l => { let q = lim - 1.1 - Math.abs(o.lat + l * 2.3); for (const r of autos) if (r !== this && r !== o) { const d = (r.s - this.s) * P.ds; if (d > -2.2 && d < ad + 5 && Math.abs(r.lat - o.lat - l * 2.5) < 1.7) q -= 2.2; } return q; }, i = libre(1) + (lt < 0 ? .7 : 0) + (this.ladoE === 1 ? .5 : 0), d = libre(-1) + (lt > 0 ? .7 : 0) + (this.ladoE === -1 ? .5 : 0), l = i > d ? 1 : -1; this.ladoE = l;
+        esq = clamp(o.lat + l * 2.3, -lim + 1, lim - 1) - P.L[((Math.floor(this.s) % N) + N) % N]; if (Math.max(i, d) < -.6 || ad < 3) frena = lerp(Math.max(i, d) < -.6 && cie > 0 ? clamp(o.vel / Math.max(4, v), .5, .95) : .9, 1, per.choca * malo); }
       // el que tiene bronca se le tira encima; el que defiende se corre a tapar al que viene atrás
       if (this.rencor?.o === o && ad > -1.5 && ad < 10 && Math.abs(lt) < 4.5) { esq = lerp(esq, clamp(lt, -2, 2), .75 * malo); frena = 1.03; }
       else if (per.tapa && ad < -1 && ad > -8 && o.vel > v - .5 && Math.abs(lt) < 3.4 && !esq) esq = clamp(lt, -1.5, 1.5) * per.tapa * malo;

@@ -18,7 +18,7 @@ const ACCESORIOS = [
 ];
 const PRECIO_PINTURA = { a: 80, b: 60, ac: 140, cal: 160, c: 40, ll: 90, num: 20 };
 const NAFTA = { kart: 1, monster: 1, rally: 1, camion: 1, toro: 1, kumo: 1, monte: 1, pulga: 1, chata: 1, arenero: 1 }, esNafta = c => !!NAFTA[c]; // los demás son eléctricos
-const CARGA = { nafta: { dura: 520, precio: 130, seg: 3 }, elec: { dura: 380, precio: 55, seg: 9 } };
+const CARGA = { nafta: { dura: 520, precio: 130, seg: 5, cap: 50, u: 'L', un: 'litro' }, elec: { dura: 380, precio: 55, seg: 9, cap: 50, u: 'kWh', un: 'kWh' } };
 const energiaDe = c => CARGA[esNafta(c) ? 'nafta' : 'elec'];
 // catálogo de las concesionarias. Lo que no está acá se consigue ganando o encontrándolo
 const CATALOGO = { conce: [['pulga', 1400], ['kart', 1900], ['chata', 3200], ['arenero', 3900], ['rally', 4300], ['buggy', 5600], ['truggy', 7200], ['lobo', 9500]], usados: [['pulga', 520], ['kart', 750], ['chata', 1500], ['arenero', 1950], ['rally', 2100], ['buggy', 2900], ['truggy', 3900]] };
@@ -50,6 +50,7 @@ function comprarAutoH(c, precio, usado) { if (!pagar(precio)) return null; const
 function venderAuto(id) { if (hist.autos.length < 2) return false; const i = hist.autos.findIndex(a => a.id === id); if (i < 0 || !hist.autos.some(a => a.id !== id && !faltaA(a).length)) return false; hist.plata += valorDe(hist.autos[i]); hist.autos.splice(i, 1); if (hist.sel === id) hist.sel = hist.autos.find(a => !faltaA(a).length).id; guardarHist(); return true; }
 const costoArreglo = a => { const c = a.rot.map(v => v > .04 ? Math.round((25 + 95 * v) * (1 + .3 * Math.max(0, a.p.ruedas)) / 5) * 5 : 0), m = a.dm > .04 ? Math.round((40 + 260 * a.dm) / 10) * 10 : 0; const ch = a.ab?.length ? Math.max(15, Math.round(Abolla.hondo(a) * 160 / 5) * 5) : 0; return { ruedas: c, motor: m, chapa: ch, piezas: (a.sin?.length || 0) * 45, total: c.reduce((s, v) => s + v, 0) + m + ch + (a.sin?.length || 0) * 45 }; };
 function arreglar(a, que) { const c = costoArreglo(a), $ = que === 'todo' ? c.total : que === 'motor' ? c.motor : que === 'chapa' ? c.chapa : que === 'piezas' ? c.piezas : c.ruedas[que]; if (!$ || !pagar($)) return false; if (que === 'todo') { a.rot.forEach((v, i) => { if (v >= .7) Gomas.arreglada(a, i); }); a.rot = [0, 0, 0, 0]; a.dm = 0; a.sin = []; a.ab = []; } else if (que === 'chapa') a.ab = []; else if (que === 'motor') a.dm = 0; else if (que === 'piezas') a.sin = []; else { if (a.rot[que] >= .7) Gomas.arreglada(a, que); a.rot[que] = 0; } guardarHist(); return true; }
+const precioU = k => (CARGA[k].precio / CARGA[k].cap).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), dec = (v, n = 1) => v.toLocaleString('es-AR', { minimumFractionDigits: n, maximumFractionDigits: n });
 const costoLlenar = a => Math.ceil((1 - a.e) * energiaDe(a.c).precio);
 
 // ---------- Roturas: un golpe fuerte daña la rueda que más cerca quedó del choque
@@ -98,7 +99,7 @@ const capituloDe = f => { let c = 0; CAPITULOS.forEach((q, i) => { if (f >= q.fa
 const ACTIVIDADES = [
   // carreras: r = puntos por donde pasa, cal = calidad de los autos rivales, niv = qué tan bien corren
   { id: 'c1', t: 'carrera', n: 'Vuelta a la manzana', x: -12, z: -462, f: 0, quien: 'Rulo', dice: 'Tres vueltas al centro, con autos tan viejos como el tuyo.', r: [[-12, -462], [-12, -500], [-12, -528], [44, -528], [44, -476], [44, -424], [-12, -424]], cerrada: 1, v: 3, cal: 0, niv: .1, $: 260, g: 20 },
-  { id: 'c2', t: 'carrera', n: 'Salida al campo', x: 100, z: -440, f: 0, quien: 'Tati', dice: 'De la ciudad hasta los saltos, por tierra. El que llega primero cobra.', r: [[100, -440], [116, -322], [128, -268], [58, -160], [-46, 2]], v: 1, cal: 0, niv: .3, $: 320, g: 22 },
+  { id: 'c2', t: 'carrera', n: 'Salida al campo', x: 100, z: -440, f: 0, quien: 'Tati', dice: 'De la ciudad hasta los saltos, por tierra. El que llega primero cobra.', r: [[100, -440], [116, -322], [128, -268], [-46, 2]], v: 1, cal: 0, niv: .3, $: 320, g: 22 },
   { id: 'c3', t: 'carrera', n: 'La picada', x: 236, z: 540, f: 20, quien: 'Colo', dice: 'Derecho por la pista de aterrizaje. Trescientos metros a fondo, uno contra uno.', r: [[236, 540], [100, 540], [-60, 540]], v: 1, cal: .6, niv: .6, solo: 'Colo', $: 300, g: 14 },
   { id: 'c4', t: 'carrera', n: 'Costanera del embalse', x: -320, z: 372, f: 60, quien: 'Rulo', dice: 'Una vuelta completa al lago. Rápida y con barro si llovió.', r: [[-320, 372], [-520, 340], [-650, 486], [-510, 636], [-310, 584], [-176, 500], [-240, 410]], cerrada: 1, v: 1, cal: .9, niv: .5, $: 700, g: 32 },
   { id: 'c5', t: 'carrera', n: 'Rally del pinar', x: -190, z: -528, f: 60, quien: 'Mecha', dice: 'Dos vueltas entre los pinos, por la picada del monte.', r: [[-262, -556], [-350, -600], [-372, -520], [-462, -370], [-430, -290], [-370, -206], [-292, -170], [-190, -272], [-180, -424], [-180, -520]], cerrada: 1, v: 1, cal: 1, niv: .7, $: 760, g: 34 },
