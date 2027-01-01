@@ -1,8 +1,8 @@
 {
-"version": "1.15.0",
-"ref": "72706af67db124fa1f17f9863694a74634f5abe0",
+"version": "1.16.0",
+"ref": "4b9689e3618b29866ee828266d88dca645489e96",
 "electron": "45.8.3",
-"notas": "Taller de dise\u00f1o: arm\u00e1 tu propio veh\u00edculo por bloques, con la forma que quieras, de dos a cuatro ejes, y el manejo sale de lo que pusiste. En tu casa con la mesa de dise\u00f1o, o gratis en Creativo",
+"notas": "Gemas y blindaje: las gemas de la mina ahora se ponen en las piezas del veh\u00edculo, las armas, las herramientas y la ropa, y le pod\u00e9s poner chapas de hierro, acero o titanio",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-59189,
-"6571665bbecc9d8e330f7d3ac31655f8c0835fd99f26188ea173e491208597ad"
+59224,
+"6197642e8fe670c00dafae555aaa0feafe28ed8bc6dfc39d5ad6ff0190749d1a"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1272,6 +1272,10 @@
 11199,
 "8166b1e30c4c126317b1f2beb4823d620fbd8bbb79fc165f214e406fc5113b2d"
 ],
+"app/js/gemas.js": [
+18951,
+"6dd216522e6b63c1e4e6022889f949c96e4fcbfefff41e35eae25d378d600641"
+],
 "app/js/gente.js": [
 6534,
 "956af73fb2b7b44a9fa3d29605508bc13e0ee7160081acc36d3b63e02e4f508b"
@@ -1285,8 +1289,8 @@
 "f1b60360c005003864c057837ec6e9d96c2122486d87bd9643bcca327b9d956d"
 ],
 "app/js/historia.js": [
-40184,
-"16b57a0fb85cb765cee733e5fe4fb49a1cbf199ade865d6eb9b28469f06527b2"
+40503,
+"17175357721d0e62fc5842e954a4fe8c06ef1cfe11c153d24aa0d98338cbe38a"
 ],
 "app/js/jolt.min.js": [
 4016607,
@@ -1397,8 +1401,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-366,
-"396659882a3e22e11fb534d5416bf08b6c871f458bf0206a680aa1a39894dbfe"
+342,
+"1985d6165b5a0553598540477f707c71ef1cac202c633327bd8ee919b81640e1"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1602,7 +1606,7 @@
 ],
 "app/package.json": [
 105,
-"643394c62f34d59de7908a272292fd5f3de48ee5d332d38421bda4b54cf5a435"
+"fac34a9effdfdf6e4588b44748e51af9406a1464376180c3e17a165633432226"
 ],
 "app/preload.js": [
 774,
