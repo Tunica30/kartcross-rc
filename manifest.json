@@ -1,8 +1,8 @@
 {
-"version": "1.12.0",
-"ref": "a8fa9985f5279d8aee1e9783575c9efe1beb319e",
+"version": "1.13.0",
+"ref": "9fbf87b9812426912b5afffa8a12a59ba76e80f4",
 "electron": "45.8.3",
-"notas": "Multijugador: abr\u00ed una sala, pasale el c\u00f3digo a tus amigos y se ven en el mapa abierto, corren juntos, chatean y cavan en la misma tierra",
+"notas": "Superautos de asfalto: la Saetta Rossa, el Kestrel 7 y un monoplaza, con tres carreras en la autopista. En tierra patinan y en arena se encajan",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1165,8 +1165,8 @@
 "7042d04b53dd51ff95ca0d3d799bcefd5d52ad024c7a5a921847426a20357b44"
 ],
 "app/js/amigos.js": [
-35383,
-"848ff01efd6d92e07cc2b67e3560d12913a792d7401520d7a5c0eb60cc0524e5"
+35385,
+"097b09c5334f3990f9441922a985508384998085d90cf92b915f9fdb037910ff"
 ],
 "app/js/apie.js": [
 73528,
@@ -1189,8 +1189,8 @@
 "4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-58881,
-"1275a90ac72b2029141f234b54eb64cd0d88eb7d32706ccdc635324f1335b6c0"
+59132,
+"2af132d1b2d39634948262a126744c7ab6b45ca986e1ef888b2bd9f9813a3b2b"
 ],
 "app/js/bosque.js": [
 10704,
@@ -1201,8 +1201,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-66868,
-"240c3738a801ba667e16fc93bfa209f2c835feccfca69399193de1938655c6ae"
+66899,
+"5c0b3bab06464cb4f13655db09647871500e068dd06c7a6032b9b7838caaa9e9"
 ],
 "app/js/choques.js": [
 5391,
@@ -1233,8 +1233,8 @@
 "18f4b484bb63d573489cec1be96d2b9e1b88340372f7fb1d212a69a323c2222f"
 ],
 "app/js/economia.js": [
-5191,
-"fa4207fd04777f160481349952d1ec4c703397c476b20bffdc1a7225e7fc6d58"
+5300,
+"d5ce86f60f00d73366b429f26f76bc2f477228d6277a19bdd9550fe0a6208b6c"
 ],
 "app/js/editor.js": [
 11844,
@@ -1249,8 +1249,8 @@
 "c6017f840e847f58cabb224f69f004cbbc356575a39815099658b9d411261b4a"
 ],
 "app/js/exoticos.js": [
-23565,
-"5abcfefe45ccdcc69012dbd275626a54bfba5024bb21b80f514d16a730d27428"
+28294,
+"fe2714a9766e56665582a2fac6cd17ee8b2319caca622b82e179158509e881aa"
 ],
 "app/js/garage.js": [
 11199,
@@ -1265,12 +1265,12 @@
 "4f24413c31db701e2d7053791abd4b9545e086517c695c1cdb178926f4357d2a"
 ],
 "app/js/gomas.js": [
-15726,
-"9b93e5b8d86e5dbeb96a427be0d883dbb7344d7f83574f7104af2c872464092e"
+16090,
+"f1b60360c005003864c057837ec6e9d96c2122486d87bd9643bcca327b9d956d"
 ],
 "app/js/historia.js": [
-38875,
-"ae2592a424a2568fbd745947b06722adc070aea0800797c8495efaf9a3af50b5"
+40184,
+"16b57a0fb85cb765cee733e5fe4fb49a1cbf199ade865d6eb9b28469f06527b2"
 ],
 "app/js/jolt.min.js": [
 4016607,
@@ -1345,16 +1345,16 @@
 "438d99447040970cb39587e6893f4fc412e06e7b532cc4dc18dcb45e767a8dbc"
 ],
 "app/js/recursos.js": [
-32966,
-"15c5c7edca9afab9c56fa692d613e31a2af5ddf5ed5da356776d41e96345048d"
+33235,
+"52e8df2b6e1e35683d9c8a9d0c89aa95ce996e4942cf385953dfbc622bad6892"
 ],
 "app/js/rotos.js": [
 4702,
 "8bf5d5764166dcc8668450477b3cf8b6cc5ebf8e3c68279939414087480abc98"
 ],
 "app/js/sonido.js": [
-12044,
-"00bd4ea6c605b2b71c5c80af139f69a680a448f216a9831312a009b46d2c036d"
+12067,
+"5bc4315f28e6a42cb9d225d9ef84e5908bfd07eba518bd21d4018d63171bfce3"
 ],
 "app/js/sueltos.js": [
 13992,
@@ -1381,8 +1381,8 @@
 "f5e681dfec831e73520fec7ca5eb2915007dfc9f9c53fdf2965fe2119a420279"
 ],
 "app/js/version.js": [
-308,
-"a78c833f822bab2ea67a3e90062ffa6d4780068a42fe9e67ee9acb2e9770a86a"
+312,
+"23fc57762d71383bfc823f2a22626422f907b3a00585e9bca857edabe65d6c69"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1428,6 +1428,10 @@
 3331464,
 "5d80508b7aa59c6b2c124cdfbdc60c0d82012a13f5884f3f43a2a066ac690c8d"
 ],
+"app/modelos/avispa.glb": [
+2381612,
+"64d0da840268d86b135479cc878589704a44ec17e3e6fa63638475ab23491f32"
+],
 "app/modelos/buggy.glb": [
 3023324,
 "57bdd77eaa1770d9543be900b5f38abfd78f0126bc74b396b1ac175c1ec2552c"
@@ -1471,6 +1475,10 @@
 "app/modelos/edificios3.glb": [
 990824,
 "83bee84f918c98065e22e041d3ef5d8fb110f936e1adce0cdffc8c75d37b40cc"
+],
+"app/modelos/flecha.glb": [
+1155016,
+"937311e157c563cdf717585d4a40916e45ad05149167801501a7fd01e257b3c4"
 ],
 "app/modelos/gaviota.glb": [
 2492260,
@@ -1528,6 +1536,10 @@
 3399440,
 "9d9bfe5b7513fe2161d7a788e9e929e915f591539c1bf2d40d7542aa174c32cc"
 ],
+"app/modelos/rayo.glb": [
+2377472,
+"ab527b50b01bfe4adbac00ce3b9e44a6e83d42f3493f5cdbbe227274673738cc"
+],
 "app/modelos/retro.glb": [
 2355820,
 "85527164a589668b8aa28c3246e922a8702f2b91dc886ab71ca92cc7e0683fd7"
@@ -1574,7 +1586,7 @@
 ],
 "app/package.json": [
 105,
-"46bc7118f46b3ffe8c0a8ce9f9f72ee8963ae21a96b656ae4049d30984099589"
+"3e368dc3c9fd06366ad59510236e6a1f4f304a0ce08d677674bf2f35f8cc5fdd"
 ],
 "app/preload.js": [
 774,
