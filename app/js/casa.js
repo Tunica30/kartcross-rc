@@ -148,8 +148,9 @@ const Casa = {
   luz() { const q = quien(); let m = null, d = 14; const l = this.cerca(q.x, q.z, 8), D = l && this.de(l); if (!D) return null; for (const o of D.m) if (o.i === 'lampara' || o.i === 'fogata') { const e = Math.hypot(l.x + o.x - q.x, l.z + o.z - q.z) + Math.abs(this.y(l) + (o.n || 0) * CH - q.y) * 2; if (e < d) { d = e; m = { x: l.x + o.x, y: this.y(l) + (o.n || 0) * CH + (o.i === 'lampara' ? 1.5 : .9), z: l.z + o.z }; } } return m; },
   // ---------- construir
   abrir() { const l = this.mio(Pie.x, Pie.z, 2); if (!l) return cartel(enLote(Pie.x, Pie.z, 3) ? this.aj[enLote(Pie.x, Pie.z, 3).id] ? 'Este terreno es de tu amigo' : 'Primero comprá el terreno, desde el cartel' : 'Para construir tenés que estar en tu terreno', 2.2, 'aviso'); if (Pie.empuja) return; this.obra = l; Pie.cortar(); Pie.apr = false; this.nv = this.planta(l, Pie.y); this.barra(); },
-  cerrar() { this.obra = null; if (this.fan) { this.fan.removeFromParent(); this.fan = null; } this.fk = ''; $('hCasa').hidden = true; },
+  cerrar() { this.obra = null; $('hud').classList.remove('obra'); if (this.fan) { this.fan.removeFromParent(); this.fan = null; } this.fk = ''; $('hCasa').hidden = true; },
   barra() {
+    $('hud').classList.add('obra');
     const F = Moch.fuentes(), id = this.nombre(), r = this.receta(id), L = this.lista(); $('hCasa').innerHTML = `<div class="pz">${L.map((k, i) => { const q = OBJ[k] ? k : `${k}_${this.est}`; return `${i === PIEZAS_C.length ? '<hr>' : ''}<span class="${i === this.sel ? 'sel' : ''} ${Moch.puede(this.receta(q), F) ? '' : 'no'}"><img src="iconos/${q}.webp" alt="">${i < 9 ? `<em>${i + 1}</em>` : ''}</span>`; }).join('')}</div><p><b>${OBJ[id].nombre}</b> ${Crea.on ? 'Gratis en Creativo' : Moch.chips(r, F)}</p><p class="av" id="hCasaA"></p><small><kbd>Rueda</kbd> elegir <kbd>Clic</kbd> poner <kbd>Clic derecho</kbd> sacar <kbd>R</kbd> girar <kbd>F</kbd> ${this.est === 'm' ? 'pasar a ladrillo' : 'pasar a madera'} <kbd>B</kbd> terminar</small>`; this.avT = '';
   },
   // adónde apunta la mira: en el piso, o arriba si se mira para arriba
