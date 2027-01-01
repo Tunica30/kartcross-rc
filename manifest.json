@@ -1,8 +1,8 @@
 {
-"version": "1.10.1",
-"ref": "868b91a151d12a6f2e3964b98ad63944a879d31e",
+"version": "1.11.0",
+"ref": "506e78ded87391bb2f2d032f58d88c18d1d6a124",
 "electron": "45.8.3",
-"notas": "Personaje nuevo: cara, pelo, manos y ropa mucho m\u00e1s realistas, y movimientos m\u00e1s fluidos al caminar, correr, saltar y usar herramientas",
+"notas": "M\u00e1quinas de obra: excavadora, pala mec\u00e1nica y cami\u00f3n volcador. La tierra se cava, se carga, se vuelca y se desmorona, y pod\u00e9s abrir caminos a los lugares sin subida",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-52854,
-"1cb94a7b5c0147d774adc43e3b1ed7842067ad0e628e985c5a651c01de1dba11"
+53403,
+"066b8a2cb090bea1a334a80fc29ca86f7a7a402a6a54691902600eb3deb9036d"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1197,8 +1197,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-60904,
-"5ace594dc283e8fe34f4d2d4d0e816d17f5c131ba08c22cecd4d7f10265f0eae"
+66868,
+"240c3738a801ba667e16fc93bfa209f2c835feccfca69399193de1938655c6ae"
 ],
 "app/js/choques.js": [
 5391,
@@ -1229,8 +1229,8 @@
 "18f4b484bb63d573489cec1be96d2b9e1b88340372f7fb1d212a69a323c2222f"
 ],
 "app/js/economia.js": [
-5029,
-"0cded66c744d5648ff7d6cbfc7fa8bd51df3e68df760f7b031e0eea4457553a7"
+5191,
+"fa4207fd04777f160481349952d1ec4c703397c476b20bffdc1a7225e7fc6d58"
 ],
 "app/js/editor.js": [
 11844,
@@ -1245,12 +1245,12 @@
 "c6017f840e847f58cabb224f69f004cbbc356575a39815099658b9d411261b4a"
 ],
 "app/js/exoticos.js": [
-21480,
-"329be3a9632640723bfbadcde017427dccefa13c1382ddfa4496e3de210ce29f"
+23565,
+"5abcfefe45ccdcc69012dbd275626a54bfba5024bb21b80f514d16a730d27428"
 ],
 "app/js/garage.js": [
-11151,
-"eda71ac2ffe9a2c242f3889cd044d394fe59c41cafcd6ea3b97a321f15d12a28"
+11199,
+"8166b1e30c4c126317b1f2beb4823d620fbd8bbb79fc165f214e406fc5113b2d"
 ],
 "app/js/gente.js": [
 6534,
@@ -1261,20 +1261,20 @@
 "4f24413c31db701e2d7053791abd4b9545e086517c695c1cdb178926f4357d2a"
 ],
 "app/js/gomas.js": [
-15666,
-"04d602959fd7083ad0ff82cbb07c9d24d99d8513f6c7fad3fb60e83d41924616"
+15726,
+"9b93e5b8d86e5dbeb96a427be0d883dbb7344d7f83574f7104af2c872464092e"
 ],
 "app/js/historia.js": [
-38845,
-"473e4a89587ce133b330eb9d411fed67e5c6759a392b28d62021614c388f6d87"
+38875,
+"ae2592a424a2568fbd745947b06722adc070aea0800797c8495efaf9a3af50b5"
 ],
 "app/js/jolt.min.js": [
 4016607,
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-98371,
-"06054879f6b4f0121058a4f2e9686be8fa51ab089e4849ea12fc6229e84a93c9"
+98532,
+"da4fcadccc7de7e5999ad7ec293145940218e61fe99556681ffe6a3bc2b8e04c"
 ],
 "app/js/locos.js": [
 11958,
@@ -1283,6 +1283,10 @@
 "app/js/lugares.js": [
 16901,
 "5bbf39b48a2399e5f7dd975de8d5aeb7262d667b77139fa296534ed00810fe38"
+],
+"app/js/maquinas.js": [
+20183,
+"facf98e62375fb025eca494d99832ad7969a9d34864e5691eebba97a74a3dbbd"
 ],
 "app/js/menu.js": [
 4541,
@@ -1329,12 +1333,12 @@
 "874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
 ],
 "app/js/recetas.js": [
-54034,
-"8b46a11fbcd7f7ef4bbf1e1df129828aba4c4e4e60173eaa595c65e3d7030f4d"
+54071,
+"438d99447040970cb39587e6893f4fc412e06e7b532cc4dc18dcb45e767a8dbc"
 ],
 "app/js/recursos.js": [
-32513,
-"15a7880e3b1bcbff7af4f49b0e578a4a09463874ad5eb1b6ae402ed18a3c86c0"
+32966,
+"15c5c7edca9afab9c56fa692d613e31a2af5ddf5ed5da356776d41e96345048d"
 ],
 "app/js/rotos.js": [
 4702,
@@ -1361,16 +1365,16 @@
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
 "app/js/tierra.js": [
-9805,
-"22b7f55e95b5085c8714f09e41ec6ff600dacbe88aba3c07e2c46462b533c983"
+13979,
+"1db07f5aa37be67f67875a44429574f3e74ea7b0247ee2a42fed9f9c3e69ca02"
 ],
 "app/js/transito.js": [
 21463,
 "f5e681dfec831e73520fec7ca5eb2915007dfc9f9c53fdf2965fe2119a420279"
 ],
 "app/js/version.js": [
-306,
-"56b6004dca34a8f9801be4b7aedc8c974ca92ff2e9fa50c99f1f63011339e758"
+337,
+"36fd7ad720edc7b1954fa3788c2d399f1919ea0d281504f871ae6c6a7ec4220a"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1381,8 +1385,8 @@
 "863cf917c343bfb19213a9b9c6c500c0f5d06295e81fe7184c42981f8febaae9"
 ],
 "app/js/volante.js": [
-10426,
-"e02976ec8db41b2547779567ecd50a9756cea5cd3a4335ae4119b45a509c9cb2"
+10494,
+"77ef5fc9f0a0fe1cec099fb927a995c7370dc2fda9d954555542926c73c1a486"
 ],
 "app/js/voz.js": [
 1906,
@@ -1492,6 +1496,10 @@
 1959944,
 "9cd7337a6277bb0e9c19a87719a0d5daef4131128d2fe948c16f465ba8895956"
 ],
+"app/modelos/palam.glb": [
+2210840,
+"f58d91b9c68b58cc17604c551fc03fdcec0dbba737abbc0d1dbe47bedbb29882"
+],
 "app/modelos/patio.glb": [
 2371228,
 "b87d08756e00c60e79f0efa0e0934bd04d7b9b8316358edf467f6b3ed3cb5310"
@@ -1511,6 +1519,10 @@
 "app/modelos/rally.glb": [
 3399440,
 "9d9bfe5b7513fe2161d7a788e9e929e915f591539c1bf2d40d7542aa174c32cc"
+],
+"app/modelos/retro.glb": [
+2355820,
+"85527164a589668b8aa28c3246e922a8702f2b91dc886ab71ca92cc7e0683fd7"
 ],
 "app/modelos/skate.glb": [
 302048,
@@ -1532,6 +1544,10 @@
 2917676,
 "aa6c1a705f2b05aab46f44916becdc3ef3dd53c0dee3d38e61503c7a6660d367"
 ],
+"app/modelos/volca.glb": [
+2151324,
+"d87de5690a7f03aff9a35908397ee9f96bf5601cee5add310dbeb756c819599d"
+],
 "app/musica/cumbia.ogg": [
 1322112,
 "afa5c85b14055a786784fcdec07608f917b0d2cbd24cfa9b3f4d6c2d55a5c39f"
@@ -1550,7 +1566,7 @@
 ],
 "app/package.json": [
 105,
-"6d025859b391da0adafe460596c6e8acd26d89a71a3f1116dd4633f2d7a12d37"
+"ce263e4a7fb42b996fdc9b2ae927a568a1cf1217a5793f029f9f37fee13e01cc"
 ],
 "app/preload.js": [
 490,
