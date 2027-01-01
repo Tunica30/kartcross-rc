@@ -19,7 +19,7 @@ const Efectos = {
   // fuego pegado a un auto: se prende y se apaga solo según haga falta
   llama(a, clave, on, x, y, z, e, atras) {
     const k = a.nombre + clave; let h = this.F.get(k), nuevo = 0; if (!on) { if (h) { h.h.stop(); this.F.delete(k); } return; }
-    if (!h) { const q = this.x.play(this.E[atras ? 'chorro' : 'fuego'], 0, 0, 0); if (!q) return; q.setAllColor(255, 150, 70, 255); this.F.set(k, h = { h: q }); nuevo = Math.random() * 60 | 0; }
+    if (!h) { const q = this.x.play(this.E[atras ? 'chorro' : 'fuego'], 0, 0, 0); if (!q) return; if (atras && a.azul) q.setAllColor(70, 150, 255, 255); else q.setAllColor(255, 150, 70, 255); this.F.set(k, h = { h: q }); nuevo = Math.random() * 60 | 0; }
     const M = this.M ||= new THREE.Matrix4(), S = this.S ||= new THREE.Matrix4(); a.modelo.grupo.updateWorldMatrix(true, false); M.copy(a.modelo.grupo.matrixWorld).multiply(S.makeRotationX(atras ? -1.45 : 0).setPosition(x, y, z)).multiply(S.makeScale(e, e, e)); this.P.set(M.elements); h.h.setMatrix(this.P); if (nuevo) h.h.setFrame(nuevo); this.vivo = 2;
   },
   paso(dt, autos, yo) {
