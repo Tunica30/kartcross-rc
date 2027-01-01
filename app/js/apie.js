@@ -182,7 +182,7 @@ const Pie = {
   chocar() {
     const r = .28; for (const f of this.fijos(this.x, this.z)) { if (f.roto || f.casa || this.y > f.y) continue; const dx = this.x - f.x, dz = this.z - f.z, d = Math.hypot(dx, dz), m = f.r + r; if (d < m && d > 1e-4) { this.x = f.x + dx / d * m; this.z = f.z + dz / d * m; } }
     Casa.chocarPie(this); const { m, s, c, l, a } = this.caja(); if (Math.abs(this.y - yo.y) < 1.6) { const ex = m.hw + r - Math.abs(l), ez = m.hl + r - Math.abs(a); if (ex > 0 && ez > 0) { if (ex < ez) { const k = Math.sign(l || 1) * ex; this.x += c * k; this.z -= s * k; } else { const k = Math.sign(a || 1) * ez; this.x += s * k; this.z += c * k; } } }
-    for (const q of trafico?.L || []) { const dx = this.x - q.x, dz = this.z - q.z, d = Math.hypot(dx, dz); if (d < 1.5 && d > .01) { this.x = q.x + dx / d * 1.5; this.z = q.z + dz / d * 1.5; const v = Math.hypot(q.vx || 0, q.vz || 0); if (v > 4 && !(this.cai > 0)) { this.cai = 2; this.vx = q.vx * .9 + dx * 2; this.vz = q.vz * .9 + dz * 2; this.vy = 3; this.piso = false; this.cortar(); Sonido.golpe(v * .5, true); } } }
+    for (const q of trafico?.V || []) { const dx = this.x - q.x, dz = this.z - q.z, d = Math.hypot(dx, dz); if (d < 1.5 && d > .01) { this.x = q.x + dx / d * 1.5; this.z = q.z + dz / d * 1.5; const v = Math.hypot(q.vx || 0, q.vz || 0); if (v > 4 && !(this.cai > 0)) { this.cai = 2; this.vx = q.vx * .9 + dx * 2; this.vz = q.vz * .9 + dz * 2; this.vy = 3; this.piso = false; this.cortar(); Sonido.golpe(v * .5, true); } } }
   },
   // ---------- cámara
   camara(dt, salto) {
