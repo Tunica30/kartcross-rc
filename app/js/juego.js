@@ -395,9 +395,9 @@ function cuadro(ahora) {
 let ultDt = .016;
 function pintar() {
   if (estado === 'menu' || estado === 'local' && AV.adentro) { ren.info.reset(); cam.updateMatrixWorld(); return Garage.dibujar(); }
-  ren.info.reset(); cam.updateMatrixWorld(); const q = estado === 'repe' ? rep.a : yo, cq = estado === 'repe' ? (rep.cam ? rep.cam - 1 : 2) : op.cam, d = Pie.on ? 3.4 : Math.hypot(cam.position.x - q.x, cam.position.y - q.y - .6, cam.position.z - q.z), menu = estado === 'menu';
+  ren.info.reset(); cam.updateMatrixWorld(); const q = estado === 'repe' ? rep.a : yo, cq = estado === 'repe' ? (rep.cam ? rep.cam - 1 : 2) : op.cam, d = Avi.on ? 12 : Pie.on ? 3.4 : Math.hypot(cam.position.x - q.x, cam.position.y - q.y - .6, cam.position.z - q.z), menu = estado === 'menu';
   // cuánto se desenfoca el fondo: mucho en el menú y desde la tarima (parece una maqueta), poco manejando, nada a bordo
-  post.dibujar(mundo.esc, cam, U.uSolDir.value, { fx: Efectos, auto: q.modelo.grupo.matrixWorld, caja: q.clase.caja, dt: ultDt, obt: menu || estado === 'pausa' ? 0 : 1, foco: menu ? d - .5 : d, dof: menu ? 4.5 : cq === 1 ? 0 : cq === 2 ? d * .45 : 1.1 });
+  post.dibujar(mundo.esc, cam, U.uSolDir.value, { fx: Efectos, auto: q.modelo.grupo.matrixWorld, caja: q.clase.caja, dt: ultDt, obt: menu || estado === 'pausa' ? 0 : 1, foco: menu ? d - .5 : d, dof: Avi.on ? 0 : menu ? 4.5 : cq === 1 ? 0 : cq === 2 ? d * .45 : 1.1 });
 }
 function avanzar(dt) {
   const dtR = ultDt = dt; Amigos.paso(dt);
