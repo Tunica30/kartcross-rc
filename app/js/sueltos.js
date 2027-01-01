@@ -68,7 +68,7 @@ const Sueltos = {
 // Dónde se ponen: obras en las rutas, pilas para voltear y cosas sueltas en la ciudad
 function sembrarSueltos(pista, rnd) {
   const S = [], pon = (n, x, z, o = {}) => { S.push({ n, x, z, y: pista.altura(x, z) + (o.dy || 0), r: rnd() * 6.3, e: 1, ...o }); }, libre = (x, z, r) => { const ci = Math.floor(x / 16), cj = Math.floor(z / 16); for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) for (const f of pista.fijos.get(i * 1000 + j) || []) if (Math.hypot(f.x - x, f.z - z) < f.r + r) return false; return !pista.zonas.some(z2 => z2.local?.(x, z)) && pista.pendiente(x, z) < .22; };
-  const L = pista.caminos.flatMap(c => c.P.filter((_, i) => i % 9 === 4).map((p, i, l) => ({ ...p, n: l[i + 1] || l[i - 1] })));
+  const L = pista.caminos.filter(c => !c.an).flatMap(c => c.P.filter((_, i) => i % 9 === 4).map((p, i, l) => ({ ...p, n: l[i + 1] || l[i - 1] })));
   let pilas = 0; for (let k = 0; k < 900 && pilas < 34; k++) {
     const p = L[rnd() * L.length | 0]; if (!p?.n) continue; const a = Math.atan2(p.n.x - p.x, p.n.z - p.z), s = rnd() < .5 ? 1 : -1, d = 6.2 + rnd() * 3, x = p.x + Math.cos(a) * d * s, z = p.z - Math.sin(a) * d * s; if (!libre(x, z, 3) || enCiudad(x, z, 8) || S.some(q => Math.hypot(q.x - x, q.z - z) < 26)) continue; const que = pilas++ % 4, X = (u, v) => [x + Math.cos(a) * u + Math.sin(a) * v, z - Math.sin(a) * u + Math.cos(a) * v];
     if (que === 0) for (let f = 0; f < 3; f++) for (let i = 0; i < 3 - f; i++) pon('tambor', ...X(0, (i - (2 - f) / 2) * 1.25), { e: .33, dy: f * 1.74, tin: rnd() });

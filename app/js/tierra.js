@@ -2,7 +2,7 @@
 // Es una capa fina de alturas (un punto cada 25 cm de juego) encima del relieve, guardada por baldosas que se crean recién cuando algo las toca.
 // La usan la física, el dibujo y, más adelante, las palas y las máquinas.
 const Tierra = {
-  c: .25, T: 64, L: 16, O: 1088, M: 136, n: 0, q: [], on: false, act: new Map(), pint: new Map(), suc: new Set(), base: null, p: null, t: 0,
+  c: .25, T: 64, L: 16, O: 1632, M: 204, n: 0, q: [], on: false, act: new Map(), pint: new Map(), suc: new Set(), base: null, p: null, t: 0,
   // hondo: cuánto baja una pasada; rep: pendiente que aguanta sin desmoronarse; suelta: cuánto cava una rueda que patina
   MAT: [null, { hondo: .15, rep: .66, suelta: 1, tope: .5 }, { hondo: .19, rep: 1.0, suelta: .8, tope: .5 }, { hondo: .12, rep: .95, suelta: .5, tope: .35 }],
   usar(pista, base) { this.p = pista; this.base = base; this.on = true; this.vaciar(); },
@@ -20,7 +20,7 @@ const Tierra = {
     const ti = i >> 6, tj = j >> 6; if (ti < 0 || tj < 0 || ti >= this.M || tj >= this.M) return 0; const k = tj * this.M + ti; let t = this.q[k]; if (!t) { t = this.q[k] = new Float32Array(4096); this.n++; } const o = (j & 63) << 6 | i & 63, a = t[o], b = Math.max(min, Math.min(max, a + v)); t[o] = b; this.suc.add(k); return b - a;
   },
   marca(i0, j0, i1, j1) { // zona para volver a dibujar y para que se desmorone
-    for (let j = j0 >> 3; j <= j1 >> 3; j++) for (let i = i0 >> 3; i <= i1 >> 3; i++) { const k = j * 1024 + i; this.act.set(k, 14); this.pint.set(k, 1); }
+    for (let j = j0 >> 3; j <= j1 >> 3; j++) for (let i = i0 >> 3; i <= i1 >> 3; i++) { const k = j * 2048 + i; this.act.set(k, 14); this.pint.set(k, 1); }
   },
   // pozo redondo con borde levantado, para las explosiones. Solo en suelo blando
   pozo(x, z, r, h) { if (!this.on || !this.tipo(x, z)) return; const c = this.c, i0 = Math.floor((x + this.O - r * 1.5) / c), i1 = Math.ceil((x + this.O + r * 1.5) / c), j0 = Math.floor((z + this.O - r * 1.5) / c), j1 = Math.ceil((z + this.O + r * 1.5) / c); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = Math.hypot(i * c - this.O - x, j * c - this.O - z) / r; if (d < 1.5) this.suma(i, j, d < 1 ? -h * (1 - d * d) : h * .5 * Math.sin((d - 1) * 6.28) * (1.5 - d) * 2); } this.marca(i0, j0, i1, j1); },
@@ -51,15 +51,16 @@ const Tierra = {
   paso(dt) {
     if (!this.on) return; this.t += dt; if (this.t < 1 / 30) return; this.t = 0; if (!this.act.size) return; const c = .25, O = this.O; let tope = 160;
     for (const [k, v] of this.act) {
-      if (!tope--) break; const bi = k & 1023, bj = k >> 10, i0 = bi << 3, j0 = bj << 3, m = this.MAT[this.tipo((i0 + 4) * c - O, (j0 + 4) * c - O) || 1]; let mov = 0, b = this.bs ||= new Float32Array(81);
+      if (!tope--) break; const bi = k & 2047, bj = k >> 11, i0 = bi << 3, j0 = bj << 3, m = this.MAT[this.tipo((i0 + 4) * c - O, (j0 + 4) * c - O) || 1]; let mov = 0, b = this.bs ||= new Float32Array(81);
       for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) b[j * 9 + i] = this.base((i0 + i) * c - O, (j0 + j) * c - O);
       for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) for (const h of [0, 1]) { const o = j * 9 + i, o2 = h ? o + 9 : o + 1, i2 = i0 + i + (h ? 0 : 1), j2 = j0 + j + h, db = b[o] - b[o2], g = db + this.lee(i0 + i, j0 + j) - this.lee(i2, j2), e = Math.abs(g) - Math.max(m.rep * c, Math.abs(db) + .015); if (e > .004) { const q = Math.min(.05, e * .22) * Math.sign(g); this.suma(i0 + i, j0 + j, -q); this.suma(i2, j2, q); mov = Math.max(mov, e); } }
-      if (mov > .012) { this.act.set(k, 14); for (const q of [k, k + 1, k - 1, k + 1024, k - 1024]) { this.pint.set(q, 1); if (!this.act.has(q)) this.act.set(q, 6); } } else if (v <= 1) this.act.delete(k); else this.act.set(k, v - 1); if (mov) this.pint.set(k, 1);
+      if (mov > .012) { this.act.set(k, 14); for (const q of [k, k + 1, k - 1, k + 2048, k - 2048]) { this.pint.set(q, 1); if (!this.act.has(q)) this.act.set(q, 6); } } else if (v <= 1) this.act.delete(k); else this.act.set(k, v - 1); if (mov) this.pint.set(k, 1);
     }
   },
   // ---------- se guarda aparte de la partida, baldosa por baldosa
-  db() { const n = Crea.on ? 'kc-tierra-c' : 'kc-tierra'; return (this._db ||= {})[n] ||= new Promise((ok, mal) => { const r = indexedDB.open(n, 1); r.onupgradeneeded = () => r.result.createObjectStore('t'); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); }); },
-  async guardar() { if (!this.suc.size || !this.fija) return; const L = [...this.suc]; this.suc.clear(); try { const S = (await this.db()).transaction('t', 'readwrite').objectStore('t'); for (const k of L) { const t = this.q[k]; if (!t) continue; const b = new Int16Array(4096); for (let i = 0; i < 4096; i++) b[i] = Math.round(t[i] * 1024); S.put(b, k); } } catch { this.fija = false; } },
-  async cargar() { this.fija = false; const q0 = this.q; try { const S = (await this.db()).transaction('t').objectStore('t'), [K, V] = await Promise.all([S.getAllKeys(), S.getAll()].map(r => new Promise((ok, mal) => { r.onsuccess = () => ok(r.result); r.onerror = mal; }))); if (q0 !== this.q) return; K.forEach((k, i) => { if (this.q[k]) return; const t = this.q[k] = new Float32Array(4096); for (let j = 0; j < 4096; j++) t[j] = V[i][j] / 1024; this.n++; }); this.todo = true; this.fija = true; } catch { } },
-  async borrarTodo() { this.vaciar(); try { (await this.db()).transaction('t', 'readwrite').objectStore('t').clear(); } catch { } }
+  nom() { return Crea.on ? 'kc-tierra2-c' : 'kc-tierra2'; }, // la 2 es la del mapa grande; la primera vez se pasan las huellas de la vieja
+  db(n = this.nom()) { return (this._db ||= {})[n] ||= new Promise((ok, mal) => { const r = indexedDB.open(n, 1); r.onupgradeneeded = () => r.result.createObjectStore('t'); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); }); },
+  async guardar() { if (!this.suc.size || !this.fija) return; const L = [...this.suc]; this.suc.clear(); try { const S = (await this.db()).transaction('t', 'readwrite').objectStore('t'); for (const k of L) { const t = this.q[k]; if (!t) continue; const b = new Int16Array(4096); for (let i = 0; i < 4096; i++) b[i] = Math.round(t[i] * 1024); S.put(b, k); } if (this.pasa) { Guardado.escribir('tierra2' + this.pasa, { ok: 1 }); this.pasa = ''; } } catch { this.fija = false; } },
+  async cargar() { this.fija = false; const q0 = this.q; try { const lee = async n => { const S = (await this.db(n)).transaction('t').objectStore('t'); return Promise.all([S.getAllKeys(), S.getAll()].map(r => new Promise((ok, mal) => { r.onsuccess = () => ok(r.result); r.onerror = mal; }))); }, nom = this.nom(); let [K, V] = await lee(nom), vieja = false; if (!K.length && !Guardado.leer('tierra2' + nom, {}).ok) { [K, V] = await lee(nom.replace('tierra2', 'tierra')); vieja = true; } if (q0 !== this.q) return; this.pasa = vieja && K.length ? nom : ''; K.forEach((k, i) => { if (vieja) k = (Math.floor(k / 136) + 34) * 204 + k % 136 + 34; if (this.q[k]) return; if (vieja) this.suc.add(k); const t = this.q[k] = new Float32Array(4096); for (let j = 0; j < 4096; j++) t[j] = V[i][j] / 1024; this.n++; }); this.todo = true; this.fija = true; } catch { } },
+  async borrarTodo() { this.vaciar(); Guardado.escribir('tierra2' + this.nom(), { ok: 1 }); try { (await this.db()).transaction('t', 'readwrite').objectStore('t').clear(); } catch { } }
 };

@@ -78,7 +78,7 @@ function armarCiudad(rnd) {
   // aeropuerto: terminal, torre de control, hangares y aviones en la plataforma
   const ZA = 836; pon('terminalA', 0, ZA, 0, { w: 46, d: 15, serv: 'terminal', let: 0, tin: '#fff' }); pon('torreA', 38, ZA, 0, { w: 5.2, d: 5.2 }); for (const x of [-150, -116, -82, 82, 116, 150]) pon('hangar', x, ZA, 0, { w: 21, d: 18 });
   for (const [x, r] of [[-172, .5], [-128, .2], [-94, -.2], [70, .3], [104, -.3], [138, .15], [176, -.5]]) pon('avioneta', x, 876, Math.PI + r, { w: 3, d: 9 }); pon('manga', 210, 880, 0, { poste: 1 }); pon('manga', -210, 880, 0, { poste: 1 }); for (const x of [186, 196]) pon('tanque', x, ZA, 0, { w: 6, d: 6, e: .9 }); for (const x of [-18, -9, 9, 18]) pon('maceton', x, ZA + 13, 0, { w: 1.8, d: 1.8 }); for (const x of [-14, -5, 5, 14]) pon('bancoV', x, ZA + 9.3, 0, { w: 2.2, d: .8 }); for (let x = -180; x <= 180; x += 40) pon('farolaC', x, ZA + 17, 0, { poste: 1 });
-  Abuelo.cosas(L);
+  Abuelo.cosas(L); cosasPueblos(L, puntos);
   return { L, puntos };
 }
 const COLORES_E = ['#b9222a', '#e8e6df', '#23262b', '#2d5fa8', '#8d9399', '#d79a21', '#3f7a4d', '#6b2f3c'];

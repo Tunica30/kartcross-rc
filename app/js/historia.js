@@ -67,7 +67,7 @@ function gastar(a, h, dt) { const E = energiaDe(h.c), an = h.e; h.e = Crea.on ? 
 class Red {
   constructor(caminos) {
     this.X = []; this.Z = []; this.v = []; const g = new Map(), k = (x, z) => Math.floor(x / 4) * 1000 + Math.floor(z / 4);
-    caminos.forEach((c, q) => { const i0 = this.X.length; c.P.forEach((p, i) => { const n = i0 + i; this.X.push(p.x); this.Z.push(p.z); this.v.push([]); if (i) { this.v[n].push(n - 1); this.v[n - 1].push(n); } const K = k(p.x, p.z); (g.get(K) || g.set(K, []).get(K)).push([n, q]); }); if (!q) { this.v[i0].push(this.X.length - 1); this.v[this.X.length - 1].push(i0); } });
+    caminos.forEach((c, q) => { const i0 = this.X.length; c.P.forEach((p, i) => { const n = i0 + i; this.X.push(p.x); this.Z.push(p.z); this.v.push([]); if (i) { this.v[n].push(n - 1); this.v[n - 1].push(n); } const K = k(p.x, p.z); (g.get(K) || g.set(K, []).get(K)).push([n, q]); }); if (!q || c.cerrado) { this.v[i0].push(this.X.length - 1); this.v[this.X.length - 1].push(i0); } });
     const cerca = (x, z, f) => { for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (const e of g.get(k(x + a * 4, z + b * 4)) || []) f(e[0], e[1]); };
     let n = 0; caminos.forEach((c, q) => c.P.forEach(p => { const yo = n++; cerca(p.x, p.z, (m, o) => { if (o !== q && Math.hypot(this.X[m] - p.x, this.Z[m] - p.z) < 2.6) this.v[yo].push(m); }); }));
   }
