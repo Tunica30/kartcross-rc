@@ -1,3 +1,3 @@
 // Versión del juego: se ve en el menú, al cargar y en el título de la ventana.
-const VERSION = '1.13.0', NOVEDADES = 'Superautos de asfalto: la Saetta Rossa, el Kestrel 7 y un monoplaza, con tres carreras en la autopista. En tierra patinan y en arena se encajan';
+const VERSION = '1.14.0', NOVEDADES = 'Tu propia casa: comprás un terreno y la construís pieza por pieza, de madera o de ladrillo, con garage, cofres, cama y taller. Tus amigos la ven en el multijugador';
 document.title = `KartCross RC ${VERSION}`;

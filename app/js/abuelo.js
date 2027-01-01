@@ -50,3 +50,13 @@ const Abuelo = {
     if (this.on) { if ((this.tO = (this.tO || 0) - dt) < 0) { this.tO = .25; this.obj(); } }
   }
 };
+// TERRENOS en venta para hacer la casa propia: lados de n cuadros de 2,5. Van acá porque el relieve los aplana al cargar
+const LOTES = [
+  { id: 'c1', n: 8, x: -62, z: -230, $: 5000, nom: 'Terreno chico del norte' },
+  { id: 'c2', n: 8, x: 88, z: -340, $: 5000, nom: 'Terreno chico del este' },
+  { id: 'm1', n: 12, x: -20, z: 340, $: 13000, nom: 'Terreno de la laguna' },
+  { id: 'm2', n: 12, x: -230, z: -325, $: 13000, nom: 'Terreno del pinar' },
+  { id: 'm3', n: 12, x: 755, z: 440, $: 13000, nom: 'Terreno del desierto' },
+  { id: 'g1', n: 18, x: -220, z: 485, $: 29000, nom: 'Terreno grande del embalse' }
+].map(l => ({ ...l, a: l.n * 1.25 }));
+const enLote = (x, z, m = 0) => { for (const l of LOTES) if (Math.abs(x - l.x) < l.a + m && Math.abs(z - l.z) < l.a + m) return l; return null; };
