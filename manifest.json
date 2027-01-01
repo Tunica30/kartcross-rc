@@ -1,8 +1,8 @@
 {
-"version": "1.17.0",
-"ref": "718019b3c2613c42f7a1b4681fbbfef982e4db04",
+"version": "1.18.0",
+"ref": "e9715469728e565671f6a9b0381ac14afa07d477",
 "electron": "45.8.3",
-"notas": "Entre amigos: pelea fuera de la ciudad, polic\u00eda en la ciudad, cambio de cosas, mesa de venta, y robo de ruedas y turbo con sus antirrobos",
+"notas": "El castillo de la cumbre: guardias, arqueros, g\u00e1rgolas, un capit\u00e1n, cofres y ballestas. Y el drag\u00f3n, que suelta poderes para tus veh\u00edculos",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-60412,
-"4ec5863ea506e7c9542624eaeeab60f8f8b3a0fd776d7fceed9b4e1db0d12b58"
+60487,
+"741531357ec6f1e2bfe764ef83850561e5331ffc05c69e3d4ad080c40078ad28"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1169,16 +1169,16 @@
 "256bf17deec5a8047728577046b8d3411741ff8adb933c0bbc989192d4a01eae"
 ],
 "app/js/apie.js": [
-74081,
-"5497eb47dbd8f7fe26f929c43875093a206040749b8748ea447e30fe541067c2"
+74129,
+"5f50435e2df850e418e57c3574497064ca331ae8703de2e2426da709584ce2bc"
 ],
 "app/js/armas.js": [
-24538,
-"2c36ec02c852300eee031dc848b2424bb22e545c96ee828ff0362b0fe0066dbe"
+24889,
+"6f2a105d82a57b471ce37428ac723c29a26075e2c7435c633309524f30cb8331"
 ],
 "app/js/auto.js": [
-42883,
-"b99fdfcca87f084a75fdae1badeb67d0909228d9d6dfdacdafb3c0b690785135"
+42931,
+"e9578ea0778beabd8ce1ea858e8628697ff9a82f98ce7ae6591c782833c5a630"
 ],
 "app/js/autopista.js": [
 15375,
@@ -1208,6 +1208,10 @@
 45862,
 "b3aff7873afa6c0d221f2ff830d2be83860f1bb8b2404fd4f55f926a083de652"
 ],
+"app/js/castillo.js": [
+45234,
+"cdada1191887c6683993fa9c47c410c393bfc14ccb06312cbdb69b5008fd2363"
+],
 "app/js/choques.js": [
 5391,
 "847d4837030cb18d7f312e3545671b7368b8263562d38f5b5ae0924722ffc6ea"
@@ -1225,12 +1229,12 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-8110,
-"1d48187f09897dceca2c60cab914af4f9653498cb0023a0738bc1278f15f3a09"
+8497,
+"71e4211ce8dc2ee521315eded7050e09a5d6da2109f4122fe60651fcb1ba3957"
 ],
 "app/js/criaturas.js": [
-47113,
-"4bb4a5547c77f5b4be2a76b09679ef30e777668819502a075b8c9c979bb3d087"
+47791,
+"370e47f69aae7170495c81730c7d967efe904ec1966bbc1cc4a7979ec95af9a7"
 ],
 "app/js/desafios.js": [
 4465,
@@ -1257,8 +1261,8 @@
 "8b11a7673ce9dd45724fbda30a54684893917680e9cb1f0606a584eacfdef3c1"
 ],
 "app/js/efectos.js": [
-4539,
-"cef0283129c62edbda83de42bf00571badc7b2671cfc95aa138a3647a67d6989"
+4599,
+"1ca2eb1f9d3c4b31f178a34e08ba214f3690b78b07332df3775938a434ef46b0"
 ],
 "app/js/effekseer.min.js": [
 168668,
@@ -1289,8 +1293,8 @@
 "f1b60360c005003864c057837ec6e9d96c2122486d87bd9643bcca327b9d956d"
 ],
 "app/js/historia.js": [
-40503,
-"17175357721d0e62fc5842e954a4fe8c06ef1cfe11c153d24aa0d98338cbe38a"
+40515,
+"cd557b529929612bed8b19ad89e6b15f4d3a29b8410e6a71de4fa4f6b090f38f"
 ],
 "app/js/jolt.min.js": [
 4016607,
@@ -1356,6 +1360,10 @@
 17707,
 "384c56cd91dbdf38d66057dfb9b3e92dad93a8462166d3a052c6010f4208754f"
 ],
+"app/js/poderes.js": [
+8591,
+"87a9fae0f48c385009213f98162764f5bfbad3ca67001e673dda3dd4d63ca2c9"
+],
 "app/js/post.js": [
 13723,
 "7eff419e1c05f609502f5e456ab128eccff58662407411acc2da032be2e8d8aa"
@@ -1369,8 +1377,8 @@
 "438d99447040970cb39587e6893f4fc412e06e7b532cc4dc18dcb45e767a8dbc"
 ],
 "app/js/recursos.js": [
-33830,
-"02ab3e16f3a5ee90668105de1ce30966dca36217cc406d5f20d0338f334e996c"
+34489,
+"3a5d0827e727c00340d4ee64f480c18711f77553647b62f62bbf85e89dc47989"
 ],
 "app/js/rotos.js": [
 4702,
@@ -1405,8 +1413,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-307,
-"2330bebd71858d27904e65215a265875d86a04d0dda770517602bdc61ab37cd1"
+311,
+"737d87fe2e01d0ca3b588193763bf3983af009b7affe7237445cb3fb5cc35d4f"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1468,6 +1476,10 @@
 1532288,
 "da877357a1630b667ac00a2c379b7c925ad833e1dd5b132b84344f2dc165d6a1"
 ],
+"app/modelos/castillo.glb": [
+5196128,
+"1b37b414f957d7d13171d6de9cbcaf4b948283c691fa518416695a314ee6fae7"
+],
 "app/modelos/chata.glb": [
 3067040,
 "c2d560384b0a72fd32724c65188295b3040fa9a8dd447e2ef98a929772420be4"
@@ -1483,6 +1495,10 @@
 "app/modelos/criaturas.glb": [
 8490524,
 "3ec4add981f7b14960933159e4efcee912d43bfa10a0259ec270ab0fe534fb15"
+],
+"app/modelos/dragon.glb": [
+1573256,
+"02b4795fd1249f8d6635abac66d9342185edf3336c435dde4db21081c6c34840"
 ],
 "app/modelos/drift.glb": [
 2145764,
@@ -1511,6 +1527,10 @@
 "app/modelos/gente.glb": [
 313332,
 "86a8cacfeb5a918b3d717d62ae4dd6ce2734c1461d28370185382b6e876f3749"
+],
+"app/modelos/guardias.glb": [
+1822044,
+"75b07b70fc2bd7ebcfacbe90195c7b4f7c334fc9b4e79b480468c2004991fe49"
 ],
 "app/modelos/kumo.glb": [
 2383148,
@@ -1610,7 +1630,7 @@
 ],
 "app/package.json": [
 105,
-"0629baf0309cd8324f23349e2ab10eae0abe04b511c9cd6c71a4223beaf8a010"
+"a6e597f6c4e5594a456722e7a4dd570b817010e890c1957bc61ee3573cc9463f"
 ],
 "app/preload.js": [
 774,
