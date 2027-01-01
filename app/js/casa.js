@@ -3,7 +3,7 @@
 // Claves: f = piso, t = techo, s = escalera, x y z = pared sobre ese lado del cuadro. Después van columna, fila y planta.
 const CC = 2.5, CH = 2.8, CPL = 3;
 const PIEZAS_C = ['cimiento', 'pared', 'ventana', 'puerta', 'porton', 'escalera', 'techo', 'cerco'];
-const MUEBLES = { cama: [2.3, 1.0], cofre_1: [1.15, .55], cofre_2: [1.25, .6], banco: [1.7, .8], taller: [2.1, .95], mesa_diseno: [1.7, .85], elevador: [3.4, 1.5], lampara: [.62, .2], fogata: [1.2, .55], surtidor: [1.9, .5], cargador: [1.7, .45] };
+const MUEBLES = { cama: [2.3, 1.0], cofre_1: [1.15, .55], cofre_2: [1.25, .6], banco: [1.7, .8], taller: [2.1, .95], mesa_diseno: [1.7, .85], cartel: [1.6, .8], elevador: [3.4, 1.5], lampara: [.62, .2], fogata: [1.2, .55], surtidor: [1.9, .5], cargador: [1.7, .45] };
 // acumula cajas y caras por material, con la textura en medidas reales
 class Masa {
   constructor() { this.g = {}; }
