@@ -1,8 +1,8 @@
 {
-"version": "1.14.0",
-"ref": "48d2c233fa57f0a8e8cca7790445fa379dbaa15e",
+"version": "1.14.1",
+"ref": "e319ed8a18a8f5469e4588eed036dcb35bcfdeee",
 "electron": "45.8.3",
-"notas": "Tu propia casa: compr\u00e1s un terreno y la constru\u00eds pieza por pieza, de madera o de ladrillo, con garage, cofres, cama y taller. Tus amigos la ven en el multijugador",
+"notas": "Jugar con amigos: ahora el mundo es uno solo. Las criaturas, los jefes, el tr\u00e1nsito y los rivales son los mismos para todos, y en las carreras entre amigos tambi\u00e9n corren los rivales",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-59076,
-"88a93d99557f6241744acae320cd5d20d1df643a0ee29760e11b1befcf407b3b"
+59116,
+"ab0ba366d6a85362aee78a0499bb86bb692603bb95cb2164a6c55cf6b66a372c"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1165,16 +1165,16 @@
 "0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-35616,
-"4d3a5e4380a52e48d8102be8095ffc59653d64ccca7d01d71be54de152acf5ef"
+36188,
+"f4e3bd0b83ac9de7bca7bcb5b27669a765c69f1950ca4d2f642ae823353ee0ea"
 ],
 "app/js/apie.js": [
 74005,
-"809c2c0141bacd924146f624a0f473b86a45e8d2f0abcec74b8574d2dc6c87a2"
+"c04efdeca7e6512d864ca9c616aa84dc75c08746240a45db636aa825d5cf1ed3"
 ],
 "app/js/armas.js": [
-24301,
-"7b55fc4501674b80cee042f50cf2c5a92ae8406ff50289dbc97cdd6fb6cad7e9"
+24538,
+"2c36ec02c852300eee031dc848b2424bb22e545c96ee828ff0362b0fe0066dbe"
 ],
 "app/js/auto.js": [
 42883,
@@ -1189,8 +1189,8 @@
 "4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-59132,
-"2af132d1b2d39634948262a126744c7ab6b45ca986e1ef888b2bd9f9813a3b2b"
+59138,
+"418d6d5a34c8326491b151aa34bee3e5b5868d4ab9db82f59a20930bfd188d9b"
 ],
 "app/js/bosque.js": [
 10704,
@@ -1220,13 +1220,17 @@
 25561,
 "73527e0092c2fbbd2a7542f015d866cf7eb7631d30a5de2f05f4b68f149552f2"
 ],
+"app/js/compartido.js": [
+20751,
+"49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
+],
 "app/js/creativo.js": [
-7898,
-"b274dd7e037e5e32e4b0ceb0b1130acbcdb4bee6179e10b4b32e49cb7a1f326a"
+7934,
+"5c5a8c8e0b41a45e30db98831847f3ca4b9bc5d4e144cf7a43717ba4cc99f870"
 ],
 "app/js/criaturas.js": [
-45818,
-"4ee186f2591c923be7e5841bb0320712bac5205800d027bd0aa86fa3bf255e9b"
+47113,
+"4bb4a5547c77f5b4be2a76b09679ef30e777668819502a075b8c9c979bb3d087"
 ],
 "app/js/desafios.js": [
 4465,
@@ -1281,8 +1285,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-98593,
-"2d0deae92d9b9b42403cddfe20fe7c938f4982e625765a3302bf416edefc941c"
+98611,
+"0d4eb204a90373c709807d231f08dbe80ca6bbdda04cb4c7a2e804e124d2ba3e"
 ],
 "app/js/locos.js": [
 11958,
@@ -1381,12 +1385,12 @@
 "877e8e2d79792dd8ce1829c7e59ac412c116a0cd64727821cb6e619e5f224fc9"
 ],
 "app/js/transito.js": [
-21463,
-"f5e681dfec831e73520fec7ca5eb2915007dfc9f9c53fdf2965fe2119a420279"
+22486,
+"597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-334,
-"af8be16d2a282c9877fe3099b78fda7914fd818e383e8ae3d72e78258d0832e6"
+353,
+"cc6b1874106a84f66ecf7d48a381c06732cf8a79025f8fa2d5efa780d60cd624"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1590,7 +1594,7 @@
 ],
 "app/package.json": [
 105,
-"07581608a9ce71b7d913a12680be15cecf03f6e9700397b141fc086cbfc79e84"
+"b2871641b56712e1347e0b9ed1c4131433b70e2644da579142d5dd2a1f113d31"
 ],
 "app/preload.js": [
 774,
