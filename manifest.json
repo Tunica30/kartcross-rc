@@ -1,8 +1,8 @@
 {
-"version": "1.16.0",
-"ref": "4b9689e3618b29866ee828266d88dca645489e96",
+"version": "1.17.0",
+"ref": "718019b3c2613c42f7a1b4681fbbfef982e4db04",
 "electron": "45.8.3",
-"notas": "Gemas y blindaje: las gemas de la mina ahora se ponen en las piezas del veh\u00edculo, las armas, las herramientas y la ropa, y le pod\u00e9s poner chapas de hierro, acero o titanio",
+"notas": "Entre amigos: pelea fuera de la ciudad, polic\u00eda en la ciudad, cambio de cosas, mesa de venta, y robo de ruedas y turbo con sus antirrobos",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-59224,
-"6197642e8fe670c00dafae555aaa0feafe28ed8bc6dfc39d5ad6ff0190749d1a"
+60412,
+"4ec5863ea506e7c9542624eaeeab60f8f8b3a0fd776d7fceed9b4e1db0d12b58"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1165,12 +1165,12 @@
 "0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-36188,
-"f4e3bd0b83ac9de7bca7bcb5b27669a765c69f1950ca4d2f642ae823353ee0ea"
+36214,
+"256bf17deec5a8047728577046b8d3411741ff8adb933c0bbc989192d4a01eae"
 ],
 "app/js/apie.js": [
-74005,
-"c04efdeca7e6512d864ca9c616aa84dc75c08746240a45db636aa825d5cf1ed3"
+74081,
+"5497eb47dbd8f7fe26f929c43875093a206040749b8748ea447e30fe541067c2"
 ],
 "app/js/armas.js": [
 24538,
@@ -1205,8 +1205,8 @@
 "45bebe2b2cdca83f956b122fa09865419bc84f8ff69688ea62594ec5e7a9f6d4"
 ],
 "app/js/casa.js": [
-45843,
-"5dcaba2ba96dde58073e914346df794cd6a4b060b0861c34457a346a1c1040d7"
+45862,
+"b3aff7873afa6c0d221f2ff830d2be83860f1bb8b2404fd4f55f926a083de652"
 ],
 "app/js/choques.js": [
 5391,
@@ -1225,8 +1225,8 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-8086,
-"c4c08f3c1f171c72c73faa5afd98280a7b31a1aaa84c54e7aa5d294e1a16e6ad"
+8110,
+"1d48187f09897dceca2c60cab914af4f9653498cb0023a0738bc1278f15f3a09"
 ],
 "app/js/criaturas.js": [
 47113,
@@ -1300,6 +1300,10 @@
 98611,
 "0d4eb204a90373c709807d231f08dbe80ca6bbdda04cb4c7a2e804e124d2ba3e"
 ],
+"app/js/jugadores.js": [
+45340,
+"66c6d1e20329afbd26b90623366f38691a959320960da3126a2ca47f2ab77e39"
+],
 "app/js/locos.js": [
 11958,
 "b3d006a63460f34bf5050d45d2b0f1e317f767eef3e4c99b0ccbdccc4aae5e63"
@@ -1321,8 +1325,8 @@
 "e663486d258f66278236096f2fb3e1255a5fd67df6f16ceebc009c7da0f502eb"
 ],
 "app/js/mochila.js": [
-17739,
-"2ab7d6e93104fc5d8747e86e9660a8b85739ab3fff5491d48ccc7bbcdb8d5874"
+17826,
+"83d190a70a9c5f482ba2dd42a2f6d81626f4a82e3809705bd3ea52dd8ac67a7f"
 ],
 "app/js/modos.js": [
 11846,
@@ -1401,8 +1405,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-342,
-"1985d6165b5a0553598540477f707c71ef1cac202c633327bd8ee919b81640e1"
+307,
+"2330bebd71858d27904e65215a265875d86a04d0dda770517602bdc61ab37cd1"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1606,7 +1610,7 @@
 ],
 "app/package.json": [
 105,
-"fac34a9effdfdf6e4588b44748e51af9406a1464376180c3e17a165633432226"
+"0629baf0309cd8324f23349e2ab10eae0abe04b511c9cd6c71a4223beaf8a010"
 ],
 "app/preload.js": [
 774,
