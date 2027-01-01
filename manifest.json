@@ -1,8 +1,8 @@
 {
-"version": "1.13.0",
-"ref": "9fbf87b9812426912b5afffa8a12a59ba76e80f4",
+"version": "1.14.0",
+"ref": "48d2c233fa57f0a8e8cca7790445fa379dbaa15e",
 "electron": "45.8.3",
-"notas": "Superautos de asfalto: la Saetta Rossa, el Kestrel 7 y un monoplaza, con tres carreras en la autopista. En tierra patinan y en arena se encajan",
+"notas": "Tu propia casa: compr\u00e1s un terreno y la constru\u00eds pieza por pieza, de madera o de ladrillo, con garage, cofres, cama y taller. Tus amigos la ven en el multijugador",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-57877,
-"033beec12361f856c756e217a61a2f556ab7b4e5553c81b21842028d46cc15f5"
+59076,
+"88a93d99557f6241744acae320cd5d20d1df643a0ee29760e11b1befcf407b3b"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1161,20 +1161,20 @@
 "9907e3cd4976e88e7b4d8aee1a035ffa7d3ebe84993d00b6b273f716c74b794c"
 ],
 "app/js/abuelo.js": [
-10683,
-"7042d04b53dd51ff95ca0d3d799bcefd5d52ad024c7a5a921847426a20357b44"
+11483,
+"0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-35385,
-"097b09c5334f3990f9441922a985508384998085d90cf92b915f9fdb037910ff"
+35616,
+"4d3a5e4380a52e48d8102be8095ffc59653d64ccca7d01d71be54de152acf5ef"
 ],
 "app/js/apie.js": [
-73528,
-"00ab7c57f8dea30eb71ab046966978753b3c7a8238648b58cadfce883b8c70a4"
+74005,
+"809c2c0141bacd924146f624a0f473b86a45e8d2f0abcec74b8574d2dc6c87a2"
 ],
 "app/js/armas.js": [
-24236,
-"6747d242a4a8f1289e5c5677be770b3fd8feaac9e165d2a93efd62119d4ee3ab"
+24301,
+"7b55fc4501674b80cee042f50cf2c5a92ae8406ff50289dbc97cdd6fb6cad7e9"
 ],
 "app/js/auto.js": [
 42883,
@@ -1201,8 +1201,12 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-66899,
-"5c0b3bab06464cb4f13655db09647871500e068dd06c7a6032b9b7838caaa9e9"
+68438,
+"45bebe2b2cdca83f956b122fa09865419bc84f8ff69688ea62594ec5e7a9f6d4"
+],
+"app/js/casa.js": [
+45610,
+"2a69add7759af94e2b7b8c237487f942f9a62bb882e0128165d66cd6420545df"
 ],
 "app/js/choques.js": [
 5391,
@@ -1217,8 +1221,8 @@
 "73527e0092c2fbbd2a7542f015d866cf7eb7631d30a5de2f05f4b68f149552f2"
 ],
 "app/js/creativo.js": [
-6917,
-"37a1e2f73c77f478c8b5eb6ddf5e787d33c38672e8db2f4423ea44d905f306c8"
+7898,
+"b274dd7e037e5e32e4b0ceb0b1130acbcdb4bee6179e10b4b32e49cb7a1f326a"
 ],
 "app/js/criaturas.js": [
 45818,
@@ -1297,12 +1301,12 @@
 "1a8d39f8acbe95bc67e00cbbdcd69257ec2a9d5dbd4bf370122d9917c5010d02"
 ],
 "app/js/mina.js": [
-22796,
-"b401631bda70beb014a7b5ba3b8b2d2c9dfd3027b7b4572401e3925ec2f24823"
+23034,
+"e663486d258f66278236096f2fb3e1255a5fd67df6f16ceebc009c7da0f502eb"
 ],
 "app/js/mochila.js": [
-16953,
-"7c15e40d30a3914bfcd5e77610e4c195f216b2c749772f99c822987b354874ef"
+17739,
+"2ab7d6e93104fc5d8747e86e9660a8b85739ab3fff5491d48ccc7bbcdb8d5874"
 ],
 "app/js/modos.js": [
 11846,
@@ -1345,8 +1349,8 @@
 "438d99447040970cb39587e6893f4fc412e06e7b532cc4dc18dcb45e767a8dbc"
 ],
 "app/js/recursos.js": [
-33235,
-"52e8df2b6e1e35683d9c8a9d0c89aa95ce996e4942cf385953dfbc622bad6892"
+33804,
+"38230483e48e797192bbcb7f1d6360328ad6f1fc443e2e8fbe975e3c35a58311"
 ],
 "app/js/rotos.js": [
 4702,
@@ -1381,8 +1385,8 @@
 "f5e681dfec831e73520fec7ca5eb2915007dfc9f9c53fdf2965fe2119a420279"
 ],
 "app/js/version.js": [
-312,
-"23fc57762d71383bfc823f2a22626422f907b3a00585e9bca857edabe65d6c69"
+334,
+"af8be16d2a282c9877fe3099b78fda7914fd818e383e8ae3d72e78258d0832e6"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1586,7 +1590,7 @@
 ],
 "app/package.json": [
 105,
-"3e368dc3c9fd06366ad59510236e6a1f4f304a0ce08d677674bf2f35f8cc5fdd"
+"07581608a9ce71b7d913a12680be15cecf03f6e9700397b141fc086cbfc79e84"
 ],
 "app/preload.js": [
 774,
