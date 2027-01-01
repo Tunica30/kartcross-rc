@@ -1,8 +1,8 @@
 {
-"version": "1.8.0",
-"ref": "608b7bba025c0979119d3d0cd2b2e3a7fb911505",
+"version": "1.9.0",
+"ref": "4e08eda4b2c297797a5859f221e898ecafb184a3",
 "electron": "45.8.3",
-"notas": "Modo Creativo con todo gratis para probar. Caminar es m\u00e1s fluido, la ruta va solo en el mapa, los minerales y las piezas est\u00e1n escondidos, y la arena y el barro se deforman de verdad",
+"notas": "La mina: t\u00faneles para entrar a pie o en veh\u00edculo, paredes que se pican, criaturas que te rodean, tres jefes con gemas, espadas, arcos, escudos, bombas y trampas, y la Tolvita para cargar mineral",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-50922,
-"3d3a3e3b0f2be35b71c7a625fe629bbd54994811e6e877eb49c1ea2bb3c94c58"
+52815,
+"93487494e7dfb72b89c0f05838850c9b3148c7af78c40a4ca4c12720741f2c59"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1165,8 +1165,12 @@
 "7042d04b53dd51ff95ca0d3d799bcefd5d52ad024c7a5a921847426a20357b44"
 ],
 "app/js/apie.js": [
-60334,
-"2f82bac15afdf91851bb1e6f1c421af5a8151e7158bc28a5d35dc32af27e725f"
+67072,
+"0621eed7919be7ae5c4b143fded20fc618e67ca502b10a57f3881e30e8553062"
+],
+"app/js/armas.js": [
+21817,
+"3afa24a0fcb4270229556180944fe4216951d7738bd8b832fdf897ae2075d909"
 ],
 "app/js/auto.js": [
 42883,
@@ -1177,8 +1181,8 @@
 "4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-58662,
-"3c2f2333c8cd27e9c77cee98071997d28d02800672b166e9752ab71495a869c7"
+58817,
+"c4638f789936fa4f9b5e4284b965a1b7cfa362872c63ff1b6699321fb035bbbb"
 ],
 "app/js/bosque.js": [
 10704,
@@ -1189,8 +1193,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-58896,
-"e9b2afa4101d6a2c3d253e810c4ec34c2b272292c424938e2e4517d155337b74"
+58961,
+"55099b6bf092723456cfad4a78d42ac38a66738ce0133b74590981ffddace7da"
 ],
 "app/js/choques.js": [
 5391,
@@ -1205,8 +1209,12 @@
 "c1fe01d28cd9473b1585393044eac785c724fa003ec1779347258c897ddf092f"
 ],
 "app/js/creativo.js": [
-5302,
-"9d74f474efc4d6ef991f03eb4276ceb4034dce2fb0c3a226760fd6a9d4efbac4"
+6917,
+"37a1e2f73c77f478c8b5eb6ddf5e787d33c38672e8db2f4423ea44d905f306c8"
+],
+"app/js/criaturas.js": [
+45818,
+"4ee186f2591c923be7e5841bb0320712bac5205800d027bd0aa86fa3bf255e9b"
 ],
 "app/js/desafios.js": [
 4465,
@@ -1217,8 +1225,8 @@
 "18f4b484bb63d573489cec1be96d2b9e1b88340372f7fb1d212a69a323c2222f"
 ],
 "app/js/economia.js": [
-4976,
-"60033a44c3a597fd67817b30527d4891aa7458b381f02a90f0d9df2929f1d959"
+5029,
+"0cded66c744d5648ff7d6cbfc7fa8bd51df3e68df760f7b031e0eea4457553a7"
 ],
 "app/js/editor.js": [
 11844,
@@ -1233,8 +1241,8 @@
 "c6017f840e847f58cabb224f69f004cbbc356575a39815099658b9d411261b4a"
 ],
 "app/js/exoticos.js": [
-20809,
-"ef793f208ee0c6a965adcdcaf04756bb1e94de629526382df688006fa2b711ba"
+21480,
+"329be3a9632640723bfbadcde017427dccefa13c1382ddfa4496e3de210ce29f"
 ],
 "app/js/garage.js": [
 11151,
@@ -1249,20 +1257,20 @@
 "4f24413c31db701e2d7053791abd4b9545e086517c695c1cdb178926f4357d2a"
 ],
 "app/js/gomas.js": [
-15646,
-"0517279ecf5f021d79f28945db4d7279eb354aa0085bcc1cb81a61711ef08141"
+15666,
+"04d602959fd7083ad0ff82cbb07c9d24d99d8513f6c7fad3fb60e83d41924616"
 ],
 "app/js/historia.js": [
-38822,
-"b21ad928f57a5472e022de675b2b7b79c1069a398a5881fc63cdabb52efc9b76"
+38832,
+"65d9cbab0e7650051404d683247f82446e475a5ae1890446ec7e80448ea7995c"
 ],
 "app/js/jolt.min.js": [
 4016607,
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-97728,
-"3fc249819d18ce7bdbf80e88f0d0d3ee614e8b19018eb61cb7907c333e24ad1b"
+98371,
+"06054879f6b4f0121058a4f2e9686be8fa51ab089e4849ea12fc6229e84a93c9"
 ],
 "app/js/locos.js": [
 11958,
@@ -1276,21 +1284,25 @@
 4541,
 "1a8d39f8acbe95bc67e00cbbdcd69257ec2a9d5dbd4bf370122d9917c5010d02"
 ],
+"app/js/mina.js": [
+22796,
+"b401631bda70beb014a7b5ba3b8b2d2c9dfd3027b7b4572401e3925ec2f24823"
+],
 "app/js/mochila.js": [
-16661,
-"3148bd0172c4a5d73f153f782e7df2e3762d44675df5d8af227c6591eba41846"
+16953,
+"7c15e40d30a3914bfcd5e77610e4c195f216b2c749772f99c822987b354874ef"
 ],
 "app/js/modos.js": [
 11846,
 "e0a7fdba07e8f665f6d458c5acc1302a3fd9ee0f98be2fb7aad4f1509939f637"
 ],
 "app/js/mundo.js": [
-49174,
-"33b12815a02ea3d8df935b1c70c99d709f4959b9b8c2ce43707f4e52d4333ef7"
+49300,
+"b0338f5773dd9c0d285eedfbc9ddea0e2aa9e6fc9f7dde5bf54da7d9e80401c0"
 ],
 "app/js/noche.js": [
-7496,
-"0b98967723b63f65ba956c2217f50dacf6ef75ae397eae52053bdd08b453e094"
+7807,
+"8d5765375a12e5a60bec9fbea2034323a71f81225d46ed612ab95c87233e5dd7"
 ],
 "app/js/objetos3d.js": [
 95427,
@@ -1313,12 +1325,12 @@
 "874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
 ],
 "app/js/recetas.js": [
-47632,
-"a31861612214e060237a21c3c7cb2bd3a9555634779d89bda3c75c47b798f665"
+54034,
+"8b46a11fbcd7f7ef4bbf1e1df129828aba4c4e4e60173eaa595c65e3d7030f4d"
 ],
 "app/js/recursos.js": [
-32407,
-"775d49665c4f2740656e4692f26f9f26b9dc56f059867fd21b9fd3f69ac1028f"
+32513,
+"15a7880e3b1bcbff7af4f49b0e578a4a09463874ad5eb1b6ae402ed18a3c86c0"
 ],
 "app/js/rotos.js": [
 4702,
@@ -1345,16 +1357,16 @@
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
 "app/js/tierra.js": [
-8600,
-"07918af9ef5e398a007c517846fe4ae6abd3502c1709196d020a6c5bba25f905"
+9212,
+"719f11a23067939df591738022eb32720a57c5968e12d627b419515a6efba7d9"
 ],
 "app/js/transito.js": [
 21055,
 "339ac6db905890d1d597311828246de00e1d4a23bdaa260a49562dca93631a47"
 ],
 "app/js/version.js": [
-352,
-"c314cd3b8ddfe179af94fbb29c0070a7307c27ceae769a23527e1f19a0783eba"
+364,
+"6918797cdf9bdc519169b5e321bba4ec787062639371cf84d7c278a348fcae2d"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1423,6 +1435,10 @@
 "app/modelos/cometa.glb": [
 2554172,
 "ec5c3163d51bab860ae8f9cad7cb04f0cc962af1dc41c48bba84fe94ee9a39bb"
+],
+"app/modelos/criaturas.glb": [
+8490524,
+"3ec4add981f7b14960933159e4efcee912d43bfa10a0259ec270ab0fe534fb15"
 ],
 "app/modelos/drift.glb": [
 2145764,
@@ -1496,6 +1512,10 @@
 302048,
 "b7b080df687e33866d3e65c5d36f1a2d10fd048bd3bc3006cf172f94f4bf08c9"
 ],
+"app/modelos/tolva.glb": [
+3044716,
+"cb7ec39f97b5aa115b8833b7cc8d1540f2c35c38317e13fcd1158bf88e82e4c2"
+],
 "app/modelos/toro.glb": [
 2548492,
 "0a2c3a8277819e85684684734e3aec4039a6eabc6847f415690325925a2ffe4c"
@@ -1526,7 +1546,7 @@
 ],
 "app/package.json": [
 104,
-"48684df43c7e236bb10dc8abcf20fed67270b27ab035437f25fded6322c7a935"
+"17c5aed733f65027350857ba7e9e62fe61ab76e28c6ed95b025a7b3abec17119"
 ],
 "app/preload.js": [
 490,
