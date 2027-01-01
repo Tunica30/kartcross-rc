@@ -1,8 +1,8 @@
 {
-"version": "1.21.1",
-"ref": "0e2d9b7d04f7d3be42ea917e019b63537505abb0",
+"version": "1.22.0",
+"ref": "286cdc765abae3274388d69d54f6eeb38500d4a3",
 "electron": "45.8.3",
-"notas": "La barra de construir ya no queda tapada por el mapa, la pausa abre arriba con Seguir a mano y la pantalla Teclado muestra todas las teclas",
+"notas": "La mina cambi\u00f3: los minerales est\u00e1n enterrados, hay yacimientos grandes para buscar, se puede cavar para abajo y hay que llevar luz. En el garage, los poderes se leen bien y el Taller propio se elige con botones",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -115,6 +115,10 @@
 "app/iconos/amort_l.webp": [
 15660,
 "46492f0f2a6b069af6e10b17659e4698fbe0513bb0bf870f91fca4f2a4b28ab8"
+],
+"app/iconos/antorcha.webp": [
+3712,
+"3f78e304a22e6791f400dbe3cf612f48561741792b35f5fb636cf007120fde3c"
 ],
 "app/iconos/arcilla.webp": [
 13256,
@@ -551,6 +555,10 @@
 "app/iconos/extractor.webp": [
 13782,
 "d022b20979993ef1a188de8c4146d7fd9b900ed076af1ee4c2387bceefd64dcd"
+],
+"app/iconos/farol_mina.webp": [
+3802,
+"72ee25ed98f91f90a21cfe221d4ee68edfb82fb7d701090ec7399f8e7fd6d073"
 ],
 "app/iconos/fibra.webp": [
 16704,
@@ -1149,8 +1157,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-65579,
-"5aac691a214cd23862785c2791ebdc11dc211f4362b0281fceef5527b9184e69"
+65880,
+"2ac0a8c9145c4b89e100d583980837b8523bc886a81e0a5a8ec0a7481a166b20"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1165,12 +1173,12 @@
 "0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-36214,
-"256bf17deec5a8047728577046b8d3411741ff8adb933c0bbc989192d4a01eae"
+36617,
+"1ad03df3f285a9e934ba017e8031b316447c7e1e3a746ec38402fa3c816d576d"
 ],
 "app/js/apie.js": [
-74161,
-"e32e261ee5580634e01d967c89531fd994666cdf18841166dc9f651d6ce054bc"
+74298,
+"c254b56e6daf2649839e8ed1364e1ba0695206e7ce9009518ce3bf2d5e51c606"
 ],
 "app/js/armas.js": [
 24889,
@@ -1189,8 +1197,8 @@
 "4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-60513,
-"f5ea41e963da13e3d6f2208f0166bc47cd3701643b575e0a2cc44197d1868014"
+61989,
+"e7451fe7e660320ec58989f1a6419181723b227da1cdedc0d80256af0828c965"
 ],
 "app/js/aviones.js": [
 62909,
@@ -1233,12 +1241,12 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-8880,
-"cf58573e3f374df737366c61d233915f7d04be2896a0b65912b8ac41d4f88269"
+9047,
+"ca8ebf3f6bf8c1aaee1abcd3d2389e0bad66a8605d3a1ec63720fadeb042fdeb"
 ],
 "app/js/criaturas.js": [
-47791,
-"370e47f69aae7170495c81730c7d967efe904ec1966bbc1cc4a7979ec95af9a7"
+47792,
+"062b3ffa9f81d119d5f9efa9d07713c3db46cd18ea55ebec8d9ea07de69a19cd"
 ],
 "app/js/desafios.js": [
 4465,
@@ -1333,12 +1341,12 @@
 "1a8d39f8acbe95bc67e00cbbdcd69257ec2a9d5dbd4bf370122d9917c5010d02"
 ],
 "app/js/mina.js": [
-23034,
-"e663486d258f66278236096f2fb3e1255a5fd67df6f16ceebc009c7da0f502eb"
+35056,
+"cb0071482e36cde22017eddb521f9edc3f5c47e319c7aac8a1fe7bc11e74e6ec"
 ],
 "app/js/mochila.js": [
-17826,
-"83d190a70a9c5f482ba2dd42a2f6d81626f4a82e3809705bd3ea52dd8ac67a7f"
+17882,
+"388054fb02e488fda4bb04029c8e0bebd3806e533d7a559fd82f6934b7d90639"
 ],
 "app/js/modos.js": [
 12053,
@@ -1353,8 +1361,8 @@
 "8d5765375a12e5a60bec9fbea2034323a71f81225d46ed612ab95c87233e5dd7"
 ],
 "app/js/objetos3d.js": [
-95427,
-"64935141ade1fe849e1e51cfd0b98c3ef95d493b958e013ab4c6b585e7632c51"
+95917,
+"fb3967bd0d8881a3e64d3d18649bfedd93da93c7c195d087a94c324bcfab09a4"
 ],
 "app/js/particulas.js": [
 12998,
@@ -1385,8 +1393,8 @@
 "d5f54f13d0ae4f3cdb09283f51e70a46a722d8a414eb2c96e00785c331344720"
 ],
 "app/js/recetas.js": [
-54071,
-"438d99447040970cb39587e6893f4fc412e06e7b532cc4dc18dcb45e767a8dbc"
+54524,
+"0366fc794d448927bc1d1e433750123ff0f57972815ecdeddab08bf00e65c857"
 ],
 "app/js/recursos.js": [
 34397,
@@ -1429,8 +1437,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-308,
-"2eeb1cda8bb60f8158ef6063f0c285767badb2474912032b8c72c4e153a909a3"
+382,
+"ee15dbe5f27a2c0875febead5c88daebea66dbdfb73c67fb20b951c73164fae6"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1650,7 +1658,7 @@
 ],
 "app/package.json": [
 105,
-"1e0041496cb287e7ca654de965353d8837c37fc298c0e5400575cdb5e9621034"
+"475614936e11f465fd2bc8cf4fb0a3f84a86b9dbefc9435125e1ce0736b22bfb"
 ],
 "app/preload.js": [
 774,
