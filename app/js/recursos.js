@@ -125,7 +125,7 @@ async function cargarRecursos(avance, tope = 4096) { // tope: lado máximo de la
   const ok = () => avance(++n / tot), traer = async u => { const r = await fetch(base + u); if (!r.ok && r.status) throw new Error(u); return r; };
   // terreno del mundo abierto ya calculado (datos/campo.bin) y su mapa; si faltan, se calculan en el momento
   const campo = async () => { try {
-    const r = await fetch(base + 'datos/campo.gz'); if (r.ok) { const b = await new Response(new Blob([await r.arrayBuffer()]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), [nx, mn, mx] = new Float32Array(b, 0, 4), n = nx * nx, A = new Uint16Array(b, 16, n), D = new Uint8Array(b, 16 + n * 2, n), alt = new Float32Array(n), rut = new Float32Array(n), k = (mx - mn) / 65535; for (let i = 0; i < n; i++) { alt[i] = mn + A[i] * k; rut[i] = D[i] > 250 ? 99 : D[i] / 10; } window.CAMPO_BIN = { nx, alt, rut, sup: new Uint8Array(b, 16 + n * 3, n * 4).slice() }; }
+    const r = await fetch(base + 'datos/campo.gz'); if (r.ok) { const b = await new Response(new Blob([await r.arrayBuffer()]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), [nx, mn, mx] = new Float32Array(b, 0, 4), n = nx * nx, A = new Uint16Array(b, 16, n), D = new Uint8Array(b, 16 + n * 2, n), k = (mx - mn) / 65535; window.CAMPO_BIN = { nx, A, D, mn, k, sup: new Uint8Array(b, 16 + n * 3, n * 4) }; } // se guarda como viene: abierto ocupaba el doble
     const q = await fetch(base + 'datos/mapa.jpg'); if (q.ok) R.mapa = await createImageBitmap(await q.blob());
   } catch (e) { console.warn('campo', e.message); } };
   await Promise.all([ campo(),

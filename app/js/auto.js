@@ -251,11 +251,19 @@ class Auto {
     } else { if (this.piso && this.vy > 3.2 && this.y - g >= .07) this.vy *= F.salta || 1.08; // la suspensión se estira y empuja en el labio de la rampa
       this.piso = this.y - g < 0.07 && this.vy - vs < 2.4; this.aire = this.piso ? 0 : this.aire + dt; }
 
+    // Suspensión rueda por rueda: cada una lee su pedazo de piso, y la carrocería, colgada de los resortes, llega después
+    const SU = this.sus ||= { o: [0, 0, 0, 0], y: 0, p: 0, r: 0, vy: 0, cab: this.cab, rol: this.rol, on: false }; if (this.humano || this.cercaT !== false) {
+      if (this.piso && !this.tumA) {
+        if (!(this.pasoN & 1)) { const tp = Math.tan(this.cab), tr = Math.tan(this.rol); for (let i = 0; i < 4; i++) { const f = i < 2 ? F.ejeDel : -F.ejeTra, l = i % 2 ? -F.medioAncho : F.medioAncho; SU.o[i] = clamp(AL(this.x + sn * f + cs * l, this.z + cs * f - sn * l) - (this.y - tp * f + tr * l), -.22, .22); }
+          const [a, b, c2, d] = SU.o; SU.y = (a + b + c2 + d) / 4; SU.p = -(a + b - c2 - d) / 2 / (F.ejeDel + F.ejeTra); SU.r = (a + c2 - b - d) / 4 / F.medioAncho; }
+        if (SU.on) { this.sp.vy -= clamp(this.vy - SU.vy, -.5, .5) * .32; this.sp.vp -= clamp(this.cab - SU.cab, -.03, .03) * .55; this.sp.vr -= clamp(this.rol - SU.rol, -.03, .03) * .55; } SU.on = true;
+      } else { SU.on = false; SU.y = SU.p = SU.r = 0; } SU.vy = this.vy; SU.cab = this.cab; SU.rol = this.rol; }
     const S = this.sp, res = (k, v, obj, rig, am) => { S[v] += ((obj - S[k]) * rig - S[v] * am) * dt; S[k] += S[v] * dt; };
     const af = clamp(this.acel, -40, 40), al = this.w * vf;
     const qF = 1 - .62 * (this.floja || 0), bF = 1 + 1.05 * (this.floja || 0), aF = 1 - .55 * (this.floja || 0);
-    res('y', 'vy', 0, 260 * F.dureza, 15 * Math.sqrt(F.dureza)); S.y = clamp(S.y, -0.2, 0.2);
-    res('p', 'vp', pegado ? -af * 0.0052 * F.balanceo * bF : 0, 170 * F.dureza * qF, 13 * Math.sqrt(F.dureza) * aF); res('r', 'vr', pegado ? al * 0.0048 * F.balanceo * bF : 0, 150 * F.dureza * qF, 11 * Math.sqrt(F.dureza) * aF);
+    res('y', 'vy', SU.y * .8, 260 * F.dureza, 15 * Math.sqrt(F.dureza)); S.y = clamp(S.y, -0.2, 0.2);
+    res('p', 'vp', pegado ? SU.p * .8 - af * 0.0052 * F.balanceo * bF : 0, 170 * F.dureza * qF, 13 * Math.sqrt(F.dureza) * aF); res('r', 'vr', pegado ? SU.r * .8 + al * 0.0048 * F.balanceo * bF : 0, 150 * F.dureza * qF, 11 * Math.sqrt(F.dureza) * aF);
+    S.p = clamp(S.p, -.24, .24); S.r = clamp(S.r, -.24, .24);
     res('a', 'va', -af * 0.012 - S.vy * 0.05, 130, 3.4); res('b', 'vb', al * 0.008, 130, 3.4);
     this.vel = vf; this.lado = vl;
     if (correr && Math.abs(vf) < 1.5 && c.gas > 0.5) this.trabado += dt; else this.trabado = 0;

@@ -46,16 +46,16 @@ class Zona {
     for (let a = a0 - 1; a <= a0 + 1; a++) for (let b = b0 - m; b <= b0 + m; b++) { if (a < 1 || b < 1 || a >= this.nu - 1 || b >= L - 1) continue; const k = a * L + b, q = Math.max(0, this.d[k] - .045) * f * .55; this.d[k] -= q; sacado += q; }
     const dest = []; for (let a = a0 - 1; a <= a0 + 1; a++) for (const s of [-1, 1]) for (const e of [1, 2]) { const b = b0 + s * (m + e); if (a > 0 && a < this.nu - 1 && b > 0 && b < L - 1 && this.inicial[a * L + b] > .01) dest.push(a * L + b); }
     for (const k of dest) this.d[k] += sacado * .93 / dest.length; // un poco vuela en las salpicaduras
-    this.activa = 4;
+    this.activa = 4; this.toco = 1;
   }
   paso(dt, lluvia) {
     const L = this.nl, N = this.nu, d = this.d; if (this.tipo === 'agua' && lluvia > .2) { for (let i = 0; i < 3; i++) this.v[(L + 1 + Math.random() * (this.n - 2 * L - 2)) | 0] -= .5 * lluvia; this.activa = 2; }
     if (this.activa <= 0) return false; this.activa -= dt;
-    if (this.tipo === 'barro') {
+    if (this.tipo === 'barro') { if ((this.ac = (this.ac || 0) + dt) < .045) return !!this.toco && !(this.toco = 0); dt = this.ac; this.ac = 0;
       const k = Math.min(.2, dt * 3.2), umbral = .085;
       for (let a = 1; a < N - 1; a++) for (let b = 1; b < L - 1; b++) { const i = a * L + b, h = this.F[i] + d[i]; for (const j of [i + 1, i + L]) { const g = h - this.F[j] - d[j], e = Math.abs(g) - umbral; if (e > 0) { const q = Math.min(e * k, (g > 0 ? d[i] : d[j]) * .25); if (g > 0) { d[i] -= q; d[j] += q; } else { d[i] += q; d[j] -= q; } } } if (d[i] < this.inicial[i]) d[i] += (this.inicial[i] - d[i]) * dt * .002; }
     } else {
-      const sub = 2, c = 62, h = dt / sub; for (let s = 0; s < sub; s++) {
+      const sub = dt > .02 ? 2 : 1, c = 62, h = dt / sub; for (let s = 0; s < sub; s++) {
         for (let a = 1; a < N - 1; a++) for (let b = 1; b < L - 1; b++) { const i = a * L + b; if (this.nivel - this.F[i] < .01) { this.v[i] = 0; continue; } this.v[i] += (d[i - 1] + d[i + 1] + d[i - L] + d[i + L] - 4 * d[i]) * c * h; this.v[i] *= 1 - 1.5 * h; }
         for (let i = 0; i < this.n; i++) d[i] = clamp(d[i] + this.v[i] * h, -.13, .16);
       }

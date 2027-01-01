@@ -68,8 +68,12 @@ function crearMundo(pista, ren, cal, noche) {
       color: agua ? 'if(vP<.004)discard;float ho=1.-exp(-vP*7.);vec3 fo=uTi*(.2+texture2D(tT,vW.xz*.115).r*.9)*.42;diffuseColor.rgb=mix(fo,diffuseColor.rgb*.55,ho);' : 'if(vP<.012)discard;vec4 rr=texture2D(tRuido,vW.xz*.11);float re=smoothstep(.45,.62,rr.r+rr.g*.25);diffuseColor.rgb*=(.55+rr.g*.7);diffuseColor.rgb=mix(uTi*.45,diffuseColor.rgb,smoothstep(.01,.10,vP));',
       rug: agua ? 'reflejo=smoothstep(0.,.04,vP);' : 'float lej=smoothstep(7.,40.,length(vViewPosition)),bri=mix(mix(.50,.16,max(re*.85,uMojado*.7)),.42,lej*.75);roughnessFactor=mix(.7,bri,smoothstep(.01,.08,vP));reflejo=(1.-roughnessFactor)*.62*smoothstep(.02,.08,vP);',
       normal: `{vec3 nw=inverseTransformDirection(normal,viewMatrix);if(nw.y<0.)nw=-nw;${agua ? 'vec2 e=(texture2D(tAg,vW.xz*.10+uT*.025).xy+texture2D(tAg,vW.zx*.27-uT*.04).xy-1.)*.13+gotear(vW.xz,uT)*uLluvia*.35;nw.xz*=1.5;' : 'vec2 e=(texture2D(tN,vW.xz*.23).xy*2.-1.)*.75+(texture2D(tN,vW.zx*.71).xy*2.-1.)*.35;e*=mix(1.,.3,lej);'}nw=normalize(nw+vec3(e.x,0.,e.y));normal=normalize((viewMatrix*vec4(nw,0.)).xyz);}` });
-    const ma = new THREE.Mesh(ge, m); ma.receiveShadow = true; ma.castShadow = !agua; ma.frustumCulled = false; esc.add(ma);
-    const act = () => { for (let i = 0; i < n; i++) { p[i * 3] = z.X[i]; p[i * 3 + 1] = z.superficie(i); p[i * 3 + 2] = z.Z[i]; pr[i] = agua ? z.nivel + z.d[i] - z.F[i] : z.d[i]; } ge.attributes.position.needsUpdate = ge.attributes.pr.needsUpdate = true; ge.computeVertexNormals(); }; act(); let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < n; i++) { x0 = Math.min(x0, z.X[i]); x1 = Math.max(x1, z.X[i]); z0 = Math.min(z0, z.Z[i]); z1 = Math.max(z1, z.Z[i]); } return { z, act, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, rr: Math.hypot(x1 - x0, z1 - z0) / 2 };
+    const ma = new THREE.Mesh(ge, m); ma.receiveShadow = true; ma.castShadow = !agua; esc.add(ma);
+    const act = () => { for (let i = 0; i < n; i++) { p[i * 3] = z.X[i]; p[i * 3 + 1] = z.superficie(i); p[i * 3 + 2] = z.Z[i]; pr[i] = agua ? z.nivel + z.d[i] - z.F[i] : z.d[i]; } ge.attributes.position.needsUpdate = ge.attributes.pr.needsUpdate = true; ge.computeVertexNormals(); }; act(); let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < n; i++) { x0 = Math.min(x0, z.X[i]); x1 = Math.max(x1, z.X[i]); z0 = Math.min(z0, z.Z[i]); z1 = Math.max(z1, z.Z[i]); }
+    let y0 = 1e9, y1 = -1e9; for (let i = 1; i < n * 3; i += 3) { y0 = Math.min(y0, p[i]); y1 = Math.max(y1, p[i]); } ge.boundingSphere = new THREE.Sphere(new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), Math.hypot(x1 - x0, y1 - y0 + 3, z1 - z0) / 2); // sin esto se dibujaban todos los barriales del mapa, hasta los que no se ven
+    // de lejos, una malla 16 veces más liviana y sin sombra propia
+    const fino = ge.index, K = 4; let ral = null, lejos = false; const ver = l => { const q = lejos ? l > 70 : l > 90; if (q === lejos) return; lejos = q; if (q && !ral) { const r = []; for (let a = 0; a < z.nu - 1; a += K) for (let b = 0; b < z.nl - 1; b += K) { const A = Math.min(a + K, z.nu - 1), B = Math.min(b + K, z.nl - 1), o = a * z.nl + b, e = A * z.nl + b, s = a * z.nl + B, t = A * z.nl + B; r.push(o, e, s, s, e, t); } ral = new THREE.BufferAttribute(new Uint32Array(r), 1); } ge.setIndex(q ? ral : fino); ma.castShadow = !agua && !q; };
+    return { z, act, ver, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, rr: Math.hypot(x1 - x0, z1 - z0) / 2 };
   });
 
   // ---------- Bordes: caño corrugado de drenaje, pintado en las curvas
@@ -171,6 +175,22 @@ function crearMundo(pista, ren, cal, noche) {
   };
   // Luz indirecta: se fotografía el patio en 360 grados y esa imagen ilumina todo (rebote del pasto, la tierra y el cielo)
   // La foto se saca de a una cara por cuadro: así recalcular la luz no produce tirones. ya: todo junto, al cargar
+  // Reflejos del auto: una foto de lo que lo rodea, que se rehace a medida que avanza, de a una cara por cuadro.
+  // Se usa solo en la pintura y los metales de los autos: si alumbrara todo el mundo, la luz pegaría saltos
+  let cuA = null, rtA = null, caA = -1, tA = 9; const ulA = new THREE.Vector3(1e6, 0, 0), brillan = new Set();
+  const cercano = (dt, foco) => {
+    tA += dt; for (const m of brillan) m.envMapIntensity = esc.environmentIntensity; if (!campo || cal < 2 || Mina.dentro || cara >= 0) return;
+    if (caA < 0) {
+      const d = Math.hypot(foco.x - ulA.x, foco.z - ulA.z); if (tA < 1.2 || d < 14 && tA < 20) return; tA = 0; ulA.copy(foco); caA = 0;
+      if (!cuA) { cuA = new THREE.CubeCamera(.3, 700, new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: false })); cuA.coordinateSystem = ren.coordinateSystem; cuA.updateCoordinateSystem(); }
+      cuA.position.set(foco.x, Math.max(foco.y, pista.altura(foco.x, foco.z)) + 1.5, foco.z); cuA.updateMatrixWorld(); return;
+    }
+    if (caA < 6) {
+      const oc = [...part.lista, huella, Pie.g, Avi.m?.g, ...(luces?.luces() || []), ...(esc.userData.autos || [])].filter(o => o?.visible), sa = ren.shadowMap.autoUpdate, ant = ren.getRenderTarget(), tm = ren.toneMapping; for (const o of oc) o.visible = false;
+      ren.shadowMap.autoUpdate = false; ren.toneMapping = THREE.NoToneMapping; ren.setRenderTarget(cuA.renderTarget, caA); ren.clear(); if (bosque) bosque.reflejo = true; ren.render(esc, cuA.children[caA]); if (bosque) bosque.reflejo = false; ren.setRenderTarget(ant); ren.toneMapping = tm; ren.shadowMap.autoUpdate = sa; for (const o of oc) o.visible = true; caA++; return;
+    }
+    caA = -1; rtA = pm.fromCubemap(cuA.renderTarget.texture, rtA); brillan.clear(); const com = new Set(Object.values(hechos)); for (const g of esc.userData.autos || []) g.traverse(o => { for (const m of [].concat(o.material || [])) if (m.isMeshStandardMaterial && !com.has(m) && (m.clearcoat > .5 || m.metalness > .2)) { m.envMap = rtA.texture; brillan.add(m); } });
+  };
   const pasoEnt = () => {
     if (!cubo) { const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: false }); cubo = new THREE.CubeCamera(.1, 900, rt); cubo.position.set(cam0.x, (ab ? pista.altura(cam0.x, cam0.z) + 1 : 0) + 1.6, cam0.z); cubo.coordinateSystem = ren.coordinateSystem; cubo.updateCoordinateSystem(); cubo.updateMatrixWorld(); }
     if (cara < 6) {
@@ -193,16 +213,16 @@ function crearMundo(pista, ren, cal, noche) {
       const ll = o.lluvia ? suave(.55, .95, est.gris) : 0; est.lluvia = lerp(est.lluvia, ll, 1 - Math.exp(-dt * .5)); est.mojado = clamp(est.mojado + (est.lluvia > .15 ? est.lluvia * dt / 22 : -dt / 70), 0, 1); SUELO.mojado = est.mojado; SUELO.agarre = (d.agarre || 1) - .19 * suave(.1, .8, est.mojado); aplicar();
       if (est.lluvia > .7 && Math.random() < dt / 16) { destello = 1; setTimeout(() => Sonido.trueno?.(), 400 + Math.random() * 1500); } destello = Math.max(0, destello - dt * 3.2); const fl = destello > 0 ? destello * (.5 + .5 * Math.sin(destello * 40)) : 0; u.uFlash.value = fl * 2.5; esc.environmentIntensity = 1.35 + est.gris * .5 + fl * 2;
       pista.vivo.paso(dt, est.mojado, est.lluvia); if (tVivo && pista.vivo.sucio) { pista.vivo.sucio = false; tVivo.needsUpdate = true; } luces?.paso(esc.userData.ref || [], esc.userData.yo, cam, nk()); if (ciclo) for (const a of esc.userData.ref || []) if (a.modelo.faro) a.modelo.faro.emissiveIntensity = lerp(1.6, 9, Dia.nk);
-      if (cara >= 0 && !Mina.dentro) pasoEnt(); cielo.paso(dt, est.viento); if ((dif > .12 && U.uT.value - ultE > 2.5)) { ultE = U.uT.value; this.gE = est.gris; this.mE = est.mojado; entorno(); } this.gE ??= est.gris; this.mE ??= est.mojado;
+      if (cara >= 0 && !Mina.dentro) pasoEnt(); cercano(dt, foco); cielo.paso(dt, est.viento); if ((dif > .12 && U.uT.value - ultE > 2.5)) { ultE = U.uT.value; this.gE = est.gris; this.mE = est.mojado; entorno(); } this.gE ??= est.gris; this.mE ??= est.mojado;
       { // el barro y el agua se redibujan solo cerca y de a uno por cuadro: todos juntos trababan el arranque
-        let m = null, mq = -1; for (const z of zonas) { if (z.z.paso(Math.min(dt, .033), est.lluvia)) z.pend = (z.pend || 0) + 1; if (!z.pend) continue; const l = Math.hypot(z.cx - foco.x, z.cz - foco.z) - z.rr, q = l > 110 ? 0 : z.pend + (l < 4 ? 99 : 0); if (q > mq && q > 0) { mq = q; m = z; } } if (m) { m.pend = 0; m.act(); } }
+        let m = null, mq = -1; for (const z of zonas) { if (campo) z.ver(Math.hypot(z.cx - cam.position.x, z.cz - cam.position.z) - z.rr); const l = Math.hypot(z.cx - foco.x, z.cz - foco.z) - z.rr; if (l > 130) continue; if (z.z.paso(Math.min(dt, .033), est.lluvia)) z.pend = (z.pend || 0) + 1; if (!z.pend) continue; const q = l > 110 ? 0 : z.pend + (l < 4 ? 99 : 0); if (q > mq && q > 0) { mq = q; m = z; } } if (m) { m.pend = 0; m.act(); } }
       vivas?.paso(esc.userData.ref || []);
       if (!Mina.dentro) surcos?.paso(dt, foco.x, foco.z, est.lluvia); part.paso(dt, foco, cam, altoPx); cH.value.set(d.huella).multiplyScalar(.3 * (1 - est.mojado * .5));
       const fw = new THREE.Vector3(); cam.getWorldDirection(fw); fw.y = 0; fw.normalize().multiplyScalar(LADO * .55); const e = LADO * 2 / tam * 4, lx = new THREE.Vector3(0, 1, 0).cross(S).normalize(), ly = S.clone().cross(lx), c = new THREE.Vector3(foco.x + fw.x, foco.y, foco.z + fw.z), a1 = Math.round(c.dot(lx) / e) * e, a2 = Math.round(c.dot(ly) / e) * e; c.copy(lx).multiplyScalar(a1).addScaledVector(ly, a2).addScaledVector(S, foco.dot(S)); sol.target.position.copy(c); sol.position.copy(c).addScaledVector(S, 150);
       if (campo) { bosque.foco.copy(foco); if (!Mina.dentro) campo.paso(cam, foco); const f2 = this.f2 ||= new THREE.Vector3(1e6, 0, 0); if (Math.hypot(foco.x - f2.x, foco.z - f2.z) > 34) { f2.copy(foco); sol2.target.position.copy(foco); sol2.position.copy(foco).addScaledVector(S, 210); sol2.target.updateMatrixWorld(); sol2.updateMatrixWorld(); sol2.shadow.needsUpdate = true; } }
       if (campo) Mina.ambiente(sol, relleno, esc, cielo.malla); cielo.malla.position.copy(cam.position); const rP = [20, 27, 36, 48][cal] * 60 / Math.max(20, cam.fov); for (const p of parc) { const q2 = Math.hypot(p.x - cam.position.x, p.z - cam.position.z) < rP; p.cerca[0].visible = p.cerca[1].visible = q2; p.lejos.visible = !q2; }
     },
-    borrar() { surcos?.borrar(); const listo = new Set(Object.values(hechos)); esc.traverse(o => { if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) if (!listo.has(m)) m.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); }); mapa?.dispose(); mask?.dispose(); campo?.mask.dispose(); rtE?.dispose(); cubo?.renderTarget.dispose(); pm.dispose(); sol.shadow.map?.dispose(); sol2.shadow.map?.dispose(); [cielo.a, cielo.b, cielo.c].forEach(r => r.dispose()); }
+    borrar() { surcos?.borrar(); const listo = new Set(Object.values(hechos)); esc.traverse(o => { if (o.isInstancedMesh) o.dispose(); for (const m of [].concat(o.material || [])) if (!listo.has(m)) m.dispose(); if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); }); mapa?.dispose(); mask?.dispose(); campo?.mask.dispose(); rtE?.dispose(); cubo?.renderTarget.dispose(); rtA?.dispose(); cuA?.renderTarget.dispose(); pm.dispose(); sol.shadow.map?.dispose(); sol2.shadow.map?.dispose(); [cielo.a, cielo.b, cielo.c].forEach(r => r.dispose()); }
   };
 }
 

@@ -4,7 +4,7 @@ const ECO = {"autos":{"tolva":{"nuevo":2000,"usado":0,"cap":0},"pulga":{"nuevo":
 const cicloH = () => Math.floor(hist.seg / (ECO.ciclo.minutosJugados * 60)), factorAuto = a => ECO.gastos.factorAuto[a.c] || 1;
 const Eco = {
   // cuánto del premio se paga: entero la primera vez, y cada repetición seguida paga menos
-  parte(d) { if (!hist.hechas[d.id]) return 1; const r = hist.rep?.[d.id]; return ECO.premios.repetir[Math.min(r && hist.seg - r.s < ECO.ciclo.minutosJugados * 60 ? r.n : 0, 2)]; },
+  parte(d, ya = hist.hechas[d.id]) { if (!ya) return 1; const r = hist.rep?.[d.id]; return ECO.premios.repetir[Math.min(r && hist.seg - r.s < ECO.ciclo.minutosJugados * 60 ? r.n : 0, 2)]; },
   anotar(d) { const R = hist.rep ||= {}, r = R[d.id]; R[d.id] = { n: r && hist.seg - r.s < ECO.ciclo.minutosJugados * 60 ? r.n + 1 : 1, s: Math.round(hist.seg) }; },
   inscripcion(d) { const I = ECO.premios.inscripcion; return d.t === 'carrera' && d.f >= I.desdeFama ? Math.round(d.$ * this.parte(d) * I.parteDelPremioQueSeJuega / 5) * 5 : 0; },
   capPieza: n => ECO.piezas.capituloMinimo[n], capAuto: c => ECO.autos[c]?.cap ?? 0,
