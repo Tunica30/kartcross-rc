@@ -1,8 +1,8 @@
 {
-"version": "1.20.1",
-"ref": "ef50245b3ab3fa1dade5ac94cc1f4c449aa51396",
+"version": "1.21.0",
+"ref": "e197965a0d6d2f20f5a24c22be50cd18b54e1876",
 "electron": "45.8.3",
-"notas": "Arreglada la pantalla negra al subir a los aviones, menos trabajo para la compu, suspensi\u00f3n por rueda, reflejos del lugar y desenfoque de los otros autos",
+"notas": "Carreras de aviones con amigos, viajar de acompa\u00f1ante, piezas que se arrancan del veh\u00edculo propio, pista de prueba y elevador en tu terreno",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-64989,
-"bffc9daec79fca4220165939d86b2bbfb21cff0afbaba706c551fc3337a6323f"
+65063,
+"55d9508532a779dfd49693cb41e95fd3d9b4b8bdb2d662b17ff225791fdb527b"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1169,8 +1169,8 @@
 "256bf17deec5a8047728577046b8d3411741ff8adb933c0bbc989192d4a01eae"
 ],
 "app/js/apie.js": [
-74129,
-"5f50435e2df850e418e57c3574497064ca331ae8703de2e2426da709584ce2bc"
+74161,
+"e32e261ee5580634e01d967c89531fd994666cdf18841166dc9f651d6ce054bc"
 ],
 "app/js/armas.js": [
 24889,
@@ -1205,12 +1205,12 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-72956,
-"6b67aa58a0abef6f5ed36a0ebc91a11d2a5e19ae66b57e9fb5272e8de5e6e5e6"
+73017,
+"8852bb409fac7da5046d77b37c51d6829e6f451e933d81bfa0651f04a1bfe49b"
 ],
 "app/js/casa.js": [
-45862,
-"b3aff7873afa6c0d221f2ff830d2be83860f1bb8b2404fd4f55f926a083de652"
+45825,
+"a7fb748d6c1cc2254cb9bb66c102fa20d1a43f976ac38b47f9c9f110d8f993ed"
 ],
 "app/js/castillo.js": [
 45234,
@@ -1233,8 +1233,8 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-8497,
-"71e4211ce8dc2ee521315eded7050e09a5d6da2109f4122fe60651fcb1ba3957"
+8880,
+"cf58573e3f374df737366c61d233915f7d04be2896a0b65912b8ac41d4f88269"
 ],
 "app/js/criaturas.js": [
 47791,
@@ -1249,12 +1249,12 @@
 "18f4b484bb63d573489cec1be96d2b9e1b88340372f7fb1d212a69a323c2222f"
 ],
 "app/js/disenar.js": [
-26329,
-"e27c4d9c262173f495a686f4ed34caaec7f08d3e18c576733651965fbba51ec4"
+26345,
+"67683545660bb44f9abf56668ae0cb03bb85ac828ebd5738b30b1c550dafae21"
 ],
 "app/js/diseno.js": [
-26566,
-"2b6525fc9a35865d7d14f833493e4b6680a2ae9c3786cf415218e704790dfa0e"
+27978,
+"63b3fb389d74c52376e54db35e2256490d5de0afabf5efc8c3e168038a410788"
 ],
 "app/js/economia.js": [
 5309,
@@ -1285,8 +1285,8 @@
 "6dd216522e6b63c1e4e6022889f949c96e4fcbfefff41e35eae25d378d600641"
 ],
 "app/js/gente.js": [
-6534,
-"956af73fb2b7b44a9fa3d29605508bc13e0ee7160081acc36d3b63e02e4f508b"
+7973,
+"09cb24a8cdc54117550ae311a6fc8aeecb7fef218bb52d36ebd07bdd058289a9"
 ],
 "app/js/golpes.js": [
 11328,
@@ -1305,12 +1305,16 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-98667,
-"825f56264efe2f6e75f52cfdd630fa51653958f340706e76578c5ff559390cee"
+98714,
+"645371b34a11f77be820fec19fa280278197984fdba786f653ca8f7596ce0193"
 ],
 "app/js/jugadores.js": [
-45340,
-"66c6d1e20329afbd26b90623366f38691a959320960da3126a2ca47f2ab77e39"
+45644,
+"27f3924ea529c194662b6612c7671c05b8f1b477d618667862fecaaa753d489c"
+],
+"app/js/juntos.js": [
+15236,
+"2f40a83143ec91831f51fa34ddd2226a05e3d6402bcb6101e152cb822ec27d32"
 ],
 "app/js/locos.js": [
 11958,
@@ -1337,8 +1341,8 @@
 "83d190a70a9c5f482ba2dd42a2f6d81626f4a82e3809705bd3ea52dd8ac67a7f"
 ],
 "app/js/modos.js": [
-11846,
-"e0a7fdba07e8f665f6d458c5acc1302a3fd9ee0f98be2fb7aad4f1509939f637"
+12053,
+"db2a8088e671b5d2be172adc4db550c73519f9e169dbab304c09f99db240aa4e"
 ],
 "app/js/mundo.js": [
 52582,
@@ -1397,8 +1401,8 @@
 "5bc4315f28e6a42cb9d225d9ef84e5908bfd07eba518bd21d4018d63171bfce3"
 ],
 "app/js/sueltos.js": [
-13992,
-"d8e7577ef6b0848cc6b68862916f21ab543cfbfacca91206f21f9445d4a33524"
+14253,
+"f1425ddcbe7416f79a7864f2d2a96933c59a8d52e43d41c66a20514c23f1a521"
 ],
 "app/js/surcos.js": [
 6881,
@@ -1407,6 +1411,10 @@
 "app/js/tablero.js": [
 15809,
 "f2f467a566e38b993b5db99954b44dc15d97e6786e7b64e0911dbc855e727930"
+],
+"app/js/terreno.js": [
+17257,
+"e626ff6380c747514900177177a83ebe60c695c1dbf03090302cfd139050b707"
 ],
 "app/js/three.min.js": [
 745078,
@@ -1421,8 +1429,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-323,
-"389d926b569ff41b1d21d828e02cce9546c91dd0ad8c7cbec68c2d2d72c176ab"
+310,
+"023dd6e8b5d573817d0dd3f49f9e85d69090780b77f048505dc95f5366a7d3b3"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1642,7 +1650,7 @@
 ],
 "app/package.json": [
 105,
-"4153f3a420e53f6ea5e342fd1e37853d579281b642ed1b442c13a76ba85a3fa3"
+"1216436573b927de7d38dc32b145c28a1221f97029b9d85be85d7268e8688bcd"
 ],
 "app/preload.js": [
 774,
