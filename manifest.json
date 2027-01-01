@@ -1,20 +1,20 @@
 {
-"version": "1.9.0",
-"ref": "4e08eda4b2c297797a5859f221e898ecafb184a3",
+"version": "1.10.0",
+"ref": "7a3f609102416a33159ac9f9bec33d6c53a7899b",
 "electron": "45.8.3",
-"notas": "La mina: t\u00faneles para entrar a pie o en veh\u00edculo, paredes que se pican, criaturas que te rodean, tres jefes con gemas, espadas, arcos, escudos, bombas y trampas, y la Tolvita para cargar mineral",
+"notas": "El mapa es una vez y media m\u00e1s grande: autopista de cuatro carriles, dos pueblos con negocios, un lago con isla, cumbres nevadas y una meseta. Lo que conoc\u00edas sigue en su lugar",
 "archivos": {
 "app/actualizar.js": [
 4664,
 "1b7f42b0f80cf76cdbb0361f2b30e7ecb16ceb33401d8322dc19d24e35f9422f"
 ],
 "app/datos/campo.gz": [
-14935230,
-"2d8b6e39ff41a631b41802ca4a452bee0d9924eab09526154128fcc3c57ab8b4"
+31241831,
+"f19b1398ebfe39432eae6a4c8e45b882afaa06f35ecea5ab701a28c9d16eec6e"
 ],
 "app/datos/mapa.jpg": [
-710796,
-"17834e40f57d3af6ac9b38aa1bbd2ef2bfbfef619d1fa76a7d7411bb61d083cd"
+1204039,
+"443286899ce4d89a4d9e7aefc55c06b83abef1ced1740cba26fb3fd2216569c3"
 ],
 "app/efectos/Texture/Particle_Hard.png": [
 5737,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-52815,
-"93487494e7dfb72b89c0f05838850c9b3148c7af78c40a4ca4c12720741f2c59"
+52854,
+"1cb94a7b5c0147d774adc43e3b1ed7842067ad0e628e985c5a651c01de1dba11"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1176,13 +1176,17 @@
 42883,
 "b99fdfcca87f084a75fdae1badeb67d0909228d9d6dfdacdafb3c0b690785135"
 ],
+"app/js/autopista.js": [
+15375,
+"9d66c7b0233beec1b9c221126c3b5e2f343c267b5777769cb6f443788a910046"
+],
 "app/js/auxilio.js": [
 12207,
 "4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-58817,
-"c4638f789936fa4f9b5e4284b965a1b7cfa362872c63ff1b6699321fb035bbbb"
+58881,
+"1275a90ac72b2029141f234b54eb64cd0d88eb7d32706ccdc635324f1335b6c0"
 ],
 "app/js/bosque.js": [
 10704,
@@ -1193,8 +1197,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-58961,
-"55099b6bf092723456cfad4a78d42ac38a66738ce0133b74590981ffddace7da"
+60904,
+"5ace594dc283e8fe34f4d2d4d0e816d17f5c131ba08c22cecd4d7f10265f0eae"
 ],
 "app/js/choques.js": [
 5391,
@@ -1205,8 +1209,8 @@
 "f9d4d2a58ccde76da9634b06a76e7e77dc8d4450e33d8cd7f44112996ab36d44"
 ],
 "app/js/ciudad.js": [
-25536,
-"c1fe01d28cd9473b1585393044eac785c724fa003ec1779347258c897ddf092f"
+25561,
+"73527e0092c2fbbd2a7542f015d866cf7eb7631d30a5de2f05f4b68f149552f2"
 ],
 "app/js/creativo.js": [
 6917,
@@ -1261,8 +1265,8 @@
 "04d602959fd7083ad0ff82cbb07c9d24d99d8513f6c7fad3fb60e83d41924616"
 ],
 "app/js/historia.js": [
-38832,
-"65d9cbab0e7650051404d683247f82446e475a5ae1890446ec7e80448ea7995c"
+38845,
+"473e4a89587ce133b330eb9d411fed67e5c6759a392b28d62021614c388f6d87"
 ],
 "app/js/jolt.min.js": [
 4016607,
@@ -1341,8 +1345,8 @@
 "00bd4ea6c605b2b71c5c80af139f69a680a448f216a9831312a009b46d2c036d"
 ],
 "app/js/sueltos.js": [
-13973,
-"bdb0a3ae65658108d19a428a6bcde9daae5998cc30d4151a49947b4b988a9e69"
+13992,
+"d8e7577ef6b0848cc6b68862916f21ab543cfbfacca91206f21f9445d4a33524"
 ],
 "app/js/surcos.js": [
 6881,
@@ -1357,16 +1361,16 @@
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
 "app/js/tierra.js": [
-9212,
-"719f11a23067939df591738022eb32720a57c5968e12d627b419515a6efba7d9"
+9805,
+"22b7f55e95b5085c8714f09e41ec6ff600dacbe88aba3c07e2c46462b533c983"
 ],
 "app/js/transito.js": [
-21055,
-"339ac6db905890d1d597311828246de00e1d4a23bdaa260a49562dca93631a47"
+21463,
+"f5e681dfec831e73520fec7ca5eb2915007dfc9f9c53fdf2965fe2119a420279"
 ],
 "app/js/version.js": [
-364,
-"6918797cdf9bdc519169b5e321bba4ec787062639371cf84d7c278a348fcae2d"
+347,
+"e1b0907cb2244228b91e47a31504f87973ddec13a43b4612e1c2400a38e47dc3"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1545,8 +1549,8 @@
 "7676656031846436ed6d52af073e68ef36a037d9c97115d93088a73f683dd9ed"
 ],
 "app/package.json": [
-104,
-"17c5aed733f65027350857ba7e9e62fe61ab76e28c6ed95b025a7b3abec17119"
+105,
+"8d70e0a4de7a8a91fb91d0e2b0cf53e8bb4836d47fc3f511c34fbcfef4489a38"
 ],
 "app/preload.js": [
 490,
