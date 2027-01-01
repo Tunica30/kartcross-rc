@@ -1,8 +1,8 @@
 {
-"version": "1.11.1",
-"ref": "d531aa4e5d960d9d097b3bbb63082f300138f56e",
+"version": "1.11.2",
+"ref": "5adc9d0731a9dbe7b34cf626dffe84f34bc606c2",
 "electron": "45.8.3",
-"notas": "M\u00e1quinas m\u00e1s realistas: manej\u00e1s a mano el brazo y el balde de la excavadora, la pala deja el piso parejo, y la arena, el barro, la nieve y la piedra pesan y se desmoronan distinto",
+"notas": "Pelea arreglada: la espada y el cuchillo cortan de lado a lado, apunt\u00e1s con el mouse con cualquier arma y aparece una ayuda con los botones",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-53403,
-"066b8a2cb090bea1a334a80fc29ca86f7a7a402a6a54691902600eb3deb9036d"
+53776,
+"492985fbbb59534688cc6d089a9a5cbc3d7d578392e6accbacd864f396c0ff73"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1165,12 +1165,12 @@
 "7042d04b53dd51ff95ca0d3d799bcefd5d52ad024c7a5a921847426a20357b44"
 ],
 "app/js/apie.js": [
-72936,
-"3e69637c997a7625f4c5f2aef894a4d9efa6acfa82c672b909bd5111bab38cd9"
+73528,
+"00ab7c57f8dea30eb71ab046966978753b3c7a8238648b58cadfce883b8c70a4"
 ],
 "app/js/armas.js": [
-21817,
-"3afa24a0fcb4270229556180944fe4216951d7738bd8b832fdf897ae2075d909"
+24236,
+"6747d242a4a8f1289e5c5677be770b3fd8feaac9e165d2a93efd62119d4ee3ab"
 ],
 "app/js/auto.js": [
 42883,
@@ -1373,8 +1373,8 @@
 "f5e681dfec831e73520fec7ca5eb2915007dfc9f9c53fdf2965fe2119a420279"
 ],
 "app/js/version.js": [
-351,
-"69dd38fd6d7d1dfc656d6fe7a94367449db21d38e75747e0a5288300d6bae6a8"
+309,
+"58d20af3fdc6de580920f98b2184e7e245d71ea9ea78c9379975abf3e2066a81"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1566,7 +1566,7 @@
 ],
 "app/package.json": [
 105,
-"92bf76547c5e0d191d0bd7eb197d94b2ff68a032c2d405302dd63d2f2c4c1914"
+"f03c8250dc668d6ea7e72c533c6d3120d2c3e66b802248171dade884abf32b1f"
 ],
 "app/preload.js": [
 490,
