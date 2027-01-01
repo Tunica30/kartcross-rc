@@ -36,8 +36,8 @@ const Dis = (() => {
     for (const e of E) { e.w = zDe(d, e.z); const r = e.R.r + .05; let h = 1.2; for (const k in d.p) { const [x, y, z] = deK(k), t = tam(d.p[k][0]), a = zDe(d, z) - S / 2, b = a + t[2] * S, y1 = y0 + y * S; if (b < e.w - r || a > e.w + r || y1 > e.R.r * 2 + .05) continue; h = Math.max(h, Math.abs(x - AN / 2), Math.abs(x + t[0] - AN / 2)); } e.x = h * S + e.R.w / 2 + (e.d ? .09 : .04); }
     return { E, y0 };
   }
-  function malla(d, zc) {
-    const T = new Tela(), O = ocupa(d), { E, y0 } = medir(d), L = LARGO[d.b] * S, mods = [], B = .018, lleno = (x, y, z, v) => { const k = O.get(clave(x, y, z)); return k && (PARTES[d.p[k][0]].lleno || 0) >= 1 && (PARTES[d.p[k][0]].lleno === 1 || v) ? 1 : 0; };
+  function malla(d, zc, { E, y0 } = medir(d), solo) {
+    const T = new Tela(), O = ocupa(d), L = LARGO[d.b] * S, mods = [], B = .018, lleno = (x, y, z, v) => { const k = O.get(clave(x, y, z)); return k && (PARTES[d.p[k][0]].lleno || 0) >= 1 && (PARTES[d.p[k][0]].lleno === 1 || v) ? 1 : 0; };
     const z0 = -L / 2 - zc, pos = (x, y, z) => [(x - AN / 2) * S, y0 + y * S, z0 + z * S], tubos = new Set(), vt = {};
     for (const k in d.p) {
       const [x, y, z] = deK(k), [t, r, c] = d.p[k], m = COLOR[c]?.[0] || 'pintura', g = r & 3, inv = r & 4, P = q => { let [a, b, e] = q; for (let i = 0; i < g; i++) [a, e] = [e, 1 - a]; if (inv) b = 1 - b; return pos(x + a, y + b, z + e); }, V = n => { let [a, b, e] = n; for (let i = 0; i < g; i++) [a, e] = [e, -a]; return [a, inv ? -b : b, e]; }, tapa = n => { const q = V(n); return lleno(x + Math.round(q[0]), y + Math.round(q[1]), z + Math.round(q[2]), 0); };
@@ -62,6 +62,7 @@ const Dis = (() => {
     for (const q in vt) if (vt[q].length !== 2) tubos.add(q + ':' + vt[q][0]); // entre dos caños seguidos no va travesaño
     for (const q of tubos) { const [i, p, m] = q.split(':'), a = p.split(',').map(Number), b = a.slice(); b[i]++; T.tubo(m, pos(...a), pos(...b), .026, 8); }
     { const N = new Set(); for (const q of tubos) { const [i, p, m] = q.split(':'), a = p.split(',').map(Number), b = a.slice(); b[i]++; N.add(a + ':' + m); N.add(b + ':' + m); } for (const q of N) { const [p, m] = q.split(':'), g = new THREE.SphereGeometry(.033, 8, 6).toNonIndexed(), v = pos(...p.split(',').map(Number)); g.translate(...v); const A = g.attributes, o = T.g[m] ||= { p: [], n: [], u: [] }; for (let i = 0; i < A.position.count; i++) { o.p.push(A.position.getX(i), A.position.getY(i), A.position.getZ(i)); o.n.push(A.normal.getX(i), A.normal.getY(i), A.normal.getZ(i)); o.u.push(0, 0); } } }
+    if (solo) return [...T.lista(), ...mods];
     // bastidor, ejes y amortiguadores
     const zA = z0 + .05, zB = z0 + L - .05; for (const s of [-1, 1]) T.caja('acero', [s * .34 - .035, y0 - .085, zA], [s * .34 + .035, y0 - .004, zB]); for (let i = 0; i <= d.b + 2; i++) { const q = lerp(zA + .03, zB - .03, i / (d.b + 2)); T.caja('acero', [-.34, y0 - .07, q - .025], [.34, y0 - .02, q + .025]); }
     for (const e of E) { const z = e.w - zc, r = e.R.r, x = e.x - e.R.w * .32; T.tubo(e.m ? 'hierroM' : 'acero', [-x, r, z], [x, r, z], e.m ? .038 : .028, 10); if (e.m) T.tubo('hierroM', [0, r, z - .1], [0, r, z + .1], .1, 14); for (const s of [-1, 1]) { const a = [s * .34, y0 - .05, z + .16], b = [s * .34, y0 - .05, z - .16], c = [s * x, r - .05, z]; T.tubo('aluminio', a, c, .016, 6); T.tubo('aluminio', b, c, .016, 6); const t = [s * Math.min(.36, x - .1), y0 + .16, z + .11], q = [s * (x - .05), r + .01, z + .11]; T.tubo('resorte', lerp3(q, t, .28), lerp3(q, t, .82), .035, 8); T.tubo('cromo', q, t, .015, 6); } }
@@ -92,18 +93,28 @@ const Dis = (() => {
   // un diseño que llega de afuera (de un amigo o de una partida vieja) se revisa antes de usarlo
   function sano(d) { if (!d || typeof d !== 'object') return null; const b = [1, 2, 3].includes(d.b) ? d.b : 1, r = { n: String(d.n || '').replace(/[<>&"]/g, '').slice(0, 24), b, p: {}, e: [] }, L = LARGO[b], O = new Set(); let n = 0; for (const k of Object.keys(d.p || {}).slice(0, 700)) { const m = /^(\d),(\d),(\d{1,2})$/.exec(k), v = d.p[k]; if (!m || !Array.isArray(v) || !Object.hasOwn(PARTES, v[0])) continue; const x = +m[1], y = +m[2], z = +m[3], t = tam(v[0]); if (x + t[0] > AN || y + t[1] > AL || z + t[2] > L) continue; const C = []; for (let a = 0; a < t[0]; a++) for (let q = 0; q < t[1]; q++) for (let c = 0; c < t[2]; c++) C.push(clave(x + a, y + q, z + c)); if (C.some(c => O.has(c)) || t[0] > 1 && ++n > 6) continue; C.forEach(c => O.add(c)); r.p[k] = [v[0], v[1] & 7, clamp(v[2] | 0, 0, COLOR.length - 1)]; } for (const e of (Array.isArray(d.e) ? d.e : []).slice(0, EJES[b])) r.e.push({ z: clamp(Math.round((+e?.z || 0) * 2) / 2, 0, L - 1), d: e?.d ? 1 : 0, m: e?.m ? 1 : 0, r: RUEDAS[e?.r] ? e.r : 'me', a: AMORT[e?.a] ? e.a : 'n' }); return r; }
 
+  // lo que se puede arrancar en un choque: trompa, cola, techo y laterales. La butaca, el motor y los lastres quedan siempre
+  function trozos(d) {
+    const K = Object.keys(d.p).map(k => ({ k, q: deK(k), t: d.p[k][0], s: tam(d.p[k][0]) })), fijo = t => /^(but|mot|las|lap)$/.test(t); let q = d; const L = {}; if (!K.length) return [L, q];
+    const a = Math.min(...K.map(c => c.q[2])), b = Math.max(...K.map(c => c.q[2] + c.s[2] - 1)), h = Math.max(...K.map(c => c.q[1] + c.s[1] - 1)), F = { techoD: c => h > 2 && c.q[1] >= h - 1, trompa: c => c.q[2] >= b - 1, culata: c => c.q[2] <= a + 1, ladoI: c => c.q[0] === AN - 1, ladoD: c => c.q[0] === 0 };
+    for (const n in F) {
+      const S0 = new Set(K.filter(c => q.p[c.k] && !fijo(c.t) && F[n](c)).map(c => c.k)); if (!S0.size) continue; const sin = S => ({ ...d, p: Object.fromEntries(Object.entries(q.p).filter(([k]) => !S.has(k))) }), antes = new Set(sueltas(q)); let r = sin(S0); for (const k of sueltas(r)) if (!antes.has(k)) S0.add(k); if ([...S0].some(k => fijo(d.p[k][0]))) continue;
+      r = sin(S0); if (S0.size < 2 && n !== 'trompa' && n !== 'culata') continue; L[n] = { ...d, p: Object.fromEntries([...S0].map(k => [k, d.p[k]])) }; q = r;
+    }
+    return [L, q];
+  }
   // ---------- pasa un diseño a clase de vehículo, con sus modelos
   const REG = new Map();
   function registrar(id, d) {
     const v = REG.get(id); if (v && v.d === d) return v.cl; const C = calcular(d), pre = id + '_', E = C.E, del = E[0], tra = E[E.length - 1]; if (!E.length) return null;
     for (const k of Object.keys(R.mod)) if (k.startsWith(pre)) { R.mod[k].forEach(q => q.geo.dispose()); delete R.mod[k]; }
-    R.mod[pre + 'chasis'] = malla(d, C.zc); const ru = (n, e) => { const k = e.R.r / e.R.R; R.mod[pre + n] = R.mod[e.R.mod].map(({ geo, m }) => ({ m, geo: geo.clone().scale(k, k, k) })); }; ru('ruedaD', del); ru('ruedaT', tra); const ex = E.slice(1, -1); ex.forEach((e, i) => ru('ruedaX' + i, e));
+    { const M = medir(d), [L, q] = trozos(d); R.mod[pre + 'chasis'] = malla(q, C.zc, M); for (const n in L) R.mod[pre + 'p_' + n] = malla(L[n], C.zc, M, true); } const ru = (n, e) => { const k = e.R.r / e.R.R; R.mod[pre + n] = R.mod[e.R.mod].map(({ geo, m }) => ({ m, geo: geo.clone().scale(k, k, k) })); }; ru('ruedaD', del); ru('ruedaT', tra); const ex = E.slice(1, -1); ex.forEach((e, i) => ru('ruedaX' + i, e));
     const q = e => [[e.x, e.R.r, e.w - C.zc, e.R.r, e.R.w], [-e.x, e.R.r, e.w - C.zc, e.R.r, e.R.w]], bu = C.bu, pi = bu && [xDe(bu.x + .5), C.y0 + bu.y * S - .40, zDe(d, bu.z + 1.5) - C.zc - .1]; if (pi) R.mod[pre + 'chasis'].push(...R.mod.chasis.filter(q => PILOTO.test(q.m)).map(({ geo, m }) => ({ m, geo: mueve(geo, 1, ...pi) })));
     const hl = Math.max(C.z1, -C.z0, del.w - C.zc + del.R.r, C.zc - tra.w + tra.R.r), hw = Math.max(C.hw, ...E.map(e => e.x + e.R.w / 2)), fa = Object.entries(d.p).filter(([, v]) => v[0] === 'far').map(([k]) => deK(k))[0]; let al = C.y0 + .5; for (const k in d.p) { const [x, y, z] = deK(k), t = tam(d.p[k][0]); if (d.p[k][0] !== 'but' && !/^(can|vid|vic)$/.test(d.p[k][0]) && x + t[0] > 1 && x < 5 && zDe(d, z) - C.zc > (pi ? pi[2] + .1 : 0)) al = Math.max(al, C.y0 + (y + t[1]) * S); }
     const cl = { id, nombre: d.n || 'Mi vehículo', detalle: 'Diseñado por vos', pre, dis: d, motor: ['kart', 'kart', 'rally', 'monster'][C.n.mot || 0] || 'monster', ruedas: [...q(del), ...q(tra)], extra: ex.map((e, i) => ({ q: q(e), mod: 'ruedaX' + i, d: e.d ? Math.sign(e.w - C.zc) : 0 })), atras: tra.d ? 1 : 0, adel: del.d ? 1 : 0, timon: pi && [pi[0], pi[1] + .86, pi[2] + .235], exo: 0, util: 0, masa: C.masa, radio: clamp(.357 * (hl + hw), .75, 1.5), cam: [Math.max(al + .14, pi ? pi[1] + 1.12 : 0), -.08, pi ? pi[2] + .45 : .5], caja: [hw + .24, C.H + .25, hl + .1], lejos: clamp(.34 + .66 * Math.max(hl / 1.45, C.H / 1.6), .95, 1.7), antena: null, techo: C.H, faros: fa ? [Math.abs(xDe(fa[0])), C.y0 + (fa[1] + .5) * S, zDe(d, fa[2]) - C.zc + .1] : [.3, C.y0 + .2, C.z1], llanta: '#e9e9e4', fis: C.fis, C };
     APOYO[id] = { t: [C.H, pi ? pi[2] : 0], l: [C.H, pi ? pi[2] + .3 : .2], a: [C.H - .1, C.z0 + .15], d: [C.y0 + .08, C.z1], e: clamp(C.hw / .7, .7, 1.1) }; NAFTA[id] = 1; RECETAS.baul[id] = { 1: 5, 2: 12, 3: 26 }[d.b]; KG_AUTO[id] = C.carga; REG.set(id, { d, cl }); return cl;
   }
-  return { S, AN, AL, LARGO, EJES, PARTES, RUEDAS, AMORT, COLOR, clave, deK, tam, ocupa, copia, zDe, xDe, medir, calcular, sueltas, costo, sano, registrar, REG, LIMITE };
+  return { trozos, S, AN, AL, LARGO, EJES, PARTES, RUEDAS, AMORT, COLOR, clave, deK, tam, ocupa, copia, zDe, xDe, medir, calcular, sueltas, costo, sano, registrar, REG, LIMITE };
 })();
 
 // la clase de un auto diseñado no está en la lista común: se busca acá

@@ -74,8 +74,8 @@ class Cinta {
 }
 
 // ---------- Roturas
-const LADO = { paragolpe: 'frente', faros: 'frente', cola: 'atras', aleron: 'atras', techo: 'arriba', arco: 'arriba', trompetas: 'arriba', compresor: 'frente', focos: 'frente', motor: 'atras', puertaI: 'arriba', puertaD: 'arriba' };
-const PIEZA = { paragolpe: 'el paragolpes', faros: 'los faros', cola: 'la defensa trasera', aleron: 'el alerón', techo: 'el techo', arco: 'el arco con las luces', trompetas: 'las trompetas del motor' };
+const LADO = { paragolpe: 'frente', faros: 'frente', cola: 'atras', aleron: 'atras', techo: 'arriba', arco: 'arriba', trompetas: 'arriba', compresor: 'frente', focos: 'frente', motor: 'atras', puertaI: 'arriba', puertaD: 'arriba', trompa: 'frente', culata: 'atras', techoD: 'arriba', ladoI: 'arriba', ladoD: 'arriba' };
+const PIEZA = { paragolpe: 'el paragolpes', faros: 'los faros', cola: 'la defensa trasera', aleron: 'el alerón', techo: 'el techo', arco: 'el arco con las luces', trompetas: 'las trompetas del motor', trompa: 'la trompa', culata: 'la cola', techoD: 'el techo', ladoI: 'el lateral izquierdo', ladoD: 'el lateral derecho' };
 const Roturas = {
   sueltos: [],
   arreglar(autos, esc) { for (const s of this.sueltos) s.g.removeFromParent(); this.sueltos = []; Sueltos.olvidar(); for (const a of autos) { a.F = { ...a.F0 }; Abolla.poner(a.modelo); a.tum = null; a.tumA = 0; for (const p of a.modelo.piezas) { p.dano = 0; p.fuera = false; p.g.position.copy(p.c); p.g.rotation.set(0, 0, 0); p.g.visible = true; a.modelo.chasis.add(p.g); } } },
