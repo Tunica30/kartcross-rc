@@ -1,8 +1,8 @@
 {
-"version": "1.14.1",
-"ref": "e319ed8a18a8f5469e4588eed036dcb35bcfdeee",
+"version": "1.15.0",
+"ref": "72706af67db124fa1f17f9863694a74634f5abe0",
 "electron": "45.8.3",
-"notas": "Jugar con amigos: ahora el mundo es uno solo. Las criaturas, los jefes, el tr\u00e1nsito y los rivales son los mismos para todos, y en las carreras entre amigos tambi\u00e9n corren los rivales",
+"notas": "Taller de dise\u00f1o: arm\u00e1 tu propio veh\u00edculo por bloques, con la forma que quieras, de dos a cuatro ejes, y el manejo sale de lo que pusiste. En tu casa con la mesa de dise\u00f1o, o gratis en Creativo",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-59116,
-"ab0ba366d6a85362aee78a0499bb86bb692603bb95cb2164a6c55cf6b66a372c"
+59189,
+"6571665bbecc9d8e330f7d3ac31655f8c0835fd99f26188ea173e491208597ad"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1205,8 +1205,8 @@
 "45bebe2b2cdca83f956b122fa09865419bc84f8ff69688ea62594ec5e7a9f6d4"
 ],
 "app/js/casa.js": [
-45610,
-"2a69add7759af94e2b7b8c237487f942f9a62bb882e0128165d66cd6420545df"
+45843,
+"5dcaba2ba96dde58073e914346df794cd6a4b060b0861c34457a346a1c1040d7"
 ],
 "app/js/choques.js": [
 5391,
@@ -1225,8 +1225,8 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-7934,
-"5c5a8c8e0b41a45e30db98831847f3ca4b9bc5d4e144cf7a43717ba4cc99f870"
+8086,
+"c4c08f3c1f171c72c73faa5afd98280a7b31a1aaa84c54e7aa5d294e1a16e6ad"
 ],
 "app/js/criaturas.js": [
 47113,
@@ -1239,6 +1239,14 @@
 "app/js/dia.js": [
 2715,
 "18f4b484bb63d573489cec1be96d2b9e1b88340372f7fb1d212a69a323c2222f"
+],
+"app/js/disenar.js": [
+26329,
+"e27c4d9c262173f495a686f4ed34caaec7f08d3e18c576733651965fbba51ec4"
+],
+"app/js/diseno.js": [
+26566,
+"2b6525fc9a35865d7d14f833493e4b6680a2ae9c3786cf415218e704790dfa0e"
 ],
 "app/js/economia.js": [
 5300,
@@ -1353,8 +1361,8 @@
 "438d99447040970cb39587e6893f4fc412e06e7b532cc4dc18dcb45e767a8dbc"
 ],
 "app/js/recursos.js": [
-33804,
-"38230483e48e797192bbcb7f1d6360328ad6f1fc443e2e8fbe975e3c35a58311"
+33830,
+"02ab3e16f3a5ee90668105de1ce30966dca36217cc406d5f20d0338f334e996c"
 ],
 "app/js/rotos.js": [
 4702,
@@ -1389,8 +1397,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-353,
-"cc6b1874106a84f66ecf7d48a381c06732cf8a79025f8fa2d5efa780d60cd624"
+366,
+"396659882a3e22e11fb534d5416bf08b6c871f458bf0206a680aa1a39894dbfe"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1594,7 +1602,7 @@
 ],
 "app/package.json": [
 105,
-"b2871641b56712e1347e0b9ed1c4131433b70e2644da579142d5dd2a1f113d31"
+"643394c62f34d59de7908a272292fd5f3de48ee5d332d38421bda4b54cf5a435"
 ],
 "app/preload.js": [
 774,
