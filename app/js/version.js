@@ -1,3 +1,3 @@
 // Versión del juego: se ve en el menú, al cargar y en el título de la ventana.
-const VERSION = '1.11.1', NOVEDADES = 'Máquinas más realistas: manejás a mano el brazo y el balde de la excavadora, la pala deja el piso parejo, y la arena, el barro, la nieve y la piedra pesan y se desmoronan distinto';
+const VERSION = '1.11.2', NOVEDADES = 'Pelea arreglada: la espada y el cuchillo cortan de lado a lado, apuntás con el mouse con cualquier arma y aparece una ayuda con los botones';
 document.title = `KartCross RC ${VERSION}`;
