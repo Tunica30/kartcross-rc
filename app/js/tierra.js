@@ -7,7 +7,7 @@ const Tierra = {
   MAT: [null, { hondo: .15, rep: .66, suelta: 1, tope: .5 }, { hondo: .19, rep: 1.0, suelta: .8, tope: .5 }, { hondo: .12, rep: .95, suelta: .5, tope: .35 }, { rep: .92, corte: 2.6 }], // el 4 es la tierra firme que removieron las máquinas: suelta aguanta menos, y un corte en el cerro queda casi parado (corte)
   ABAJO: -20, ARRIBA: 20, // hasta dónde se puede cavar o rellenar
   usar(pista, base) { this.p = pista; this.base = base; this.on = true; this.vaciar(); },
-  vaciar() { this.q = new Array(this.M * this.M); this.n = 0; this.act.clear(); this.pint.clear(); this.suc.clear(); this.todo = true; },
+  vaciar() { this.q = new Array(this.M * this.M); this.n = 0; this.act.clear(); this.pint.clear(); this.suc.clear(); this.mat.clear(); this.sucM = false; this.todo = true; },
   // material blando en un punto: 0 firme, 1 arena, 2 barro, 3 nieve
   tipo(x, z) { const p = this.p; if (!p) return 0; const s = p.suelo(x, z); if (s === 2) return 1; if (s === 5) return 3; if (s === 4 || s === 3) return 0; return p.humedo(x, z) > .55 ? 2 : 0; },
   lee(i, j) { const t = this.q[(j >> 6) * this.M + (i >> 6)]; return t ? t[(j & 63) << 6 | i & 63] : 0; },
@@ -50,6 +50,13 @@ const Tierra = {
   },
   // ---------- máquinas
   piedra(x, z) { const b = this.base; return Math.hypot(b(x + .7, z) - b(x - .7, z), b(x, z + .7) - b(x, z - .7)) / 1.4 > .8; },
+  // qué material hay en un punto y cómo se porta: peso (kilos por volumen, 1 = tierra), blando (qué tan rápido entra el balde) y rep (pendiente que aguanta suelto)
+  CLASE: { tierra: { n: 'Tierra', peso: 1, blando: 1, rep: .92 }, arena: { n: 'Arena', peso: 1.05, blando: 1.9, rep: .62 }, barro: { n: 'Barro', peso: 1.25, blando: 1.6, rep: .42 }, nieve: { n: 'Nieve', peso: .35, blando: 2.4, rep: .8 }, piedra: { n: 'Piedra', peso: 1.5, blando: .32, rep: 1.15 } },
+  mat: new Map(), // por bloque de 2 x 2: material volcado y cuánto se apisonó (0 a 1)
+  clase(x, z) { const b = this.mat.get(this.bloque(x, z)); if (b && this.en(x, z) > .15) return b[0]; const t = this.tipo(x, z); return t ? ['', 'arena', 'barro', 'nieve'][t] : this.piedra(x, z) ? 'piedra' : 'tierra'; },
+  bloque(x, z) { return Math.floor((z + this.O) / 2) * 2048 + Math.floor((x + this.O) / 2); },
+  // una rueda pesada pasa por tierra suelta: la baja un poco y la deja firme
+  apisona(x, z, an, d, peso) { const k = this.bloque(x, z), b = this.mat.get(k); if (!b || b[1] >= 1 || b[0] === 'piedra') return; b[1] = Math.min(1, b[1] + d * peso * .035); this.sucM = true; const i0 = Math.round((x - an + this.O) * 4), i1 = Math.round((x + an + this.O) * 4), j0 = Math.round((z - an + this.O) * 4), j1 = Math.round((z + an + this.O) * 4); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const h = this.lee(i, j); if (h > .1) this.suma(i, j, -Math.min(.03, h * .012 * d * peso), this.ABAJO); } this.marca(i0, j0, i1, j1); },
   // por qué no se puede tocar el suelo acá; vacío si se puede
   veda(x, z) { const p = this.p; if (!this.on || Math.abs(x) > p.borde - 14 || Math.abs(z) > p.borde - 14) return 'Acá no se puede excavar'; if (enCiudad(x, z, 6) || enPueblo(x, z, 6)) return 'Dentro de la ciudad no se puede excavar'; if (enPistaAvion(x, z) || Asfalto.en(x, z) || p.enRuta(x, z)) return 'Es un camino: no se puede romper'; if (Math.hypot(x - CASA_AB.x, z - CASA_AB.z) < 34) return 'El terreno del abuelo no se toca'; if (Math.hypot(x - DRAGON.x, z - DRAGON.z) < DRAGON.r + 20) return 'Acá la roca no se deja romper'; if (Math.hypot(x - Mina.boca.x, z - Mina.boca.z) < 26) return 'Tan cerca de la mina se puede derrumbar'; return ''; },
   // saca tierra en un círculo, sin bajar de la altura `piso`. Devuelve el volumen
@@ -59,30 +66,43 @@ const Tierra = {
     if (S < 1e-4) return 0; const k = Math.min(1, tope / (S * c * c)); let V = 0; for (let n = 0; n < q.length; n += 3) V -= this.suma(q[n], q[n + 1], -q[n + 2] * k, this.ABAJO); this.marca(i0 - 2, j0 - 2, i1 + 2, j1 + 2); return V * c * c;
   },
   // suelta tierra en un círculo. Devuelve lo que entró
-  vuelca(x, z, r, vol) {
+  vuelca(x, z, r, vol, cl = 'tierra') {
     const c = .25, O = this.O, i0 = Math.floor((x - r + O) * 4), i1 = Math.ceil((x + r + O) * 4), j0 = Math.floor((z - r + O) * 4), j1 = Math.ceil((z + r + O) * 4); let S = 0, V = 0; const w = (i, j) => Math.max(0, 1 - Math.hypot(i * c - O - x, j * c - O - z) / r);
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) S += w(i, j); if (!S) return 0; const k = vol / (S * c * c); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const h = w(i, j) * k; if (h > 0) V += this.suma(i, j, h, -2, this.ARRIBA); } this.marca(i0 - 2, j0 - 2, i1 + 2, j1 + 2); return V * c * c;
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) S += w(i, j); if (!S) return 0; for (let a = -r * .8; a <= r * .8; a += 1) for (let b = -r * .8; b <= r * .8; b += 1) { const q = this.bloque(x + a, z + b), m = this.mat.get(q); if (!m) this.mat.set(q, [cl, 0]); else { m[0] = cl; m[1] = Math.max(0, m[1] - .1); } } this.sucM = true; const k = vol / (S * c * c); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const h = w(i, j) * k; if (h > 0) V += this.suma(i, j, h, -2, this.ARRIBA); } this.marca(i0 - 2, j0 - 2, i1 + 2, j1 + 2); return V * c * c;
   },
   // la cuchilla de la pala: corta todo lo que pasa de un plano (y + pendiente) en una franja, lo carga, y lo que no entra lo empuja adelante
-  cuchilla(x, z, ux, uz, an, y, tope, dt) { const kT = 1 - Math.exp(-dt * 10), kP = 1 - Math.exp(-dt * 3);
-    const c = .25, O = this.O, R = an + 1, i0 = Math.floor((x - R + O) * 4), i1 = Math.ceil((x + R + O) * 4), j0 = Math.floor((z - R + O) * 4), j1 = Math.ceil((z + R + O) * 4); let V = 0, W = 0; const A = [];
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const X = i * c - O, Z = j * c - O, dx = X - x, dz = Z - z, u = dx * ux + dz * uz, l = Math.abs(dx * uz - dz * ux); if (l > an) continue; if (u > -.5 && u < .3) { const s = this.base(X, Z) + this.lee(i, j) - y; if (s > .01) V -= this.suma(i, j, -Math.min(s, .6) * (this.piedra(X, Z) ? kP : kT), this.ABAJO); } else if (u >= .3 && u < .9) { A.push(i, j); W++; } }
-    const v = V * c * c, e = Math.min(v, tope); let m = v - e; if (m > 1e-5 && W) for (let n = 0; n < A.length; n += 2) this.suma(A[n], A[n + 1], m / (W * c * c), -2, this.ARRIBA); if (v > 1e-5) this.marca(i0 - 2, j0 - 2, i1 + 2, j1 + 2); return [e, m];
+  // pe: pendiente del corte. Devuelve [lo que entró al balde, lo que empujó, lo que quedó sin cortar en el filo]
+  cuchilla(x, z, ux, uz, an, y0, tope, dt, llena = 0, pe = 0) {
+    const kT = 1 - Math.exp(-dt * 9 * this.CLASE[this.clase(x, z)].blando), kP = 1 - Math.exp(-dt * 3), c = .25, O = this.O, R = an + 2.2;
+    const i0 = Math.floor((x - R + O) * 4), i1 = Math.ceil((x + R + O) * 4), j0 = Math.floor((z - R + O) * 4), j1 = Math.ceil((z + R + O) * 4), C = [], A = [], R0 = []; // C: lo que corta; A: adelante, donde empuja; R0: pocitos de atrás, que se rellenan con lo que lleva
+    let V = 0, rs = 0, re = 0, mon = 0;
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const X = i * c - O, Z = j * c - O, dx = X - x, dz = Z - z, u = dx * ux + dz * uz, l = Math.abs(dx * uz - dz * ux); if (l > an || u < -2.1 || u > .9) continue;
+      const s = this.base(X, Z) + this.lee(i, j) - y0 - pe * Math.min(u, .3);
+      if (u >= .3) { A.push(i, j); mon += s; continue; }
+      if (s > (u <= -.5 ? .04 : .01)) { const k = u > -.5 && this.piedra(X, Z) ? kP : kT, q = Math.min(s, 1.2) * k; C.push(i, j, q); V += q; if (u < -.1 && u > -.6) rs = Math.max(rs, s - q); }
+      else if (u <= -.5 && u > -1.3 && s < -.03 && s > -.7) { const q = -s * (1 - Math.exp(-dt * 7)); R0.push(i, j, q); re += q; }
+    }
+    V *= c * c; re *= c * c; const W = A.length / 2, emp = W && mon / W < .9 ? 9 * dt : 0, f = V > 0 ? Math.min(1, (tope + emp) / V) : 0; // con el balde lleno solo empuja un poco: no arma torres
+    for (let n = 0; n < C.length; n += 3) this.suma(C[n], C[n + 1], -C[n + 2] * f, this.ABAJO);
+    V *= f; if (re > 1e-5) { const q = Math.min(1, (llena + V) / re); for (let n = 0; n < R0.length; n += 3) this.suma(R0[n], R0[n + 1], R0[n + 2] * q, -2, this.ARRIBA); re *= q; }
+    const e = Math.min(V - re, tope), m = Math.max(0, V - re - e); if (m > 1e-5) for (let n = 0; n < A.length; n += 2) this.suma(A[n], A[n + 1], m / (W * c * c), -2, this.ARRIBA);
+    if (V > 1e-5 || re > 1e-5) this.marca(i0, j0, i1, j1); return [e, m, rs];
   },
   // lo que quedó más parado de lo que aguanta se desmorona, de a poco
   paso(dt) {
     if (!this.on) return; this.t += dt; if (this.t < 1 / 30) return; this.t = 0; if (!this.act.size) return; const c = .25, O = this.O; let tope = 160;
     for (const [k, v] of this.act) {
-      if (!tope--) break; const bi = k & 2047, bj = k >> 11, i0 = bi << 3, j0 = bj << 3, m = this.MAT[this.tipo((i0 + 4) * c - O, (j0 + 4) * c - O) || 4]; let mov = 0, b = this.bs ||= new Float32Array(81);
+      if (!tope--) break; const bi = k & 2047, bj = k >> 11, i0 = bi << 3, j0 = bj << 3, m = this.MAT[this.tipo((i0 + 4) * c - O, (j0 + 4) * c - O) || 4]; const sl = this.mat.get(k), rS = sl && this.lee(i0 + 4, j0 + 4) > .1 ? this.CLASE[sl[0]].rep * (1 + .35 * sl[1]) : m.rep; let mov = 0, b = this.bs ||= new Float32Array(81);
       for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) b[j * 9 + i] = this.base((i0 + i) * c - O, (j0 + j) * c - O);
-      for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) for (let h = 0; h < 4; h++) { const i1 = i0 + i + (h === 3 ? 1 : 0), j1 = j0 + j, i2 = i0 + i + (h === 0 || h === 2 ? 1 : 0), j2 = j0 + j + (h ? 1 : 0), o = (j1 - j0) * 9 + i1 - i0, o2 = (j2 - j0) * 9 + i2 - i0, db = b[o] - b[o2], l1 = this.lee(i1, j1), l2 = this.lee(i2, j2), g = db + l1 - l2, e = Math.abs(g) - Math.max((m.corte && Math.min(l1, l2) < -.1 && Math.max(l1, l2) < .1 ? m.corte : m.rep) * c * (h > 1 ? 1.414 : 1), Math.abs(db) + .015); if (e > .004) { const q = Math.min(.14, e * .22) * Math.sign(g); this.suma(i1, j1, -q, -20, 20); this.suma(i2, j2, q, -20, 20); mov = Math.max(mov, e); } }
+      for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) for (let h = 0; h < 4; h++) { const i1 = i0 + i + (h === 3 ? 1 : 0), j1 = j0 + j, i2 = i0 + i + (h === 0 || h === 2 ? 1 : 0), j2 = j0 + j + (h ? 1 : 0), o = (j1 - j0) * 9 + i1 - i0, o2 = (j2 - j0) * 9 + i2 - i0, db = b[o] - b[o2], l1 = this.lee(i1, j1), l2 = this.lee(i2, j2), g = db + l1 - l2, e = Math.abs(g) - Math.max((m.corte && Math.min(l1, l2) < -.1 && Math.max(l1, l2) < .1 ? m.corte : rS) * c * (h > 1 ? 1.414 : 1), Math.abs(db) + .015); if (e > .004) { const q = Math.min(.14, e * .22) * Math.sign(g); this.suma(i1, j1, -q, -20, 20); this.suma(i2, j2, q, -20, 20); mov = Math.max(mov, e); } }
       if (mov > .012) { this.act.set(k, 14); for (const q of [k, k + 1, k - 1, k + 2048, k - 2048]) { this.pint.set(q, 1); if (!this.act.has(q)) this.act.set(q, 6); } } else if (v <= 1) this.act.delete(k); else this.act.set(k, v - 1); if (mov) this.pint.set(k, 1);
     }
   },
   // ---------- se guarda aparte de la partida, baldosa por baldosa
   nom() { return Crea.on ? 'kc-tierra2-c' : 'kc-tierra2'; }, // la 2 es la del mapa grande; la primera vez se pasan las huellas de la vieja
   db(n = this.nom()) { return (this._db ||= {})[n] ||= new Promise((ok, mal) => { const r = indexedDB.open(n, 1); r.onupgradeneeded = () => r.result.createObjectStore('t'); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); }); },
-  async guardar() { if (!this.suc.size || !this.fija) return; const L = [...this.suc]; this.suc.clear(); try { const S = (await this.db()).transaction('t', 'readwrite').objectStore('t'); for (const k of L) { const t = this.q[k]; if (!t) continue; const b = new Int16Array(4096); for (let i = 0; i < 4096; i++) b[i] = Math.round(t[i] * 1024); S.put(b, k); } if (this.pasa) { Guardado.escribir('tierra2' + this.pasa, { ok: 1 }); this.pasa = ''; } } catch { this.fija = false; } },
-  async cargar() { this.fija = false; const q0 = this.q; try { const lee = async n => { const S = (await this.db(n)).transaction('t').objectStore('t'); return Promise.all([S.getAllKeys(), S.getAll()].map(r => new Promise((ok, mal) => { r.onsuccess = () => ok(r.result); r.onerror = mal; }))); }, nom = this.nom(); let [K, V] = await lee(nom), vieja = false; if (!K.length && !Guardado.leer('tierra2' + nom, {}).ok) { [K, V] = await lee(nom.replace('tierra2', 'tierra')); vieja = true; } if (q0 !== this.q) return; this.pasa = vieja && K.length ? nom : ''; K.forEach((k, i) => { if (vieja) k = (Math.floor(k / 136) + 34) * 204 + k % 136 + 34; if (this.q[k]) return; if (vieja) this.suc.add(k); const t = this.q[k] = new Float32Array(4096); for (let j = 0; j < 4096; j++) t[j] = V[i][j] / 1024; this.n++; }); this.todo = true; this.fija = true; } catch { } },
+  async guardar() { if (!this.suc.size && !this.sucM || !this.fija) return; const L = [...this.suc]; this.suc.clear(); try { const S = (await this.db()).transaction('t', 'readwrite').objectStore('t'); if (this.sucM) { this.sucM = false; S.put([...this.mat], 'm'); } for (const k of L) { const t = this.q[k]; if (!t) continue; const b = new Int16Array(4096); for (let i = 0; i < 4096; i++) b[i] = Math.round(t[i] * 1024); S.put(b, k); } if (this.pasa) { Guardado.escribir('tierra2' + this.pasa, { ok: 1 }); this.pasa = ''; } } catch { this.fija = false; } },
+  async cargar() { this.fija = false; const q0 = this.q; try { const lee = async n => { const S = (await this.db(n)).transaction('t').objectStore('t'); return Promise.all([S.getAllKeys(), S.getAll()].map(r => new Promise((ok, mal) => { r.onsuccess = () => ok(r.result); r.onerror = mal; }))); }, nom = this.nom(); let [K, V] = await lee(nom), vieja = false; if (!K.length && !Guardado.leer('tierra2' + nom, {}).ok) { [K, V] = await lee(nom.replace('tierra2', 'tierra')); vieja = true; } if (q0 !== this.q) return; this.pasa = vieja && K.length ? nom : ''; K.forEach((k, i) => { if (k === 'm') { this.mat = new Map(V[i]); return; } if (vieja) k = (Math.floor(k / 136) + 34) * 204 + k % 136 + 34; if (this.q[k]) return; if (vieja) this.suc.add(k); const t = this.q[k] = new Float32Array(4096); for (let j = 0; j < 4096; j++) t[j] = V[i][j] / 1024; this.n++; }); this.todo = true; this.fija = true; } catch { } },
   async borrarTodo() { this.vaciar(); Guardado.escribir('tierra2' + this.nom(), { ok: 1 }); try { (await this.db()).transaction('t', 'readwrite').objectStore('t').clear(); } catch { } }
 };
