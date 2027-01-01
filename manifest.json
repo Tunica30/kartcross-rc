@@ -1,8 +1,8 @@
 {
-"version": "1.19.0",
-"ref": "a315d0aa142896b002dbfb72d69b6ad69e2d8781",
+"version": "1.20.0",
+"ref": "e4f5fe12d390d7d3a5fe422f10761a916c4691b6",
 "electron": "45.8.3",
-"notas": "Rally de tres etapas con hoja de ruta en pantalla, la huella de barro extremo y la soga para remolcar a un encajado o a un amigo",
+"notas": "Aviones: ultraligero, h\u00e9lice, turbina y jet, con hangar, carreras por aros, globos, duelos y paraca\u00eddas",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-62112,
-"168af574063621401a244de23240c6d667b2e6377534a62c96c136f0526a79fe"
+64989,
+"bffc9daec79fca4220165939d86b2bbfb21cff0afbaba706c551fc3337a6323f"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1189,8 +1189,12 @@
 "4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-59794,
-"ef03b2b7f16de9995c2355b86dcecccd38bf665fdf6372c8ba9672098aa58b4c"
+59814,
+"cc80396d26ae6a314a05b2a9014cefc57516490b79c41f6a44b553cec078fdd4"
+],
+"app/js/aviones.js": [
+61975,
+"62122deae1ea0727a1555fcd3d638ae591a1dd67f2a1ea134d71150f2356a935"
 ],
 "app/js/bosque.js": [
 10704,
@@ -1201,8 +1205,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-70891,
-"998937902ab1ce5db38d4494ac2b08d17c31c8f57ccaa4cfd421d0f8f786a296"
+71343,
+"9fe72ca59c76599fcf86cda4aae1a11e14bdbec443c36308043f30bc0030fd01"
 ],
 "app/js/casa.js": [
 45862,
@@ -1217,12 +1221,12 @@
 "847d4837030cb18d7f312e3545671b7368b8263562d38f5b5ae0924722ffc6ea"
 ],
 "app/js/cielo.js": [
-8136,
-"f9d4d2a58ccde76da9634b06a76e7e77dc8d4450e33d8cd7f44112996ab36d44"
+8162,
+"582e55bc0c236d970a5f1f0016f0aae50adf8ca2a7ae7ab2a6ae5a30286f66f1"
 ],
 "app/js/ciudad.js": [
-25561,
-"73527e0092c2fbbd2a7542f015d866cf7eb7631d30a5de2f05f4b68f149552f2"
+26020,
+"8539f28562846837d2efa5526dee504a5625ccc7df1d9879329318ddb8785252"
 ],
 "app/js/compartido.js": [
 20751,
@@ -1301,8 +1305,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-98611,
-"0d4eb204a90373c709807d231f08dbe80ca6bbdda04cb4c7a2e804e124d2ba3e"
+98638,
+"7f57718dab1ed67f9e8c80bedae26a6361de48519aa368de44adab44b01c6d7b"
 ],
 "app/js/jugadores.js": [
 45340,
@@ -1337,8 +1341,8 @@
 "e0a7fdba07e8f665f6d458c5acc1302a3fd9ee0f98be2fb7aad4f1509939f637"
 ],
 "app/js/mundo.js": [
-49300,
-"b0338f5773dd9c0d285eedfbc9ddea0e2aa9e6fc9f7dde5bf54da7d9e80401c0"
+49396,
+"c7d51c20decc0431fb09dd707510b7a694e2a318f45e2fb4c08da68d690b9c94"
 ],
 "app/js/noche.js": [
 7807,
@@ -1381,8 +1385,8 @@
 "438d99447040970cb39587e6893f4fc412e06e7b532cc4dc18dcb45e767a8dbc"
 ],
 "app/js/recursos.js": [
-34489,
-"3a5d0827e727c00340d4ee64f480c18711f77553647b62f62bbf85e89dc47989"
+34500,
+"20eda486624968ef3275ea707e72ffd5357f0f7008d387bfa8dbfe55457f8515"
 ],
 "app/js/rotos.js": [
 4702,
@@ -1417,8 +1421,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-297,
-"8d262eab658e380e6ae874d85f346928ce4cead97699e7d758bb2ebac813fb40"
+274,
+"82ff5937a3150edfbd3c0a1474fb7b478d27fc3ac7771d3904ffa91a20080101"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1463,6 +1467,10 @@
 "app/modelos/auto.glb": [
 3331464,
 "5d80508b7aa59c6b2c124cdfbdc60c0d82012a13f5884f3f43a2a066ac690c8d"
+],
+"app/modelos/aviones.glb": [
+1801152,
+"ccb681d0574401304c64036f1be3110fd2edd88308519000163264b082298f54"
 ],
 "app/modelos/avispa.glb": [
 2381612,
@@ -1634,7 +1642,7 @@
 ],
 "app/package.json": [
 105,
-"fc94f1c339e357f932aded25a0dd49c5bf95d532b86a4ac56b7ed94676bd72df"
+"c9083582a0c80353119f2ac884631d8d12c0873b8e1b96d4d6ab7cfda722222e"
 ],
 "app/preload.js": [
 774,
