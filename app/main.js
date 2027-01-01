@@ -19,7 +19,7 @@ else {
   app.on('second-instance', () => { if (win) { win.restore(); win.focus(); } });
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
-    win = new BrowserWindow({ width: 1280, height: 760, fullscreen: !process.argv.includes('--ventana'), backgroundColor: '#d3202b', title: 'KartCross RC', webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false } });
+    win = new BrowserWindow({ width: 1280, height: 760, fullscreen: !process.argv.includes('--ventana'), backgroundColor: '#d3202b', title: 'KartCross RC', webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, backgroundThrottling: false, sandbox: true, spellcheck: false } });
     win.webContents.on('before-input-event', (e, k) => { if (k.type === 'keyDown' && k.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); } });
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); win.webContents.on('will-navigate', e => e.preventDefault());
     win.loadFile('index.html'); iniciarVolante();
@@ -27,6 +27,9 @@ else {
   ipcMain.on('volante', (_, l) => { if (typeof l === 'string' && /^[VFR][^\n]{0,200}$/.test(l) && ayudante?.stdin.writable) ayudante.stdin.write(l + '\n'); });
   ipcMain.handle('act-buscar', () => act.buscar().catch(() => ({ error: true }))); ipcMain.handle('act-bajar', e => act.bajar((a, t) => { if (!e.sender.isDestroyed()) e.sender.send('act-avance', a, t); }));
   ipcMain.on('act-reiniciar', () => { app.relaunch(); app.quit(); });
+  const sala = () => require('./red/servidor.js'); // sala para jugar con amigos
+  ipcMain.handle('sala-abrir', (e, p) => sala().abrir(Number.isInteger(p) && p > 1023 && p < 65536 ? p : 24680, (...a) => { if (!e.sender.isDestroyed()) e.sender.send('sala', ...a); }).catch(() => ({ error: 'error' })));
+  ipcMain.on('sala-enviar', (_, id, d) => { if (typeof d === 'string' || d instanceof Uint8Array) sala().enviar(id, d); }); ipcMain.on('sala-echar', (_, id) => sala().echar(id)); ipcMain.on('sala-cerrar', () => sala().cerrar());
   ipcMain.on('salir', () => app.quit());
   app.on('window-all-closed', () => app.quit());
   app.on('before-quit', () => { cerrando = true; try { ayudante?.stdin.end('Q\n'); } catch {} });
