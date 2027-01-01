@@ -1,8 +1,8 @@
 {
-"version": "1.11.0",
-"ref": "506e78ded87391bb2f2d032f58d88c18d1d6a124",
+"version": "1.11.1",
+"ref": "d531aa4e5d960d9d097b3bbb63082f300138f56e",
 "electron": "45.8.3",
-"notas": "M\u00e1quinas de obra: excavadora, pala mec\u00e1nica y cami\u00f3n volcador. La tierra se cava, se carga, se vuelca y se desmorona, y pod\u00e9s abrir caminos a los lugares sin subida",
+"notas": "M\u00e1quinas m\u00e1s realistas: manej\u00e1s a mano el brazo y el balde de la excavadora, la pala deja el piso parejo, y la arena, el barro, la nieve y la piedra pesan y se desmoronan distinto",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1285,8 +1285,8 @@
 "5bbf39b48a2399e5f7dd975de8d5aeb7262d667b77139fa296534ed00810fe38"
 ],
 "app/js/maquinas.js": [
-20183,
-"facf98e62375fb025eca494d99832ad7969a9d34864e5691eebba97a74a3dbbd"
+25315,
+"c0385849b2b68583befd1781532ec3ac54197f7fdd6bc8a5329a0bf050411e84"
 ],
 "app/js/menu.js": [
 4541,
@@ -1365,16 +1365,16 @@
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
 "app/js/tierra.js": [
-13979,
-"1db07f5aa37be67f67875a44429574f3e74ea7b0247ee2a42fed9f9c3e69ca02"
+17106,
+"877e8e2d79792dd8ce1829c7e59ac412c116a0cd64727821cb6e619e5f224fc9"
 ],
 "app/js/transito.js": [
 21463,
 "f5e681dfec831e73520fec7ca5eb2915007dfc9f9c53fdf2965fe2119a420279"
 ],
 "app/js/version.js": [
-337,
-"36fd7ad720edc7b1954fa3788c2d399f1919ea0d281504f871ae6c6a7ec4220a"
+351,
+"69dd38fd6d7d1dfc656d6fe7a94367449db21d38e75747e0a5288300d6bae6a8"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1566,7 +1566,7 @@
 ],
 "app/package.json": [
 105,
-"ce263e4a7fb42b996fdc9b2ae927a568a1cf1217a5793f029f9f37fee13e01cc"
+"92bf76547c5e0d191d0bd7eb197d94b2ff68a032c2d405302dd63d2f2c4c1914"
 ],
 "app/preload.js": [
 490,
