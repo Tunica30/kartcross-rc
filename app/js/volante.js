@@ -4,8 +4,8 @@ const Guardado = {
   escribir(k, v) { try { localStorage.setItem('kc.' + k, JSON.stringify(v)); } catch {} }
 };
 // Teclas elegidas por el jugador: dos por acción
-const TECLAS0 = { izq: ['ArrowLeft', 'KeyA'], der: ['ArrowRight', 'KeyD'], gas: ['ArrowUp', 'KeyW'], freno: ['ArrowDown', 'KeyS'], mano: ['Space', ''], turbo: ['ShiftLeft', 'KeyX'], camara: ['KeyC', ''], volver: ['KeyR', ''], pausa: ['Escape', 'KeyP'] };
-const ACCION = { gas: 'Acelerar', freno: 'Frenar y marcha atrás', izq: 'Doblar a la izquierda', der: 'Doblar a la derecha', mano: 'Freno de mano', turbo: 'Turbo y aceptar', camara: 'Cambiar la cámara', volver: 'Volver a la pista', pausa: 'Pausa y mapa' };
+const TECLAS0 = { izq: ['ArrowLeft', 'KeyA'], der: ['ArrowRight', 'KeyD'], gas: ['ArrowUp', 'KeyW'], freno: ['ArrowDown', 'KeyS'], mano: ['Space', ''], turbo: ['ShiftLeft', 'KeyX'], camara: ['KeyC', ''], volver: ['KeyR', ''], pausa: ['Escape', 'KeyP'], obra: ['KeyF', ''] };
+const ACCION = { gas: 'Acelerar', freno: 'Frenar y marcha atrás', izq: 'Doblar a la izquierda', der: 'Doblar a la derecha', mano: 'Freno de mano', turbo: 'Turbo y aceptar', camara: 'Cambiar la cámara', volver: 'Volver a la pista', pausa: 'Pausa y mapa', obra: 'Máquinas: balde, brazo o caja' };
 const nomTecla = c => !c ? 'Agregar' : ({ ArrowLeft: 'Flecha izquierda', ArrowRight: 'Flecha derecha', ArrowUp: 'Flecha arriba', ArrowDown: 'Flecha abajo', Space: 'Espacio', ShiftLeft: 'Shift izquierdo', ShiftRight: 'Shift derecho', ControlLeft: 'Ctrl izquierdo', ControlRight: 'Ctrl derecho', AltLeft: 'Alt', Escape: 'Esc', Enter: 'Enter', Tab: 'Tab', Backspace: 'Borrar' })[c] || c.replace(/^Key|^Digit/, '').replace('Numpad', 'Num ');
 const Mando = {
   disp: [], est: {}, mapa: Guardado.leer('mapa', {}), ffb: Guardado.leer('ffb', { fuerza: 0.35, amort: 0.35, vib: 0.6, signo: 0 }),
@@ -54,7 +54,7 @@ const Mando = {
       gas: Math.max(this.tGas, this.pedal(M.gas)), freno: Math.max(this.tFreno, this.pedal(M.freno)),
       mano: Math.max(k('mano'), this.pedal(M.mano)), turbo: !!k('turbo') || this.pedal(M.turbo) > .5
     };
-    for (const n of ['camara', 'volver', 'pausa']) { const v = !!k(n) || this.pedal(M[n]) > .5; r[n] = v && !this.antes[n]; this.antes[n] = v; }
+    for (const n of ['camara', 'volver', 'pausa', 'obra']) { const v = !!k(n) || this.pedal(M[n]) > .5; r[n] = v && !this.antes[n]; this.antes[n] = v; }
     return r;
   },
 

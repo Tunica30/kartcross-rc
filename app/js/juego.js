@@ -401,7 +401,7 @@ function pintar() {
 }
 function avanzar(dt) {
   const dtR = ultDt = dt;
-  Mando.vel = yo ? Math.abs(yo.vel || 0) : 0; const m = Mando.leer(dt); if (Pie.on || Moch.abierta) { m.giro = m.gas = m.freno = 0; m.turbo = m.camara = m.volver = false; if (Moch.abierta && m.pausa) { m.pausa = false; Moch.cerrar(); } } if (estado === 'local') return AV.pasoLocal(dt, m);
+  Mando.vel = yo ? Math.abs(yo.vel || 0) : 0; const m = Mando.leer(dt); if (Pie.on || Moch.abierta) { m.giro = m.gas = m.freno = 0; m.turbo = m.camara = m.volver = m.obra = false; if (Moch.abierta && m.pausa) { m.pausa = false; Moch.cerrar(); } } if (estado === 'local') return AV.pasoLocal(dt, m);
   if (m.pausa) { if (estado === 'repe') salirRep(); else if (!$('mando').hidden) cerrarMando(); else if (['taller', 'opciones', 'pintura', 'garage', 'logros', 'editor', 'teclado'].some(q => !$(q).hidden)) { mostrar('menu'); pintarMenu(); } else if (estado === 'pausa') pausar(false); else if (estado === 'carrera' || estado === 'largada') pausar(true); }
   if (estado === 'menu') {
     Menu.paso(dt, m); Sonido.motor(yo, false, [], dt); sentir(dt); return;
@@ -528,7 +528,7 @@ const PASOS = [
   { t: 'Pisá el acelerador', d: 'A fondo, y soltalo.', k: 'gas' }, { t: 'Pisá el freno', d: 'A fondo, y soltalo.', k: 'freno', opc: true },
   { t: 'Tirá del freno de mano', d: 'A fondo, y soltalo. Si no tenés, podés usar un botón del volante.', k: 'mano', opc: true },
   { t: 'Botón de turbo', d: 'Apretá el botón o la leva que quieras.', k: 'turbo', opc: true }, { t: 'Botón de cámara', d: 'Cambia entre detrás, a bordo y tarima.', k: 'camara', opc: true },
-  { t: 'Botón para volver a la pista', d: 'Por si quedás trabado.', k: 'volver', opc: true }, { t: 'Botón de pausa', d: '', k: 'pausa', opc: true }
+  { t: 'Botón para volver a la pista', d: 'Por si quedás trabado.', k: 'volver', opc: true }, { t: 'Botón de pausa', d: '', k: 'pausa', opc: true }, { t: 'Botón para las máquinas', d: 'Baja el balde de la pala, saca el brazo de la excavadora o levanta la caja del camión.', k: 'obra', opc: true }
 ];
 function abrirMando() { sintiendo = 0; desdePausa = estado === 'pausa'; mostrar('mando'); asist = null; pintarMando(); Mando.nativo?.enviar('R'); }
 function cerrarMando() { asist = null; mostrar(desdePausa ? 'pausa' : 'menu'); pintarMenu(); }
