@@ -96,10 +96,10 @@ const Gruta = {
 const Senda = {
   hacer(x, z) {
     const M = Mina, n1 = M.n + 1, D = this.D ||= new Int16Array(n1 * n1), i0 = clamp(Math.round((x - M.ox) / M.c), 1, M.n - 1), j0 = clamp(Math.round((z - M.oz) / M.c), 1, M.n - 1); D.fill(-1); const C = this.C ||= new Int32Array(n1 * n1); let a = 0, b = 0; const s = j0 * n1 + i0; D[s] = 0; C[b++] = s;
-    while (a < b) { const o = C[a++], d = D[o] + 1, i = o % n1; if (d > 90) break; for (const k of [1, -1, n1, -n1]) { const p = o + k; if (D[p] >= 0 || i < 2 || i > M.n - 2 || p < n1 || p >= n1 * M.n || M.v[p] < .55) continue; D[p] = d; C[b++] = p; } }
+    while (a < b) { const o = C[a++], d = D[o] + 1, i = o % n1; if (d > 180) break; for (const k of [1, -1, n1, -n1]) { const p = o + k; if (D[p] >= 0 || i < 2 || i > M.n - 2 || p < n1 || p >= n1 * M.n || M.v[p] < .55) continue; D[p] = d; C[b++] = p; } }
   },
   // hacia dónde seguir, o null si no hay camino
-  rumbo(x, z) { const M = Mina, n1 = M.n + 1, D = this.D; if (!D) return null; const i = Math.round((x - M.ox) / M.c), j = Math.round((z - M.oz) / M.c); let m = 1e9, bx = 0, bz = 0; const yo = D[j * n1 + i]; for (let q = -2; q <= 2; q++) for (let p = -2; p <= 2; p++) { const d = D[(j + q) * n1 + i + p]; if (d >= 0) { const c = d + Math.hypot(p, q) * .3; if (c < m) { m = c; bx = p; bz = q; } } } if (m > 1e8) return null; const X = M.ox + (i + bx) * M.c - x, Z = M.oz + (j + bz) * M.c - z, l = Math.hypot(X, Z) || 1; return { x: X / l, z: Z / l, d: (yo < 0 ? m : yo) * M.c }; },
+  rumbo(x, z) { const M = Mina, n1 = M.n + 1, D = this.D; if (!D) return null; const i = Math.round((x - M.ox) / M.c), j = Math.round((z - M.oz) / M.c); let m = 1e9, bx = 0, bz = 0; const yo = D[j * n1 + i]; for (let q = -4; q <= 4; q++) for (let p = -4; p <= 4; p++) { const d = D[(j + q) * n1 + i + p]; if (d >= 0) { const c = d + Math.hypot(p, q) * .3; if (c < m) { m = c; bx = p; bz = q; } } } if (m > 1e8) return null; const X = M.ox + (i + bx) * M.c - x, Z = M.oz + (j + bz) * M.c - z, l = Math.hypot(X, Z) || 1; return { x: X / l, z: Z / l, d: (yo < 0 ? m : yo) * M.c }; },
   // ¿se ve derecho?
   ve(x, z, X, Z) { if (x < 2000) return true; const d = Math.hypot(X - x, Z - z), n = Math.ceil(d / .8); for (let k = 1; k < n; k++) if (Mina.i(lerp(x, X, k / n), lerp(z, Z, k / n)) < .25) return false; return true; }
 };
