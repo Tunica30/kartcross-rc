@@ -32,19 +32,42 @@ CLASES.push(
   { id: 'volca', util: 1, nombre: 'Camión volcador', corto: 'Volcador', detalle: 'Lleva cinco baldes de pala y los vuelca por atrás, quieto o andando', pre: 'volca_', motor: 'monster', ruedas: rds(.97, .60, 1.70, .56, .97, .60, -1.15, .62), lejos: 1.7, masa: 4.2, radio: 1.2, cam: [1.95, 1.72, .6], caja: [1.5, 2.3, 2.9], antena: null, techo: 2.45, faros: [.68, .98, 2.62], llanta: '#c9ccd2',
     fis: { ejeDel: 1.70, ejeTra: 1.15, medioAncho: .97, inercia: 2.3, pesoDel: .48, alto: .36, mu: 1.0, empuje: 20, velMax: 23, freno: 20, masaRueda: .4, dobla: .58, trompa: 1.2, trac4: .4, centro: 2.5, hunde: .6, despeje: .32, balanceo: .7, dureza: 1.3 } }
 );
-const CALLE_PINTA = { retro: { a: '#f2a900', b: '#22252a', num: 12 }, palam: { a: '#f2a900', b: '#22252a', num: 21 }, volca: { a: '#f4f1e6', b: '#f2a900', num: 44 }, tolva: { a: '#f2a900', b: '#22252a', num: 35 }, pulga: { a: '#7fb8ad', b: '#f4efe0', num: 6 }, chata: { a: '#2f5d50', b: '#efe6cf', num: 51 }, lobo: { a: '#e9edf1', b: '#16d67a', num: 9 }, arenero: { a: '#f2b705', b: '#23262b', num: 27 } };
-const CLASES_B = CLASES.filter(c => !c.exo && !c.util);
+// Superautos de asfalto: rapidísimos en pavimento; afuera patinan y se encajan. Lo que pierden en cada piso está en FUERA
+CLASES.push(
+  { id: 'rayo', sup: 1, nombre: 'Saetta Rossa', corto: 'Saetta', detalle: 'Superauto estilo italiano, motor al medio: vuela en la autopista y en la tierra no sirve', pre: 'rayo_', motor: 'rally', ruedas: rds(.83, .33, 1.12, .30, .84, .35, -.96, .40), lejos: 1.08, masa: 1.1, radio: .96, cam: [.95, .28, .80], caja: [1.1, 1.3, 1.9], antena: null, techo: 1.06, faros: [.63, .42, 1.56], llanta: '#d9b64a',
+    fis: { ejeDel: 1.12, ejeTra: .96, medioAncho: .84, inercia: 1.02, pesoDel: .44, alto: .20, mu: 1.22, empuje: 42, velMax: 50, freno: 36, masaRueda: .14, picoY: .13, resbala: .88, trompa: 1.18, trac4: .12, centro: 2, hunde: 1.9, despeje: .04, balanceo: .35, dureza: 1.8 } },
+  { id: 'avispa', sup: 1, nombre: 'Kestrel 7', corto: 'Kestrel', detalle: 'Superauto estilo inglés: liviano, dobla pegado y frena cortísimo, siempre en pavimento', pre: 'avispa_', motor: 'rally', ruedas: rds(.82, .33, 1.08, .28, .83, .35, -.98, .38), lejos: 1.08, masa: 1.02, radio: .96, cam: [.95, .24, .80], caja: [1.1, 1.35, 1.9], antena: null, techo: 1.12, faros: [.58, .42, 1.58], llanta: '#1c1e23',
+    fis: { ejeDel: 1.08, ejeTra: .98, medioAncho: .83, inercia: .98, pesoDel: .43, alto: .20, mu: 1.28, empuje: 44, velMax: 53, freno: 39, masaRueda: .13, picoY: .125, resbala: .88, trompa: 1.16, trac4: .12, centro: 2, hunde: 1.9, despeje: .04, balanceo: .32, dureza: 1.8 } },
+  { id: 'flecha', sup: 2, nombre: 'Monoplaza F', corto: 'Monoplaza', detalle: 'Ruedas al aire y alerones: a más velocidad, más se pega al piso. Fuera del asfalto no camina', pre: 'flecha_', motor: 'rally', tono: 1.45, ruedas: rds(.80, .36, 1.34, .34, .79, .37, -1.12, .44), lejos: 1.14, masa: .85, radio: 1.0, cam: [.98, -.06, .80], caja: [1.1, 1.25, 2.1], antena: null, techo: 1.0, faros: [.10, .24, 2.06], llanta: '#15171c',
+    fis: { ejeDel: 1.34, ejeTra: 1.12, medioAncho: .80, inercia: .98, pesoDel: .45, alto: .16, mu: 1.38, empuje: 50, velMax: 60, freno: 46, masaRueda: .11, picoY: .115, resbala: .86, trompa: 1.16, trac4: 0, hunde: 2.2, despeje: .02, balanceo: .2, dureza: 2 } }
+);
+// agarre que queda, velocidad que alcanza, según el piso. Con lluvia, el asfalto también resbala
+const FUERA = { asfalto: [1, 1], tierra: [.58, .42], pasto: [.5, .36], roca: [.62, .4], arena: [.42, .28], nieve: [.3, .25], barro: [.34, .22] };
+const CALLE_PINTA = { rayo: { a: '#c8101e', b: '#15171c', ac: 2, num: 27 }, avispa: { a: '#ff7d0a', b: '#15171c', ac: 2, num: 7 }, flecha: { a: '#0d2f8f', b: '#f2f4f7', num: 1 }, retro: { a: '#f2a900', b: '#22252a', num: 12 }, palam: { a: '#f2a900', b: '#22252a', num: 21 }, volca: { a: '#f4f1e6', b: '#f2a900', num: 44 }, tolva: { a: '#f2a900', b: '#22252a', num: 35 }, pulga: { a: '#7fb8ad', b: '#f4efe0', num: 6 }, chata: { a: '#2f5d50', b: '#efe6cf', num: 51 }, lobo: { a: '#e9edf1', b: '#16d67a', num: 9 }, arenero: { a: '#f2b705', b: '#23262b', num: 27 } };
+const CLASES_B = CLASES.filter(c => !c.exo && !c.util && !c.sup);
 const EXO_PINTA = { toro: { a: '#14151a', b: '#b9bfc8', c: '#b9bfc8', cal: 1, num: 70 }, kumo: { a: '#ff6a13', b: '#15171c', num: 34 }, gaviota: { a: '#c3c8ce', b: '#2a2d33', ac: 2, num: 88 }, monte: { a: '#f3f0e6', b: '#ffc21a', num: 4 }, cometa: { a: '#0f63ff', b: '#eef2f6', ac: 2, num: 1 } };
 const EXO_COMO = { toro: 'Está desarmado: sus cinco piezas están repartidas por el mundo.', kumo: 'Se gana ganando las tres carreras nocturnas de la ciudad.', gaviota: 'Dicen que aparece algo raro en el aeródromo, de noche.', monte: 'Se gana saliendo primero en el pinar, el cañadón y los médanos.', cometa: 'Es el premio de la final del nevado.' };
 // el auto exótico va con todas las piezas buenas
 const EXO_PIDE = { kumo: ['n1', 'n2', 'n3'], monte: ['c5', 'c6', 'c8'], cometa: ['c10'], gaviota: ['g88'] };
 const PARTES_TORO = [{ i: 0, m: 'toro_p_compresor', n: 'el compresor', x: -240, z: -170, e: 1.5, y: .1 }, { i: 1, m: 'toro_ruedaT', n: 'las ruedas', x: 690, z: 370, e: 1.5, y: .75 }, { i: 2, m: 'toro_p_paragolpe', n: 'el paragolpe', x: -480, z: -20, e: 1.1, y: .7 }, { i: 3, m: 'toro_p_aleron', n: 'la cola', x: 400, z: -795, e: 1.1, y: .5 }, { i: 4, m: 'toro_p_cola', n: 'el chasis', x: -328, z: 431, e: 1.1, y: .7 }];
-const tieneExo = c => !c.exo || hist.autos.some(a => a.c === c.id);
+const tieneExo = c => !(c.exo || c.sup) || hist.autos.some(a => a.c === c.id);
 function darExo(c) { if (hist.autos.some(a => a.c === c)) return null; const a = autoNuevo(hist.num++, c, 2, { gan: 1, ...(Eco.puesta(c) ? { pm: Eco.puesta(c) } : {}) }); hist.autos.push(a); guardarHist(); return c; }
 const exoGanado = () => { for (const c in EXO_PIDE) if (!hist.autos.some(a => a.c === c) && EXO_PIDE[c].every(i => hist.hechas[i]?.p === 1)) return darExo(c); return null; };
 
 // ---------- Tableros propios
 Object.assign(Tablero, {
+  // SUPERAUTO: pantalla de competición con luces de cambio arriba
+  sup(g) {
+    const c = { rayo: '#ffd21f', avispa: '#ff8a1f', flecha: '#39d0ff' }[yo.clase.id] || '#ffd21f';
+    g.drawImage(this.fijo('sup' + yo.clase.id, q => {
+      const f = q.createLinearGradient(0, 24, 0, 244); f.addColorStop(0, '#1b1d22'); f.addColorStop(1, '#0a0b0d'); q.beginPath(); q.moveTo(40, 24); q.lineTo(460, 24); q.lineTo(496, 76); q.lineTo(470, 244); q.lineTo(30, 244); q.lineTo(4, 76); q.closePath(); q.fillStyle = f; q.fill(); q.lineWidth = 3; q.strokeStyle = '#3a3e46'; q.stroke();
+      q.fillStyle = '#05070a'; q.beginPath(); q.roundRect(38, 72, 424, 156, 12); q.fill(); q.strokeStyle = '#2a2e35'; q.stroke(); q.fillStyle = '#ffffff14'; q.fillRect(178, 84, 1.5, 132); q.fillRect(322, 84, 1.5, 132);
+      this.txt(q, 'km/h', 108, 176, 16, '#98a2ae'); this.txt(q, 'MARCHA', 250, 212, 14, '#98a2ae'); this.txt(q, 'NAFTA', 338, 100, 13, '#98a2ae', 'left'); this.txt(q, 'TURBO', 338, 138, 13, '#98a2ae', 'left'); this.txt(q, 'GOMAS', 338, 176, 13, '#98a2ae', 'left');
+    }), 0, 0, TAB_W, TAB_H);
+    const r = clamp(this.rpm, 0, 1.02), fl = r > .9 && Math.sin(this.tic * 46) > 0; for (let i = 0; i < 15; i++) { const on = r * 15.6 > i + .6, k = i < 5 ? '#33e06a' : i < 10 ? '#ff3b2b' : '#4b8bff'; g.beginPath(); g.arc(75 + i * 25, 50, 8, 0, 7); g.fillStyle = on ? (fl ? '#fff' : k) : '#ffffff17'; g.shadowColor = k; g.shadowBlur = on ? 12 : 0; g.fill(); } g.shadowBlur = 0;
+    this.txt(g, Math.round(this.kmh), 108, 134, 74, '#fff', 'center', 1); this.txt(g, yo.vel < -.6 ? 'R' : this.kmh < 1 ? 'N' : this.marcha, 250, 142, 112, r > .9 ? '#ff4b3a' : c, 'center', 1);
+    const go = AV.on && Gomas.m !== undefined ? clamp(Gomas.m / 1.1, 0, 1) : 1; [[this.energia() ?? 1, c], [yo.turbo, yo.usando ? '#fff' : c], [go, go < .7 ? '#ff4b3a' : '#33e06a']].forEach(([v, k], i) => { const y = 112 + i * 38; g.fillStyle = '#ffffff17'; g.fillRect(338, y, 108, 9); g.fillStyle = i === 0 && v < .2 ? '#ff4b3a' : k; g.fillRect(338, y, 108 * clamp(v, 0, 1), 9); }); this.autito(g, 60, 204, .34, '#dfe6ee');
+  },
   // TORO: dos relojes grandes cromados con luz verde de los 70 y la presión del compresor
   toro(g) {
     const A = Math.PI * .75, B = Math.PI * 2.15, n = Math.round(this.vmax / 20); g.drawImage(this.fijo('toro' + n, q => {
@@ -104,4 +127,4 @@ Object.assign(Tablero, {
     ala(-1, en, en < .2 ? '#ff4b3a' : '#5cf08a', 'BATERÍA', `${Math.round(en * 100)} %`); ala(1, yo.turbo, yo.usando ? '#fff' : '#ffd21f', 'TURBO', kw < -.03 ? 'RECUPERA' : `${Math.round(Math.max(0, kw) * 790)} W`); g.restore(); this.autito(g, x, 226, .36, '#bfe8ff');
   }
 });
-{ const e0 = Tablero.estilo; Tablero.estilo = function () { return yo.clase.exo && !(AV.on && oxidoDe(autoSel()) > .3) ? yo.clase.id : e0.call(this); }; }
+{ const e0 = Tablero.estilo; Tablero.estilo = function () { return yo.clase.sup ? 'sup' : yo.clase.exo && !(AV.on && oxidoDe(autoSel()) > .3) ? yo.clase.id : e0.call(this); }; }

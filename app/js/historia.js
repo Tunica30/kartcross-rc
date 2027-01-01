@@ -17,7 +17,7 @@ const ACCESORIOS = [
   { id: 'techo', nombre: 'Techo', op: [['Nada', 0], ['Portaequipaje', 220], ['Toma de aire', 340]] }, { id: 'defensa', nombre: 'Defensa', op: [['Nada', 0], ['De caño', 300], ['Con malacate', 760]] }, { id: 'neon', nombre: 'Luz de abajo', op: [['Nada', 0], ['Azul', 420], ['Verde', 420], ['Violeta', 420]] }
 ];
 const PRECIO_PINTURA = { a: 80, b: 60, ac: 140, cal: 160, c: 40, ll: 90, num: 20 };
-const NAFTA = { kart: 1, monster: 1, rally: 1, camion: 1, toro: 1, kumo: 1, monte: 1, pulga: 1, chata: 1, arenero: 1, tolva: 1, retro: 1, palam: 1, volca: 1 }, esNafta = c => !!NAFTA[c]; // los demás son eléctricos
+const NAFTA = { kart: 1, monster: 1, rally: 1, camion: 1, toro: 1, kumo: 1, monte: 1, pulga: 1, chata: 1, arenero: 1, tolva: 1, retro: 1, palam: 1, volca: 1, rayo: 1, avispa: 1, flecha: 1 }, esNafta = c => !!NAFTA[c]; // los demás son eléctricos
 const CARGA = { nafta: { dura: 520, precio: 130, seg: 5, cap: 50, u: 'L', un: 'litro' }, elec: { dura: 380, precio: 55, seg: 9, cap: 50, u: 'kWh', un: 'kWh' } };
 const energiaDe = c => CARGA[esNafta(c) ? 'nafta' : 'elec'];
 // catálogo de las concesionarias. Lo que no está acá se consigue ganando o encontrándolo
@@ -87,7 +87,7 @@ class Red {
 // una carrera corre sobre su propio recorrido, pero con el mismo suelo, piedras y barro del mundo
 // a campo traviesa: una curva suave por los puntos, sin seguir los caminos
 function trazoLibre(pts, cerrada) { const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1])), !!cerrada, 'centripetal'); c.arcLengthDivisions = 1200; const n = Math.round(c.getLength()); return c.getSpacedPoints(n).slice(0, cerrada ? n : n + 1).map(v => ({ x: v.x, z: v.z, h: 0 })); }
-function vistaDe(pista, red, pts, cerrada, suelta) { const P = suelta ? trazoLibre(pts, cerrada) : red.ruta(pts, cerrada); P.forEach(p => { p.h = pista.altura(p.x, p.z); }); const b = linea(P, cerrada); Object.assign(b, velocidades(b)); return Object.assign(Object.create(pista), b, { dist: undefined, recorrido: true, lim: 2.7 }); }
+function vistaDe(pista, red, pts, cerrada, suelta, sup) { const P = suelta ? trazoLibre(pts, cerrada) : red.ruta(pts, cerrada); P.forEach(p => { p.h = pista.altura(p.x, p.z); }); const b = linea(P, cerrada); Object.assign(b, sup ? velocidades(b, 62, 32, 24) : velocidades(b)); return Object.assign(Object.create(pista), b, { dist: undefined, recorrido: true, lim: 2.7 }); }
 
 // ---------- Personajes y capítulos
 const GENTE = { Tito: '#d3202b', Rulo: '#3db4ec', Tati: '#a8d820', Colo: '#e3127e', Mecha: '#ffcb1f', Pancho: '#d3202b', Abuelo: '#8c6a4a', Elsa: '#13a08a', Lito: '#7a3fd0' };
@@ -115,6 +115,10 @@ const ACTIVIDADES = [
   { id: 'c12', t: 'carrera', n: 'Ruta del desierto', x: 300, z: 862, f: 170, quien: 'Tati', dice: 'Salimos del aeropuerto y cruzamos el desierto entero. Es la más rápida de todas.', r: [[300, 862], [420, 858], [520, 870], [660, 890], [800, 870], [900, 800], [930, 690], [880, 580], [790, 500], [690, 450], [604, 410]], v: 1, cal: 2, niv: 1, $: 1500, g: 40 },
   { id: 'c13', t: 'carrera', n: 'Circuito de las dunas', x: 765, z: 584, f: 60, quien: 'Pancho', suelta: 1, dice: 'Dos vueltas por el medio del desierto, sin camino. Mirá las huellas: en la segunda vuelta la arena ya es otra.', r: [[765, 584], [815, 556], [872, 592], [943, 648], [947, 708], [875, 775], [810, 767], [756, 700], [730, 635]], cerrada: 1, v: 2, cal: 1, niv: .6, $: 850, g: 32 },
   { id: 'c14', t: 'carrera', n: 'La gran travesía', x: 732, z: 782, f: 170, quien: 'Mecha', suelta: 1, dice: 'De una punta a la otra del desierto, por arriba de las dunas grandes. Desinflá un poco las ruedas.', r: [[732, 782], [774, 774], [838, 720], [906, 699], [928, 626], [945, 562], [876, 552], [804, 547], [735, 559], [709, 644]], v: 1, cal: 1.8, niv: 1, $: 1400, g: 40 },
+  // solo superautos, todo por asfalto. sup 2: solo monoplazas
+  { id: 's1', t: 'carrera', sup: 1, n: 'Pique de la autopista', x: 1262, z: 440, f: 170, quien: 'Mecha', dice: 'De Los Talas hasta la curva del sur, a fondo y sin pisar la banquina. Solo para superautos.', r: [[1262, 440], [1236, 800], [1112, 1092], [800, 1190], [395, 1168]], v: 1, cal: 2, niv: 1, $: 1900, g: 36 },
+  { id: 's2', t: 'carrera', sup: 1, n: 'La vuelta grande', x: -1262, z: 60, f: 330, quien: 'Pancho', dice: 'La autopista entera, pasando por los dos pueblos. Solo para superautos, y el que toca la tierra pierde.', r: [[-1262, 60], [-1262, -440], [-1222, -830], [-760, -1206], [-40, -1190], [800, -1212], [1222, -820], [1262, -60], [1262, 440], [1236, 800], [800, 1190], [0, 1160], [-800, 1196], [-1226, 800], [-1262, 430]], cerrada: 1, v: 1, cal: 2.6, niv: 1.3, $: 3400, g: 50 },
+  { id: 's3', t: 'carrera', sup: 2, n: 'Gran premio del norte', x: 800, z: -1212, f: 330, quien: 'Colo', dice: 'Monoplazas solamente. Rueda al aire, alerón cargado y quinientos metros para decidir todo.', r: [[800, -1212], [380, -1196], [-40, -1190], [-380, -1196], [-760, -1206], [-1092, -1108], [-1222, -830], [-1262, -440]], v: 1, cal: 3, niv: 1.4, $: 4200, g: 50 },
   { id: 'c10', t: 'carrera', n: 'El rey del nevado', x: 560, z: -280, f: 330, quien: 'Pancho', dice: 'La final. Desde la ruta hasta la cumbre, contra los mejores autos del mundo abierto. Arriba hay nieve: llevá cubiertas de nieve o cadenas.', r: [[560, -280], [660, -130], [652, -30], [628, 10], [607, 53], [466, 170], [324, 34], [466, -70], [560, 34], [466, 100], [420, 34], [474, 24]], v: 1, cal: 3, niv: 1.7, $: 6000, g: 100, final: 1 },
   // de noche, en la ciudad: ganando las tres se consigue el Kumo GT
   { id: 'n1', t: 'carrera', noche: 1, n: 'Nocturna del centro', x: -68, z: -462, f: 90, quien: 'Colo', dice: 'De noche la ciudad es nuestra. Dos vueltas, sin preguntar.', r: [[-68, -462], [-68, -528], [44, -528], [44, -476], [-12, -476], [-12, -424], [-68, -424]], cerrada: 1, v: 2, cal: 1.2, niv: .8, $: 900, g: 24 },
@@ -163,7 +167,7 @@ class Actividad {
   constructor(d, yo, rivales, pista, red) {
     Object.assign(this, { d, yo, pista, t: 0, queda: d.s ?? null, fin: false, gano: false, aviso: null, largada: 0, golpes: 0, sano: 1, i: 0, combo: 0, pts: 0, dura: 0, corte: 0, mult: 1, rivales: [] });
     if (d.t === 'carrera') {
-      const V = this.V = vistaDe(pista, red, d.r, d.cerrada, d.suelta), n = V.N; this.rivales = rivales; this.meta = d.cerrada ? n * d.v : n - 4; this.PC = Math.max(1, Math.round(this.meta / 90)); this.cadaPC = this.meta / this.PC; this.pc = 1; this.largada = 3.9;
+      const V = this.V = vistaDe(pista, red, d.r, d.cerrada, d.suelta, d.sup), n = V.N; this.rivales = rivales; this.meta = d.cerrada ? n * d.v : n - 4; this.PC = Math.max(1, Math.round(this.meta / 90)); this.cadaPC = this.meta / this.PC; this.pc = 1; this.largada = 3.9;
       const g = [...rivales, yo]; g.forEach((a, i) => { a.ubicarEn(V, d.cerrada ? -4 - (g.length - 1 - i) * 3.4 + (g.length - 1) * 0 : 3 + (g.length - 1 - i) * 3.4, i % 2 ? -1.9 : 1.9); a.corre = true; a.fin = 0; a.ultima = false; a.preso = false; }); this.puesto = g.length;
     } else if (d.t === 'caza') { const V = this.V = vistaDe(pista, red, d.r, false); this.rivales = rivales; rivales[0].ubicarEn(V, 14, 0); rivales[0].corre = true; rivales[0].preso = false; }
     this.items = d.it ? d.it.map(([x, z]) => ({ x, z, y: pista.altura(x, z), ya: false })) : null;

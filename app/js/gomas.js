@@ -8,7 +8,7 @@ const CUBIERTAS = { // agarre en cada piso (1 = el de siempre), [seco, mojado]; 
   nieve: { n: 'De nieve', que: 'Tacos chicos, muchos cortes y clavos: agarran en nieve y hielo. En asfalto se gastan rápido.', $: 280, g: { pasto: [.95, .92], tierra: [.94, .92], arena: [.9, .9], roca: [.94, .9], asfalto: [.88, .84], nieve: [.98, .92], barro: [.92, .92] }, hunde: 1, vida: { asfalto: 2.6, roca: 2.2, nieve: .5 } }
 };
 const CADENAS = { $: 90, nieve: 1.06, barro: 1.12, duro: .8 }, VIDA_GOMA = 1700; // segundos a buen ritmo sobre tierra
-const GOMA_DE = c => ({ toro: 'lisa', kumo: 'lisa', gaviota: 'lisa', cometa: 'lisa', drift: 'lisa', monster: 'pantanera', truggy: 'pantanera', arenero: 'pantanera', tolva: 'pantanera', retro: 'pantanera', palam: 'pantanera', volca: 'pantanera' })[c] || 'mixta';
+const GOMA_DE = c => ({ toro: 'lisa', kumo: 'lisa', gaviota: 'lisa', cometa: 'lisa', rayo: 'lisa', avispa: 'lisa', flecha: 'lisa', drift: 'lisa', monster: 'pantanera', truggy: 'pantanera', arenero: 'pantanera', tolva: 'pantanera', retro: 'pantanera', palam: 'pantanera', volca: 'pantanera' })[c] || 'mixta';
 const conGomas = h => { if (!h.cub) h.cub = { t: GOMA_DE(h.c), d: h.viejo ? [.62, .56, .48, .54] : h.p.ruedas ? [1, 1, 1, 1] : [.7, .7, .6, .65] }; return h; };
 
 const Gomas = {
@@ -24,7 +24,7 @@ const Gomas = {
     const C = conGomas(h).cub, piso = this.pisoDe(a), G = CUBIERTAS[C.t], av = Math.abs(a.vel), cad = h.cad > 0, moj = SUELO.mojado, F = a.F, B = a.F0; this.piso = piso;
     const K = C.d.map(d => this.agarre(C.t, piso, moj, d, cad)), m = (K[0] + K[1] + K[2] + K[3]) / 4; this.k = m; this.m = this.m === undefined ? m : lerp(this.m, m, Math.min(1, dt * 7)); F.mu = B.mu * this.m; a.dibG = K.map(k => k / m); if (B.trepa) F.trepa = B.trepa * (C.t === 'pantanera' ? 1.2 : C.t === 'lisa' ? .85 : 1); F.hunde = B.hunde * lerp(1.15, 1, Math.min(1, m)) * (cad ? .9 : G.hunde);
     const duro = cad && piso !== 'nieve' && piso !== 'barro'; F.velMax = B.velMax * (cad ? duro ? .5 : .72 : 1); if (duro && a.piso && av > 1) a.bacheV = (a.bacheV || 0) + Math.sin((this.vib = (this.vib || 0) + av * dt * 9)) * Math.min(1.6, av * .16);
-    const ds = a.des || 0; a.pisoDuro = piso === 'asfalto' ? 1 : /arena|barro|nieve/.test(piso) ? 0 : .5; if (ds) F.velMax *= 1 - .28 * ds * a.pisoDuro;
+    if (a.clase.sup) { const [q, v] = FUERA[piso], al = a.clase.sup === 2 && piso === 'asfalto' ? .28 * clamp(av / 55, 0, 1) ** 2 : 0; F.mu *= q * (piso === 'asfalto' ? 1 - .2 * clamp(moj * 1.4, 0, 1) + al : 1); this.sv = lerp(this.sv ?? v, v, Math.min(1, dt * 2)); F.velMax *= this.sv; this.fuera = piso !== 'asfalto'; } const ds = a.des || 0; a.pisoDuro = piso === 'asfalto' ? 1 : /arena|barro|nieve/.test(piso) ? 0 : .5; if (ds) F.velMax *= 1 - .28 * ds * a.pisoDuro;
     if (!a.piso || dt <= 0) return null;
     // el dibujo se va andando, y mucho más rápido patinando o cruzado
     const ab = (G.vida[piso] ?? 1) * (1 + 2.5 * ds * a.pisoDuro), r = dt / VIDA_GOMA * ab * (av / 20), pat = (a.patina || 0) * dt / VIDA_GOMA * 9 * ab, lad = Math.min(1, a.derrape || 0) * dt / VIDA_GOMA * 5 * ab; let av2 = null;

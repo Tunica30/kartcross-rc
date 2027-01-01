@@ -17,7 +17,7 @@ class Voz { // un motor: cuatro capas grabadas a distintas vueltas, una se funde
       const de = this.marcha ? sube(this.marcha - 1) * .52 : 0, hasta = sube(this.marcha) * 1.03; obj = clamp((x - de) / (hasta - de), 0, 1.06); obj = Math.max(obj, a.aire > .08 ? gas * .9 : gas * .22);
     } else obj = Math.max(x, a.aire > .08 ? gas * .8 : 0);
     this.corte -= dt; this.rev += (obj - this.rev) * Math.min(1, dt * (this.corte > 0 ? 26 : 15)); this.carga += ((this.corte > 0 ? .1 : gas) - this.carga) * Math.min(1, dt * 11);
-    const f = lerp(m.min, m.max, this.rev) * (a.usando ? 1.06 : 1) * (1 + .006 * Math.sin(t * 5.1) + .004 * Math.sin(t * 8.3)); let i = 0; while (i < 2 && f > m.f[i + 1]) i++;
+    const f = lerp(m.min, m.max, this.rev) * (a.clase?.tono || 1) * (a.usando ? 1.06 : 1) * (1 + .006 * Math.sin(t * 5.1) + .004 * Math.sin(t * 8.3)); let i = 0; while (i < 2 && f > m.f[i + 1]) i++;
     const k = clamp(Math.log(f / m.f[i]) / Math.log(m.f[i + 1] / m.f[i]), 0, 1); this.capas.forEach((q, j) => { q.s.playbackRate.setTargetAtTime(clamp(f / q.f, .4, 2.2), t, .025); q.g.gain.setTargetAtTime(j === i ? Math.cos(k * 1.5708) : j === i + 1 ? Math.sin(k * 1.5708) : 0, t, .03); });
     const lej = 1 / (1 + (dist / 5) ** 2); this.fil.frequency.setTargetAtTime((420 + this.carga * 1500 + this.rev * 700) * (.35 + .65 * lej), t, .06);
     this.sal.gain.setTargetAtTime(vivo ? m.vol * (.20 + .34 * this.carga + .10 * this.rev) * (this.propio ? 1 : .55 * lej) : 0, t, .07); this.pan.pan.setTargetAtTime(clamp(lado, -1, 1) * .7, t, .08);
