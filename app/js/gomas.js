@@ -8,7 +8,7 @@ const CUBIERTAS = { // agarre en cada piso (1 = el de siempre), [seco, mojado]; 
   nieve: { n: 'De nieve', que: 'Tacos chicos, muchos cortes y clavos: agarran en nieve y hielo. En asfalto se gastan rápido.', $: 280, g: { pasto: [.95, .92], tierra: [.94, .92], arena: [.9, .9], roca: [.94, .9], asfalto: [.88, .84], nieve: [.98, .92], barro: [.92, .92] }, hunde: 1, vida: { asfalto: 2.6, roca: 2.2, nieve: .5 } }
 };
 const CADENAS = { $: 90, nieve: 1.06, barro: 1.12, duro: .8 }, VIDA_GOMA = 1700; // segundos a buen ritmo sobre tierra
-const GOMA_DE = c => ({ toro: 'lisa', kumo: 'lisa', gaviota: 'lisa', cometa: 'lisa', drift: 'lisa', monster: 'pantanera', truggy: 'pantanera', arenero: 'pantanera' })[c] || 'mixta';
+const GOMA_DE = c => ({ toro: 'lisa', kumo: 'lisa', gaviota: 'lisa', cometa: 'lisa', drift: 'lisa', monster: 'pantanera', truggy: 'pantanera', arenero: 'pantanera', tolva: 'pantanera' })[c] || 'mixta';
 const conGomas = h => { if (!h.cub) h.cub = { t: GOMA_DE(h.c), d: h.viejo ? [.62, .56, .48, .54] : h.p.ruedas ? [1, 1, 1, 1] : [.7, .7, .6, .65] }; return h; };
 
 const Gomas = {

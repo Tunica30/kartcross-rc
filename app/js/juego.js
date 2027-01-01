@@ -282,6 +282,7 @@ function camTv(dt) {
 
 // en la ciudad, la cámara no se mete adentro de los edificios
 function libreAtras(a, ang, D, y) {
+  if (a.x > 2000) { const s = Math.sin(ang), k = Math.cos(ang); for (let t = .4; t <= D; t += .2) if (Mina.i(a.x - s * t, a.z - k * t) < .45) return Math.max(.7, t - .2); return D; }
   const c = pista.ciudad; if (!c) return D; if (!pista.solidos) pista.solidos = c.L.filter(l => l.w > 5 && l.d > 5 && l.m !== 'autoE' && l.neg !== 'estacion'); const s = Math.sin(ang), k = Math.cos(ang);
   for (const l of pista.solidos) { if (Math.abs(l.x - a.x) > 34 || Math.abs(l.z - a.z) > 34) continue; const cr = Math.cos(l.r || 0), sr = Math.sin(l.r || 0); for (let t = 1.2; t <= D; t += .4) { const x = a.x - s * t - l.x, z = a.z - k * t - l.z; if (Math.abs(x * cr - z * sr) < l.w / 2 + .5 && Math.abs(x * sr + z * cr) < l.d / 2 + .5) { D = Math.max(1.6, t - .4); break; } } }
   if (AV.on) for (let t = 1; t <= D; t += .2) if (Abuelo.tapa(a.x - s * t, a.z - k * t)) return Math.max(1.6, t - .3); return D;
@@ -307,6 +308,7 @@ function ponerCam(dt, salto) {
       cam.lookAt(yy.x + Math.sin(camAng) * 4.5, lerp(yy.y, camP.y - 2.9 * yy.clase.lejos, .5) + .95 * yy.clase.lejos, yy.z + Math.cos(camAng) * 4.5); cam.fov = 58 + v * .28 + (yy.usando ? 5 : 0) - 12 * Choque.zoom;
     }
   }
+  if (cam.position.x > 2000) cam.position.y = Math.min(cam.position.y, Mina.techo(cam.position.x, cam.position.z) - .3);
   if (sacude > .01 && cq !== 2) { cam.position.x += (Math.random() - .5) * sacude * .1; cam.position.y += (Math.random() - .5) * sacude * .1; sacude *= Math.exp(-9 * dt); }
   cam.updateProjectionMatrix();
 }
@@ -336,10 +338,10 @@ function tablaHud() {
 const Radar = {
   capas(R) { return this.cap ||= [g => { g.beginPath(); g.arc(0, 0, R, 0, 7); g.shadowColor = '#000b'; g.shadowBlur = 12; g.fillStyle = '#4d5a3a'; g.fill(); }, g => { const m = g.createLinearGradient(0, -R, 0, R); m.addColorStop(0, '#f2f4f6'); m.addColorStop(.5, '#5d6268'); m.addColorStop(1, '#c6cbd0'); g.beginPath(); g.arc(0, 0, R, 0, 7); g.lineWidth = 9; g.strokeStyle = '#15171c'; g.stroke(); g.beginPath(); g.arc(0, 0, R + 4, 0, 7); g.lineWidth = 4; g.strokeStyle = m; g.stroke(); }].map(f => { const c = document.createElement('canvas'); c.width = c.height = 440; const g = c.getContext('2d'); g.translate(220, 220); f(g); return c; }); },
   z: 1.5, giro: 0, dibujar(marcas, D) {
-    const g = $('radar').getContext('2d'), R = 208, v = Math.abs(quien().vel); this.z += (lerp(1.75, 1.05, clamp(v / 32, 0, 1)) - this.z) * .03; const z = this.z, t = this.giro = quien().ang - Math.PI; g.clearRect(0, 0, 440, 440); g.save(); g.translate(220, 220); g.drawImage(this.capas(R)[0], -220, -220); g.beginPath(); g.arc(0, 0, R, 0, 7); g.save(); g.clip(); g.rotate(t); g.scale(z, z); g.translate(-quien().x, -quien().z); g.drawImage(plano, -pista.W / 2, -pista.H / 2, pista.W, pista.H); marcas(g, 1.75 / z); g.restore();
+    const g = $('radar').getContext('2d'), R = 208, v = Math.abs(quien().vel); this.z += (lerp(1.75, 1.05, clamp(v / 32, 0, 1)) - this.z) * .03; const z = this.z, t = this.giro = quien().ang - Math.PI; g.clearRect(0, 0, 440, 440); g.save(); g.translate(220, 220); g.drawImage(this.capas(R)[0], -220, -220); g.beginPath(); g.arc(0, 0, R, 0, 7); g.save(); g.clip(); g.rotate(t); g.scale(z, z); g.translate(-quien().x, -quien().z); Mina.dentro ? Mina.pintarMapa(g) : g.drawImage(plano, -pista.W / 2, -pista.H / 2, pista.W, pista.H); marcas(g, 1.75 / z); g.restore();
     g.drawImage(this.capas(R)[1], -220, -220);
     const cn = Math.cos(t - Math.PI / 2), sn = Math.sin(t - Math.PI / 2); g.beginPath(); g.arc(cn * R, sn * R, 15, 0, 7); g.fillStyle = '#d3202b'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = '800 21px "Barlow Condensed",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', cn * R, sn * R + 1);
-    if (Dia.on) { g.beginPath(); g.roundRect(-52, R - 46, 104, 40, 20); g.fillStyle = '#15171ce0'; g.fill(); g.fillStyle = Dia.nk > .5 ? '#a9c4ff' : '#ffe08a'; g.font = '700 30px "Barlow Condensed",sans-serif'; g.fillText(Dia.texto(), 0, R - 25); }
+    if (Mina.dentro) { g.beginPath(); g.roundRect(-70, R - 46, 140, 40, 20); g.fillStyle = '#15171ce0'; g.fill(); g.fillStyle = '#ffce8a'; g.font = '700 30px "Barlow Condensed",sans-serif'; g.fillText(`${Math.max(0, Math.round(-quien().y / 6 * 10) / 10).toLocaleString('es-AR')} m abajo`, 0, R - 25); } else if (Dia.on) { g.beginPath(); g.roundRect(-52, R - 46, 104, 40, 20); g.fillStyle = '#15171ce0'; g.fill(); g.fillStyle = Dia.nk > .5 ? '#a9c4ff' : '#ffe08a'; g.font = '700 30px "Barlow Condensed",sans-serif'; g.fillText(Dia.texto(), 0, R - 25); }
     if (D) { const x = D.x - quien().x, y = D.z - quien().z, X = (x * Math.cos(t) - y * Math.sin(t)) * z, Y = (x * Math.sin(t) + y * Math.cos(t)) * z; if (Math.hypot(X, Y) > R - 12) { g.rotate(Math.atan2(Y, X)); g.translate(R - 20, 0); g.beginPath(); g.moveTo(17, 0); g.lineTo(-10, 13); g.lineTo(-4, 0); g.lineTo(-10, -13); g.closePath(); g.fillStyle = '#ffd21f'; g.strokeStyle = '#15171c'; g.lineWidth = 3.5; g.stroke(); g.fill(); } } g.restore();
   }
 };

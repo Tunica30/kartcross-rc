@@ -24,10 +24,11 @@ function armarNoche(pista, esc, cal, postes) {
     postes, luces: () => [hz, ch, ...conos],
     paso(autos, yo, cam, nk = 1) {
       const pr = nk > .02; hz.visible = pr; mh.uniforms.k.value = .11 * nk; mc.uniforms.k.value = .075 * nk; mCh.uniforms.k.value = .16 * nk; foco.material.color.setRGB(.35 + 8.65 * nk, .35 + 7.85 * nk, .33 + 6.27 * nk); mio.intensity = fMio * nk;
+      const pone = (l, a) => { const [fx, fy, fz] = a.clase.faros, m = a.modelo.chasis.matrixWorld; F.set(0, fy + .05, fz + .3).applyMatrix4(m); T.set(0, fy - .75, fz + 9).applyMatrix4(m); if (l) { l.position.copy(F); l.target.position.copy(T); } };
+      if (pista.abierto && Mina.dentro) { Mina.faros(torres, mio, rivales, pone, cam, fMio); conos.forEach(m => { m.visible = false; }); return; } torres.forEach(l => { l.angle = .95; l.distance = 30; l.color.set('#ffdfae'); }); rivales.forEach(l => { l.angle = .5; l.distance = 34; l.color.set('#eaf1ff'); });
       const c = cam.position, cx = yo ? (yo.x + c.x) / 2 : c.x, cz = yo ? (yo.z + c.z) / 2 : c.z, o = postes.map(p => ({ p, d: p.f?.roto ? 1e6 : Math.hypot(p.x - cx, p.z - cz) })).sort((a, b) => a.d - b.d), corte = o[nT]?.d ?? 99;
       torres.forEach((l, i) => { const q = o[i]; if (!q) return; l.position.set(q.p.x, q.p.y + ALTO, q.p.z); l.target.position.set(q.p.mx, q.p.my, q.p.mz); l.intensity = 520 * nk * suave(0, 7, corte - q.d); });
       while (conos.length < autos.length) { const m = new THREE.Mesh(gc, mc); m.frustumCulled = false; esc.add(m); conos.push(m); }
-      const pone = (l, a) => { const [fx, fy, fz] = a.clase.faros, m = a.modelo.chasis.matrixWorld; F.set(0, fy + .05, fz + .3).applyMatrix4(m); T.set(0, fy - .75, fz + 9).applyMatrix4(m); if (l) { l.position.copy(F); l.target.position.copy(T); } };
       conos.forEach((m, i) => { const a = autos[i]; m.visible = pr && !!a && a.modelo.grupo.visible !== false; if (!m.visible) return; pone(null, a); m.position.copy(F); m.lookAt(T); });
       if (yo) { yo.modelo.grupo.updateMatrixWorld(true); pone(mio, yo); }
       const r = autos.filter(a => a !== yo).map(a => ({ a, d: Math.hypot(a.x - c.x, a.z - c.z) })).sort((a, b) => a.d - b.d); rivales.forEach((l, i) => { const q = r[i]; if (!q) { l.intensity = 0; return; } pone(l, q.a); l.intensity = 200 * nk * suave(0, 5, (r[nR]?.d ?? 80) - q.d) * suave(75, 50, q.d); });

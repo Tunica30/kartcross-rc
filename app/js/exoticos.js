@@ -21,9 +21,12 @@ CLASES.push(
     fis: { ejeDel: 1.04, ejeTra: .96, medioAncho: .80, inercia: 1.1, pesoDel: .50, alto: .25, mu: 1.0, empuje: 29, velMax: 33, freno: 26, picoY: .16, resbala: .90, trompa: 1.16, trac4: .36, centro: 2.5, hunde: .95, despeje: .14, balanceo: .7, dureza: 1.3 } },
   { id: 'arenero', nombre: 'El Arenero', corto: 'Arenero', detalle: 'Caños, gomas anchas y motor atrás: en los médanos flota', pre: 'arenero_', motor: 'kart', ruedas: rds(.84, .38, 1.12, .24, .86, .48, -.98, .40), lejos: 1.08, masa: .85, radio: .92, cam: [1.28, .06, .8], caja: [1.2, 1.7, 1.75], antena: null, techo: 1.52, faros: [.30, .80, 1.10], llanta: '#f0c21c',
     fis: { ejeDel: 1.12, ejeTra: .98, medioAncho: .86, inercia: 1.05, pesoDel: .48, alto: .30, mu: .94, empuje: 27, velMax: 30.5, freno: 22, trompa: 1.28, hunde: .48, despeje: .24, balanceo: 1.15, dureza: .95 } }
+,
+  { id: 'tolva', util: 1, nombre: 'Tolvita minera', corto: 'Tolvita', detalle: 'Chica y lenta, con una tolva atrás: carga 350 kilos y entra en la mina', pre: 'tolva_', motor: 'monster', ruedas: rds(.60, .34, .84, .24, .62, .40, -.74, .30), lejos: 1.0, masa: 1.1, radio: .84, cam: [1.44, -.02, .7], caja: [.95, 1.8, 1.5], antena: null, techo: 1.74, faros: [.34, .72, 1.40], llanta: '#f0c21c',
+    fis: { ejeDel: .84, ejeTra: .74, medioAncho: .62, inercia: 1.0, pesoDel: .48, alto: .34, mu: .98, empuje: 21, velMax: 19, freno: 24, trompa: 1.2, trac4: .5, hunde: .6, despeje: .24, balanceo: 1.0, dureza: 1.1 } }
 );
-const CALLE_PINTA = { pulga: { a: '#7fb8ad', b: '#f4efe0', num: 6 }, chata: { a: '#2f5d50', b: '#efe6cf', num: 51 }, lobo: { a: '#e9edf1', b: '#16d67a', num: 9 }, arenero: { a: '#f2b705', b: '#23262b', num: 27 } };
-const CLASES_B = CLASES.filter(c => !c.exo);
+const CALLE_PINTA = { tolva: { a: '#f2a900', b: '#22252a', num: 35 }, pulga: { a: '#7fb8ad', b: '#f4efe0', num: 6 }, chata: { a: '#2f5d50', b: '#efe6cf', num: 51 }, lobo: { a: '#e9edf1', b: '#16d67a', num: 9 }, arenero: { a: '#f2b705', b: '#23262b', num: 27 } };
+const CLASES_B = CLASES.filter(c => !c.exo && !c.util);
 const EXO_PINTA = { toro: { a: '#14151a', b: '#b9bfc8', c: '#b9bfc8', cal: 1, num: 70 }, kumo: { a: '#ff6a13', b: '#15171c', num: 34 }, gaviota: { a: '#c3c8ce', b: '#2a2d33', ac: 2, num: 88 }, monte: { a: '#f3f0e6', b: '#ffc21a', num: 4 }, cometa: { a: '#0f63ff', b: '#eef2f6', ac: 2, num: 1 } };
 const EXO_COMO = { toro: 'Está desarmado: sus cinco piezas están repartidas por el mundo.', kumo: 'Se gana ganando las tres carreras nocturnas de la ciudad.', gaviota: 'Dicen que aparece algo raro en el aeródromo, de noche.', monte: 'Se gana saliendo primero en el pinar, el cañadón y los médanos.', cometa: 'Es el premio de la final del nevado.' };
 // el auto exótico va con todas las piezas buenas

@@ -22,6 +22,8 @@ const Tierra = {
   marca(i0, j0, i1, j1) { // zona para volver a dibujar y para que se desmorone
     for (let j = j0 >> 3; j <= j1 >> 3; j++) for (let i = i0 >> 3; i <= i1 >> 3; i++) { const k = j * 1024 + i; this.act.set(k, 14); this.pint.set(k, 1); }
   },
+  // pozo redondo con borde levantado, para las explosiones. Solo en suelo blando
+  pozo(x, z, r, h) { if (!this.on || !this.tipo(x, z)) return; const c = this.c, i0 = Math.floor((x + this.O - r * 1.5) / c), i1 = Math.ceil((x + this.O + r * 1.5) / c), j0 = Math.floor((z + this.O - r * 1.5) / c), j1 = Math.ceil((z + this.O + r * 1.5) / c); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = Math.hypot(i * c - this.O - x, j * c - this.O - z) / r; if (d < 1.5) this.suma(i, j, d < 1 ? -h * (1 - d * d) : h * .5 * Math.sin((d - 1) * 6.28) * (1.5 - d) * 2); } this.marca(i0, j0, i1, j1); },
   // una rueda: rumbo (ux, uz), medio ancho, avance desde la última vez, cuánto patinó, y peso relativo (1 = kart, 3 = camión)
   rueda(x, z, ux, uz, an, avance, patin, peso, mat) {
     const m = this.MAT[mat]; if (!m) return; const R = an + .6, c = .25, O = this.O, i0 = Math.floor((x - R + O) * 4), i1 = Math.ceil((x + R + O) * 4), j0 = Math.floor((z - R + O) * 4), j1 = Math.ceil((z + R + O) * 4), P = m.hondo * Math.pow(peso, .62), PM = Math.min(1.1, P * 2), av = Math.min(1, avance / .3), cav = Math.min(.05, Math.abs(patin) * .012 * m.suelta), sg = Math.sign(patin) || 1; let sac = 0, tir = 0, wb = 0, wa = 0; const B = this.B ||= new Float32Array(1024), A = this.A ||= new Float32Array(1024); let n = 0;

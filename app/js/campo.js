@@ -90,7 +90,7 @@ function linea(P, cerrado) {
 }
 function velocidades({ N, en, P, ds }) { const L = new Float32Array(N), V = new Float32Array(N); for (let i = 0; i < N; i++) { const s = (en(i + 6).h - en(i).h) / 6; V[i] = Math.min(30, Math.sqrt(24 / Math.max(.012, Math.abs(P[i].ks)))) * (1 - clamp(-s * 1.2, 0, .3)); } for (let r = 0; r < 2; r++) for (let i = N - 1; i >= 0; i--) V[i] = Math.min(V[i], Math.sqrt(V[(i + 1) % N] ** 2 + 2 * 16 * ds)); return { L, V }; }
 let CAMPO_HECHO = null; // el terreno es siempre el mismo: se arma una vez y se reusa
-function crearCampo(def) { if (!CAMPO_HECHO) CAMPO_HECHO = armarCampo(def); const c = CAMPO_HECHO; c.zonas.forEach(z => z.reiniciar?.()); Tierra.vaciar(); return c; }
+function crearCampo(def) { if (!CAMPO_HECHO) { CAMPO_HECHO = armarCampo(def); if (typeof Mina !== 'undefined') Mina.enchufar(CAMPO_HECHO); } const c = CAMPO_HECHO; c.zonas.forEach(z => z.reiniciar?.()); Tierra.vaciar(); return c; }
 
 function armarCampo(def) {
   const W = 2160, H = 2160, borde = W / 2 - 19, celda = .75, nx = W / celda + 1, nz = nx, rnd = azar(4411), t0c = performance.now(), n1 = ruido2(3), n2 = ruido2(17), n3 = ruido2(29);

@@ -17,7 +17,7 @@ const ACCESORIOS = [
   { id: 'techo', nombre: 'Techo', op: [['Nada', 0], ['Portaequipaje', 220], ['Toma de aire', 340]] }, { id: 'defensa', nombre: 'Defensa', op: [['Nada', 0], ['De caño', 300], ['Con malacate', 760]] }, { id: 'neon', nombre: 'Luz de abajo', op: [['Nada', 0], ['Azul', 420], ['Verde', 420], ['Violeta', 420]] }
 ];
 const PRECIO_PINTURA = { a: 80, b: 60, ac: 140, cal: 160, c: 40, ll: 90, num: 20 };
-const NAFTA = { kart: 1, monster: 1, rally: 1, camion: 1, toro: 1, kumo: 1, monte: 1, pulga: 1, chata: 1, arenero: 1 }, esNafta = c => !!NAFTA[c]; // los demás son eléctricos
+const NAFTA = { kart: 1, monster: 1, rally: 1, camion: 1, toro: 1, kumo: 1, monte: 1, pulga: 1, chata: 1, arenero: 1, tolva: 1 }, esNafta = c => !!NAFTA[c]; // los demás son eléctricos
 const CARGA = { nafta: { dura: 520, precio: 130, seg: 5, cap: 50, u: 'L', un: 'litro' }, elec: { dura: 380, precio: 55, seg: 9, cap: 50, u: 'kWh', un: 'kWh' } };
 const energiaDe = c => CARGA[esNafta(c) ? 'nafta' : 'elec'];
 // catálogo de las concesionarias. Lo que no está acá se consigue ganando o encontrándolo
