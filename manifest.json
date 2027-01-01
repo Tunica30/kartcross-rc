@@ -1,8 +1,8 @@
 {
-"version": "1.21.0",
-"ref": "e197965a0d6d2f20f5a24c22be50cd18b54e1876",
+"version": "1.21.1",
+"ref": "0e2d9b7d04f7d3be42ea917e019b63537505abb0",
 "electron": "45.8.3",
-"notas": "Carreras de aviones con amigos, viajar de acompa\u00f1ante, piezas que se arrancan del veh\u00edculo propio, pista de prueba y elevador en tu terreno",
+"notas": "La barra de construir ya no queda tapada por el mapa, la pausa abre arriba con Seguir a mano y la pantalla Teclado muestra todas las teclas",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-65063,
-"55d9508532a779dfd49693cb41e95fd3d9b4b8bdb2d662b17ff225791fdb527b"
+65579,
+"5aac691a214cd23862785c2791ebdc11dc211f4362b0281fceef5527b9184e69"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1209,8 +1209,8 @@
 "8852bb409fac7da5046d77b37c51d6829e6f451e933d81bfa0651f04a1bfe49b"
 ],
 "app/js/casa.js": [
-45825,
-"a7fb748d6c1cc2254cb9bb66c102fa20d1a43f976ac38b47f9c9f110d8f993ed"
+45896,
+"be683a924714843063aec61270f81d5b25c77f182aac0c48ea7033b393e0faf1"
 ],
 "app/js/castillo.js": [
 45234,
@@ -1305,8 +1305,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-98714,
-"645371b34a11f77be820fec19fa280278197984fdba786f653ca8f7596ce0193"
+99654,
+"97567ce8148fefb0f811bd2053476569ba3dab538914bb6a42b06b11666ae55d"
 ],
 "app/js/jugadores.js": [
 45644,
@@ -1369,8 +1369,8 @@
 "384c56cd91dbdf38d66057dfb9b3e92dad93a8462166d3a052c6010f4208754f"
 ],
 "app/js/poderes.js": [
-8591,
-"87a9fae0f48c385009213f98162764f5bfbad3ca67001e673dda3dd4d63ca2c9"
+8662,
+"1cd2501072f77872cb56afa02534c4a805ba1d7c57b9d2683da55989fd341f6e"
 ],
 "app/js/post.js": [
 15984,
@@ -1429,8 +1429,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-310,
-"023dd6e8b5d573817d0dd3f49f9e85d69090780b77f048505dc95f5366a7d3b3"
+308,
+"2eeb1cda8bb60f8158ef6063f0c285767badb2474912032b8c72c4e153a909a3"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1650,7 +1650,7 @@
 ],
 "app/package.json": [
 105,
-"1216436573b927de7d38dc32b145c28a1221f97029b9d85be85d7268e8688bcd"
+"1e0041496cb287e7ca654de965353d8837c37fc298c0e5400575cdb5e9621034"
 ],
 "app/preload.js": [
 774,
