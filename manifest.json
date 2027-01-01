@@ -1,20 +1,20 @@
 {
-"version": "1.18.0",
-"ref": "e9715469728e565671f6a9b0381ac14afa07d477",
+"version": "1.19.0",
+"ref": "a315d0aa142896b002dbfb72d69b6ad69e2d8781",
 "electron": "45.8.3",
-"notas": "El castillo de la cumbre: guardias, arqueros, g\u00e1rgolas, un capit\u00e1n, cofres y ballestas. Y el drag\u00f3n, que suelta poderes para tus veh\u00edculos",
+"notas": "Rally de tres etapas con hoja de ruta en pantalla, la huella de barro extremo y la soga para remolcar a un encajado o a un amigo",
 "archivos": {
 "app/actualizar.js": [
 4664,
 "1b7f42b0f80cf76cdbb0361f2b30e7ecb16ceb33401d8322dc19d24e35f9422f"
 ],
 "app/datos/campo.gz": [
-31241831,
-"f19b1398ebfe39432eae6a4c8e45b882afaa06f35ecea5ab701a28c9d16eec6e"
+31469105,
+"15aaf4bed29ea758381e5ef70505b5db401d8683b87ea53097a502df77c0843f"
 ],
 "app/datos/mapa.jpg": [
-1204039,
-"443286899ce4d89a4d9e7aefc55c06b83abef1ced1740cba26fb3fd2216569c3"
+1234207,
+"ea4df89a56a66e57609f895d53abb6499ebdbcf5adb52c2b581119a713eb659b"
 ],
 "app/efectos/Texture/Particle_Hard.png": [
 5737,
@@ -1149,8 +1149,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-60487,
-"741531357ec6f1e2bfe764ef83850561e5331ffc05c69e3d4ad080c40078ad28"
+62112,
+"168af574063621401a244de23240c6d667b2e6377534a62c96c136f0526a79fe"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1189,8 +1189,8 @@
 "4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-59138,
-"418d6d5a34c8326491b151aa34bee3e5b5868d4ab9db82f59a20930bfd188d9b"
+59794,
+"ef03b2b7f16de9995c2355b86dcecccd38bf665fdf6372c8ba9672098aa58b4c"
 ],
 "app/js/bosque.js": [
 10704,
@@ -1201,8 +1201,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-68438,
-"45bebe2b2cdca83f956b122fa09865419bc84f8ff69688ea62594ec5e7a9f6d4"
+70891,
+"998937902ab1ce5db38d4494ac2b08d17c31c8f57ccaa4cfd421d0f8f786a296"
 ],
 "app/js/casa.js": [
 45862,
@@ -1293,8 +1293,8 @@
 "f1b60360c005003864c057837ec6e9d96c2122486d87bd9643bcca327b9d956d"
 ],
 "app/js/historia.js": [
-40515,
-"cd557b529929612bed8b19ad89e6b15f4d3a29b8410e6a71de4fa4f6b090f38f"
+43455,
+"c2dd56f81fbbdf214ffcf555ec15bec01712ad9aecbc10c22637534e74cc94d5"
 ],
 "app/js/jolt.min.js": [
 4016607,
@@ -1372,6 +1372,10 @@
 10165,
 "874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
 ],
+"app/js/rally.js": [
+24923,
+"d5f54f13d0ae4f3cdb09283f51e70a46a722d8a414eb2c96e00785c331344720"
+],
 "app/js/recetas.js": [
 54071,
 "438d99447040970cb39587e6893f4fc412e06e7b532cc4dc18dcb45e767a8dbc"
@@ -1413,8 +1417,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-311,
-"737d87fe2e01d0ca3b588193763bf3983af009b7affe7237445cb3fb5cc35d4f"
+297,
+"8d262eab658e380e6ae874d85f346928ce4cead97699e7d758bb2ebac813fb40"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1630,7 +1634,7 @@
 ],
 "app/package.json": [
 105,
-"a6e597f6c4e5594a456722e7a4dd570b817010e890c1957bc61ee3573cc9463f"
+"fc94f1c339e357f932aded25a0dd49c5bf95d532b86a4ac56b7ed94676bd72df"
 ],
 "app/preload.js": [
 774,
