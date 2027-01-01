@@ -1,8 +1,8 @@
 {
-"version": "1.10.0",
-"ref": "7a3f609102416a33159ac9f9bec33d6c53a7899b",
+"version": "1.10.1",
+"ref": "868b91a151d12a6f2e3964b98ad63944a879d31e",
 "electron": "45.8.3",
-"notas": "El mapa es una vez y media m\u00e1s grande: autopista de cuatro carriles, dos pueblos con negocios, un lago con isla, cumbres nevadas y una meseta. Lo que conoc\u00edas sigue en su lugar",
+"notas": "Personaje nuevo: cara, pelo, manos y ropa mucho m\u00e1s realistas, y movimientos m\u00e1s fluidos al caminar, correr, saltar y usar herramientas",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1165,8 +1165,8 @@
 "7042d04b53dd51ff95ca0d3d799bcefd5d52ad024c7a5a921847426a20357b44"
 ],
 "app/js/apie.js": [
-67072,
-"0621eed7919be7ae5c4b143fded20fc618e67ca502b10a57f3881e30e8553062"
+72936,
+"3e69637c997a7625f4c5f2aef894a4d9efa6acfa82c672b909bd5111bab38cd9"
 ],
 "app/js/armas.js": [
 21817,
@@ -1369,8 +1369,8 @@
 "f5e681dfec831e73520fec7ca5eb2915007dfc9f9c53fdf2965fe2119a420279"
 ],
 "app/js/version.js": [
-347,
-"e1b0907cb2244228b91e47a31504f87973ddec13a43b4612e1c2400a38e47dc3"
+306,
+"56b6004dca34a8f9801be4b7aedc8c974ca92ff2e9fa50c99f1f63011339e758"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1497,8 +1497,8 @@
 "b87d08756e00c60e79f0efa0e0934bd04d7b9b8316358edf467f6b3ed3cb5310"
 ],
 "app/modelos/personaje.glb": [
-1829200,
-"20e09df1ec46f190e0e37fea055851aedde0a96599110478bd51837f98686c17"
+14002540,
+"d7c518db81746197fef1dfa223ac1d15f149365fd389fddeb273e75d8c253604"
 ],
 "app/modelos/publico.glb": [
 322892,
@@ -1550,7 +1550,7 @@
 ],
 "app/package.json": [
 105,
-"8d70e0a4de7a8a91fb91d0e2b0cf53e8bb4836d47fc3f511c34fbcfef4489a38"
+"6d025859b391da0adafe460596c6e8acd26d89a71a3f1116dd4633f2d7a12d37"
 ],
 "app/preload.js": [
 490,
