@@ -1,8 +1,8 @@
 {
-"version": "1.20.0",
-"ref": "e4f5fe12d390d7d3a5fe422f10761a916c4691b6",
+"version": "1.20.1",
+"ref": "ef50245b3ab3fa1dade5ac94cc1f4c449aa51396",
 "electron": "45.8.3",
-"notas": "Aviones: ultraligero, h\u00e9lice, turbina y jet, con hangar, carreras por aros, globos, duelos y paraca\u00eddas",
+"notas": "Arreglada la pantalla negra al subir a los aviones, menos trabajo para la compu, suspensi\u00f3n por rueda, reflejos del lugar y desenfoque de los otros autos",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1177,8 +1177,8 @@
 "6f2a105d82a57b471ce37428ac723c29a26075e2c7435c633309524f30cb8331"
 ],
 "app/js/auto.js": [
-42931,
-"e9578ea0778beabd8ce1ea858e8628697ff9a82f98ce7ae6591c782833c5a630"
+44146,
+"b7af2eec5f5dc9a873bb44ad7439407640954360dfc8f8d592e3b1acbfeacdf3"
 ],
 "app/js/autopista.js": [
 15375,
@@ -1189,12 +1189,12 @@
 "4cb41f6b5adca345fa54298ed5cdd92059057be14b0e9731ade05fd193702538"
 ],
 "app/js/aventura.js": [
-59814,
-"cc80396d26ae6a314a05b2a9014cefc57516490b79c41f6a44b553cec078fdd4"
+60513,
+"f5ea41e963da13e3d6f2208f0166bc47cd3701643b575e0a2cc44197d1868014"
 ],
 "app/js/aviones.js": [
-61975,
-"62122deae1ea0727a1555fcd3d638ae591a1dd67f2a1ea134d71150f2356a935"
+62909,
+"82661ab40f985f38c745f6891c421f46299c738ae349a6df7bc5673117ae0328"
 ],
 "app/js/bosque.js": [
 10704,
@@ -1205,8 +1205,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-71343,
-"9fe72ca59c76599fcf86cda4aae1a11e14bdbec443c36308043f30bc0030fd01"
+72956,
+"6b67aa58a0abef6f5ed36a0ebc91a11d2a5e19ae66b57e9fb5272e8de5e6e5e6"
 ],
 "app/js/casa.js": [
 45862,
@@ -1257,8 +1257,8 @@
 "2b6525fc9a35865d7d14f833493e4b6680a2ae9c3786cf415218e704790dfa0e"
 ],
 "app/js/economia.js": [
-5300,
-"d5ce86f60f00d73366b429f26f76bc2f477228d6277a19bdd9550fe0a6208b6c"
+5309,
+"9c8cb4de72db6d34aef51be475d18e6e8473582db1cf3696d217af15c681643a"
 ],
 "app/js/editor.js": [
 11844,
@@ -1297,16 +1297,16 @@
 "f1b60360c005003864c057837ec6e9d96c2122486d87bd9643bcca327b9d956d"
 ],
 "app/js/historia.js": [
-43455,
-"c2dd56f81fbbdf214ffcf555ec15bec01712ad9aecbc10c22637534e74cc94d5"
+43467,
+"116e3c098dd41d1e001b343762b867273658738964241625d25870d94ad2996d"
 ],
 "app/js/jolt.min.js": [
 4016607,
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-98638,
-"7f57718dab1ed67f9e8c80bedae26a6361de48519aa368de44adab44b01c6d7b"
+98667,
+"825f56264efe2f6e75f52cfdd630fa51653958f340706e76578c5ff559390cee"
 ],
 "app/js/jugadores.js": [
 45340,
@@ -1341,8 +1341,8 @@
 "e0a7fdba07e8f665f6d458c5acc1302a3fd9ee0f98be2fb7aad4f1509939f637"
 ],
 "app/js/mundo.js": [
-49396,
-"c7d51c20decc0431fb09dd707510b7a694e2a318f45e2fb4c08da68d690b9c94"
+52582,
+"81c821a6258dec0ab2e9bff8ed4eda3de8cfddfbb2f03c6875ce6bd127af2f10"
 ],
 "app/js/noche.js": [
 7807,
@@ -1369,8 +1369,8 @@
 "87a9fae0f48c385009213f98162764f5bfbad3ca67001e673dda3dd4d63ca2c9"
 ],
 "app/js/post.js": [
-13723,
-"7eff419e1c05f609502f5e456ab128eccff58662407411acc2da032be2e8d8aa"
+15984,
+"f57d636adae917db88f49585adfb0101d67f6ca31b1942bacc612b8fe6e13c5c"
 ],
 "app/js/progreso.js": [
 10165,
@@ -1385,8 +1385,8 @@
 "438d99447040970cb39587e6893f4fc412e06e7b532cc4dc18dcb45e767a8dbc"
 ],
 "app/js/recursos.js": [
-34500,
-"20eda486624968ef3275ea707e72ffd5357f0f7008d387bfa8dbfe55457f8515"
+34397,
+"6e2a3201fe9bb2835c0214a3c6d942d1a0ddde2f12841990d0d6977262ea8020"
 ],
 "app/js/rotos.js": [
 4702,
@@ -1421,8 +1421,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-274,
-"82ff5937a3150edfbd3c0a1474fb7b478d27fc3ac7771d3904ffa91a20080101"
+323,
+"389d926b569ff41b1d21d828e02cce9546c91dd0ad8c7cbec68c2d2d72c176ab"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1441,8 +1441,8 @@
 "ef933700cb231b1f59856b486ea87225db3a07dc9d2bf2193daabd35dd1d08ae"
 ],
 "app/js/zonas.js": [
-5709,
-"729654b47edb1cd474495a8209d5d03f2c10b7d99fb5b884f0067959e146dc38"
+5850,
+"5ee81006503959d7c5ffd94bd44a64c7473d87e32e1d0c8074b98f2f4a43d1d7"
 ],
 "app/main.js": [
 3205,
@@ -1642,7 +1642,7 @@
 ],
 "app/package.json": [
 105,
-"c9083582a0c80353119f2ac884631d8d12c0873b8e1b96d4d6ab7cfda722222e"
+"4153f3a420e53f6ea5e342fd1e37853d579281b642ed1b442c13a76ba85a3fa3"
 ],
 "app/preload.js": [
 774,
