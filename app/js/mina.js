@@ -58,7 +58,7 @@ const Mina = {
   grad(x, z) { const e = .6, a = this.i(x + e, z) - this.i(x - e, z), b = this.i(x, z + e) - this.i(x, z - e), l = Math.hypot(a, b) || 1; return [a / l, b / l]; },
   // ---------- reemplaza al campo cuando algo está acá abajo
   enchufar(P) {
-    if (P.conMina) return; P.conMina = true; const w = (k, f) => { const g = P[k].bind(P); P[k] = (x, z) => x > 2000 ? f(x, z) : g(x, z); };
+    if (P.conMina) return; P.conMina = true; const w = (k, f) => { const g = P[k].bind(P); P[k] = (x, z, ...o) => x > 2000 ? f(x, z, ...o) : g(x, z, ...o); };
     w('altura', (x, z) => this.piso(x, z)); w('pendiente', () => .12); w('suelo', () => 3); w('humedo', () => 0); w('comarca', () => 'La mina'); w('aPista', () => 30); w('libre', (x, z) => this.i(x, z) > 1.5);
     const z0 = P.zonaEn.bind(P), l0 = P.limites.bind(P); P.zonaEn = (s, a) => a && a.x > 2000 ? null : z0(s, a); P.limites = (a, dt) => a.x > 2000 ? this.limites(a, dt) : l0(a, dt);
   },
