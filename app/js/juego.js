@@ -300,7 +300,7 @@ function ponerCam(dt, salto) {
   const v = Math.abs(yy.vel), k = r => salto ? 1 : 1 - Math.exp(-r * dt);
   if (cq === 1) {
     yy.modelo.grupo.updateMatrixWorld(true); const m = yy.modelo.chasis.matrixWorld;
-    const [cy, cz, my] = yy.clase.cam; cam.position.set(0, cy, cz).applyMatrix4(m); mirar.set(0, my, 6 + cz).applyMatrix4(m); cam.up.set(0, 1, 0).transformDirection(m).lerp(new THREE.Vector3(0, 1, 0), .5).normalize(); cam.lookAt(mirar); cam.fov = 74 + v * .25;
+    const [cy, cz, my] = yy.clase.cam; cam.position.set(0, cy, cz).applyMatrix4(m); mirar.set(0, my, 6 + cz).applyMatrix4(m); cam.up.set(0, 1, 0).transformDirection(m).lerp(new THREE.Vector3(0, 1, 0), .5).normalize(); cam.lookAt(mirar); if (estado !== 'repe' && (Vis.a || Vis.p)) { cam.rotateY(clamp(Vis.a, -2.7, 2.7)); cam.rotateX(-clamp(Vis.p, -.6, .8)); } cam.fov = 74 + v * .25;
   } else {
     cam.up.set(0, 1, 0);
     if (cq === 2 && pista.abierto) { // dron: alto y atrás, mirando el terreno
@@ -309,9 +309,9 @@ function ponerCam(dt, salto) {
       const P = mundo.torre, d = Math.hypot(yy.x - P.x, yy.z - P.z); cam.position.copy(P); const o = new THREE.Vector3(yy.x + yy.vx * .15, yy.y + .5, yy.z + yy.vz * .15); mirar.lerp(o, k(9)); cam.lookAt(mirar); cam.fov = clamp(1500 / d, 14, 52);
     } else {
       const dir = v > 4 && yy.vel > 0 ? Math.atan2(yy.vx, yy.vz) : yy.ang; camAng += envolver(yy.ang + envolver(dir - yy.ang) * .45 - camAng) * k(6.5);
-      const lj = yy.clase.lejos, D = libreAtras(yy, camAng, 6.4 * lj + v * .045, yy.y + 2.9 * lj), y = yy.y + 2.9 * lj, x = yy.x - Math.sin(camAng) * D, z = yy.z - Math.cos(camAng) * D;
-      camP.set(x, lerp(salto ? y : camP.y, y, k(7)), z); camP.y = Math.max(camP.y, pista.altura(x, z) + .9); cam.position.copy(camP);
-      cam.lookAt(yy.x + Math.sin(camAng) * 4.5, lerp(yy.y, camP.y - 2.9 * yy.clase.lejos, .5) + .95 * yy.clase.lejos, yy.z + Math.cos(camAng) * 4.5); cam.fov = 58 + v * .28 + (yy.usando ? 5 : 0) - 12 * Choque.zoom;
+      const vi = estado !== 'repe', ca = camAng + (vi ? Vis.a : 0), vp = vi ? Vis.p : 0, lj = yy.clase.lejos, D0 = 6.4 * lj + v * .045, h0 = 1.95 * lj, L0 = Math.hypot(D0, h0), el = clamp(Math.atan2(h0, D0) + vp, -.06, 1.35), De = L0 * Math.cos(el), y = yy.y + .95 * lj + L0 * Math.sin(el), D = libreAtras(yy, ca, De, y), x = yy.x - Math.sin(ca) * D, z = yy.z - Math.cos(ca) * D, ade = 4.5 * clamp(1 - Math.abs(vp) * 1.1, .1, 1);
+      camP.set(x, lerp(salto ? y : camP.y, y, k(vp ? 16 : 7)), z); camP.y = Math.max(camP.y, pista.altura(x, z) + .9); cam.position.copy(camP);
+      cam.lookAt(yy.x + Math.sin(ca) * ade, lerp(yy.y, camP.y - .95 * lj - L0 * Math.sin(el), .5) + .95 * lj, yy.z + Math.cos(ca) * ade); cam.fov = 58 + v * .28 + (yy.usando ? 5 : 0) - 12 * Choque.zoom;
     }
   }
   if (cam.position.x > 2000 && !Pie.on) cam.position.y = Math.min(cam.position.y, Mina.techo(cam.position.x, cam.position.z) - .3);
@@ -561,7 +561,7 @@ const PASOS = [
   { t: 'Pisá el acelerador', d: 'A fondo, y soltalo.', k: 'gas' }, { t: 'Pisá el freno', d: 'A fondo, y soltalo.', k: 'freno', opc: true },
   { t: 'Tirá del freno de mano', d: 'A fondo, y soltalo. Si no tenés, podés usar un botón del volante.', k: 'mano', opc: true },
   { t: 'Botón de turbo', d: 'Apretá el botón o la leva que quieras.', k: 'turbo', opc: true }, { t: 'Botón de cámara', d: 'Cambia entre detrás, a bordo y tarima.', k: 'camara', opc: true },
-  { t: 'Botón para volver a la pista', d: 'Por si quedás trabado.', k: 'volver', opc: true }, { t: 'Botón de pausa', d: '', k: 'pausa', opc: true }, { t: 'Botón para las máquinas', d: 'Baja el balde de la pala, saca el brazo de la excavadora o levanta la caja del camión.', k: 'obra', opc: true }
+  { t: 'Botón para volver a la pista', d: 'Por si quedás trabado.', k: 'volver', opc: true }, { t: 'Botón de pausa', d: '', k: 'pausa', opc: true }, { t: 'Botón para las máquinas', d: 'Baja el balde de la pala, saca el brazo de la excavadora o levanta la caja del camión.', k: 'obra', opc: true }, { t: 'Botón para marcar una rampa', d: 'Con la pala, la topadora o la retro.', k: 'rampa', opc: true }, { t: 'Botón para subir el filo', d: 'Sube la pala o la rampa de a 5 centímetros.', k: 'palaS', opc: true }, { t: 'Botón para bajar el filo', d: '', k: 'palaB', opc: true }, { t: 'Botón para más inclinación', d: '', k: 'incS', opc: true }, { t: 'Botón para menos inclinación', d: '', k: 'incB', opc: true }
 ];
 function abrirMando() { sintiendo = 0; desdePausa = estado === 'pausa'; mostrar('mando'); asist = null; pintarMando(); Mando.nativo?.enviar('R'); }
 function cerrarMando() { asist = null; mostrar(desdePausa ? 'pausa' : 'menu'); pintarMenu(); }

@@ -62,7 +62,7 @@ const Tierra = {
   // saca tierra en un círculo, sin bajar de la altura `piso`. Devuelve el volumen
   cava(x, z, r, prof, tope, piso = -1e9) {
     const c = .25, O = this.O, i0 = Math.floor((x - r + O) * 4), i1 = Math.ceil((x + r + O) * 4), j0 = Math.floor((z - r + O) * 4), j1 = Math.ceil((z + r + O) * 4); let S = 0; const q = [];
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const X = i * c - O, Z = j * c - O, d = Math.hypot(X - x, Z - z) / r; if (d >= 1) continue; const h = Math.min(prof * (1 - d * d * d), this.base(X, Z) + this.lee(i, j) - piso); if (h > 0) { q.push(i, j, h); S += h; } }
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const X = i * c - O, Z = j * c - O, d = Math.hypot(X - x, Z - z) / r; if (d >= 1) continue; const h = Math.min(prof * (1 - d * d * d), this.base(X, Z) + this.lee(i, j) - (piso.call ? piso(X, Z) : piso)); if (h > 0) { q.push(i, j, h); S += h; } }
     if (S < 1e-4) return 0; const k = Math.min(1, tope / (S * c * c)); let V = 0; for (let n = 0; n < q.length; n += 3) V -= this.suma(q[n], q[n + 1], -q[n + 2] * k, this.ABAJO); this.marca(i0 - 2, j0 - 2, i1 + 2, j1 + 2); return V * c * c;
   },
   // suelta tierra en un círculo. Devuelve lo que entró

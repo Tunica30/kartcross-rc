@@ -34,6 +34,7 @@ else {
   ipcMain.handle('sala-abrir', (e, p) => sala().abrir(Number.isInteger(p) && p > 1023 && p < 65536 ? p : 24680, (...a) => { if (!e.sender.isDestroyed()) e.sender.send('sala', ...a); }).catch(() => ({ error: 'error' })));
   ipcMain.on('sala-codigo', (_, c) => { if (typeof c === 'string') sala().codigo(c); }); ipcMain.handle('sala-buscar', (_, c) => typeof c === 'string' ? sala().buscar(c).catch(() => null) : null);
   ipcMain.on('sala-enviar', (_, id, d) => { if (typeof d === 'string' || d instanceof Uint8Array) sala().enviar(id, d); }); ipcMain.on('sala-echar', (_, id) => sala().echar(id)); ipcMain.on('sala-cerrar', () => sala().cerrar());
+  ipcMain.on('gesto', e => { if (!e.sender.isDestroyed()) e.sender.executeJavaScript('typeof Raton !== "undefined" && Raton.toma()', true).catch(() => {}); });
   ipcMain.on('salir', () => app.quit());
   app.on('window-all-closed', () => app.quit());
   app.on('before-quit', () => { cerrando = true; try { ayudante?.stdin.end('Q\n'); } catch {} });
