@@ -1,8 +1,8 @@
 {
-"version": "1.26.0",
-"ref": "5531e9c1c23f162f9addc297e20ddcfd393278c4",
+"version": "1.27.0",
+"ref": "2d57b7f876c775ae162fbb5a4798dcb836dcf12f",
 "electron": "45.8.3",
-"notas": "Puentes y rampas: armalos por tramos en el campo con la tecla B y sub\u00ed a monta\u00f1as que antes no ten\u00edan camino.",
+"notas": "Tres m\u00e1quinas nuevas: topadora para emparejar, aplanadora para dejar caminos firmes y cami\u00f3n gr\u00faa para levantar veh\u00edculos.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1169,8 +1169,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-66510,
-"45163bcc51ae36d298df4f984f8888adf750a7a0ada11f1b4fd8bb6c2763086d"
+66545,
+"16a355ee43ab1a9c296ddd281006d59c7e22be534f9ed3d08eb6777ad220370c"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1229,8 +1229,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-73084,
-"6202cdc923b14b059b62ed169ca70a2527646d7d2db4627333f8d54c4fe360b4"
+73839,
+"7a541360ea4bbe378956f737432d15bd42f39cf2ba4f5b9e584381b4500cd571"
 ],
 "app/js/casa.js": [
 45941,
@@ -1281,8 +1281,8 @@
 "63b3fb389d74c52376e54db35e2256490d5de0afabf5efc8c3e168038a410788"
 ],
 "app/js/economia.js": [
-5309,
-"9c8cb4de72db6d34aef51be475d18e6e8473582db1cf3696d217af15c681643a"
+5469,
+"392cc6564ee998ab0b9fec501bd0271deb15c1368ef2a5710916862d4a2e0a6d"
 ],
 "app/js/editor.js": [
 11844,
@@ -1297,8 +1297,8 @@
 "c6017f840e847f58cabb224f69f004cbbc356575a39815099658b9d411261b4a"
 ],
 "app/js/exoticos.js": [
-28294,
-"fe2714a9766e56665582a2fac6cd17ee8b2319caca622b82e179158509e881aa"
+30428,
+"6260d065b972d8732db5733b597dfb007bf07f92caea561da783f45f49a101fe"
 ],
 "app/js/futbolred.js": [
 22114,
@@ -1321,12 +1321,12 @@
 "bbee8e493e5577b90620be7eccaa01243f62157f868b8d22df202621a022befa"
 ],
 "app/js/gomas.js": [
-16090,
-"f1b60360c005003864c057837ec6e9d96c2122486d87bd9643bcca327b9d956d"
+16149,
+"9cd4a001c130b4332a0f842bb107dc38f1894119b3ecf445c140d525a12948e4"
 ],
 "app/js/historia.js": [
-43467,
-"116e3c098dd41d1e001b343762b867273658738964241625d25870d94ad2996d"
+43496,
+"84061401dc7321fbf44dc23b03a2690510ff92e880b972a946855c86c263c2a3"
 ],
 "app/js/jolt.min.js": [
 4016607,
@@ -1384,6 +1384,10 @@
 96840,
 "e948ae8a35abfb372327a876c171f2984cd19342c9e8fe62e54dc5d474c8f338"
 ],
+"app/js/obra2.js": [
+30307,
+"fe7a7cf661e2cc225e5d6c92395d252e8a05092f0e3cb36f9204e2124a26ba44"
+],
 "app/js/particulas.js": [
 12998,
 "a1442a0712e905a8ff0f037062928557d09914054416a068f5c34401d3263872"
@@ -1421,12 +1425,12 @@
 "d5f54f13d0ae4f3cdb09283f51e70a46a722d8a414eb2c96e00785c331344720"
 ],
 "app/js/recetas.js": [
-54524,
-"0366fc794d448927bc1d1e433750123ff0f57972815ecdeddab08bf00e65c857"
+54558,
+"848bfbbf1486c267f8b64812437293f562ffd99be0f0589ee2aba6d51db20dbc"
 ],
 "app/js/recursos.js": [
-34397,
-"6e2a3201fe9bb2835c0214a3c6d942d1a0ddde2f12841990d0d6977262ea8020"
+34440,
+"3aced3f11d7d7cf2fc8fc615bb2cc9dcbd0193c1e40c4094d911b4519bde7585"
 ],
 "app/js/rotos.js": [
 4702,
@@ -1465,8 +1469,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-281,
-"27560df572f526ce1b045384f9604b0d728442e7078babbf7d81c37955c6a9de"
+295,
+"51fe15b9988392090625ed240b32db6b7f7914e72d8c674c83b27f7800d08478"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1499,6 +1503,10 @@
 "app/modelos/accesorios.glb": [
 934236,
 "1c286fa72430494853e8fbfeca3cb5fcb5632790a36a91469d9bc1a3fb55a1b7"
+],
+"app/modelos/aplan.glb": [
+1227840,
+"ead046015e5bf3c625df8224c2367f0740f21270d78b2fe1bd94540034973dd3"
 ],
 "app/modelos/arboles.glb": [
 2627924,
@@ -1584,6 +1592,10 @@
 313332,
 "86a8cacfeb5a918b3d717d62ae4dd6ce2734c1461d28370185382b6e876f3749"
 ],
+"app/modelos/grua.glb": [
+2214424,
+"0f2c62236525acf3363c970cfb07ca3bad7500251438a3c5b437061b7873e358"
+],
 "app/modelos/guardias.glb": [
 1822044,
 "75b07b70fc2bd7ebcfacbe90195c7b4f7c334fc9b4e79b480468c2004991fe49"
@@ -1652,6 +1664,10 @@
 3044716,
 "cb7ec39f97b5aa115b8833b7cc8d1540f2c35c38317e13fcd1158bf88e82e4c2"
 ],
+"app/modelos/topad.glb": [
+998868,
+"288421b84a3bbcf5c419b285170dce0619a1e136e3b1aeeb3a0630929e234897"
+],
 "app/modelos/toro.glb": [
 2548492,
 "0a2c3a8277819e85684684734e3aec4039a6eabc6847f415690325925a2ffe4c"
@@ -1686,7 +1702,7 @@
 ],
 "app/package.json": [
 105,
-"f30fcbf1e6905590343ffcd8ba30c3778200de70b8b4df240ca33b29a8b98165"
+"fe4663bd00ae75a7577dcaaff6820e8fdad5357b5897ff028e4d74b403b345a7"
 ],
 "app/preload.js": [
 874,
