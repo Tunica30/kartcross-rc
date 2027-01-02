@@ -1,8 +1,8 @@
 {
-"version": "1.27.0",
-"ref": "2d57b7f876c775ae162fbb5a4798dcb836dcf12f",
+"version": "1.28.0",
+"ref": "70c20f37df4a875ff2877a9e55d149d3611dbace",
 "electron": "45.8.3",
-"notas": "Tres m\u00e1quinas nuevas: topadora para emparejar, aplanadora para dejar caminos firmes y cami\u00f3n gr\u00faa para levantar veh\u00edculos.",
+"notas": "Cuevas escondidas en la mina, con agua y lava, ascensor para los pozos y tres picos nuevos.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -155,6 +155,10 @@
 "app/iconos/asado.webp": [
 13312,
 "864a9fc7736a0930d1e0931b0bcbd92c90c867cc01d90d940f5ce5f0f4e6529e"
+],
+"app/iconos/ascensor.webp": [
+4862,
+"9bba6f172656c03a5dfbb060810299fb5963fc1a00fb2b096139ba09c4f51cd5"
 ],
 "app/iconos/azufre.webp": [
 15988,
@@ -896,6 +900,18 @@
 15510,
 "5bb2c8e7b5e2f2401c293eb0f123373b9e940d3bfdf13e9869bd038c37a00726"
 ],
+"app/iconos/pico_ancho.webp": [
+3308,
+"8bbe67c9e5bd73d4ca22efed7034baf3851074b4b7b2e4140d4aaee9c3d3aae4"
+],
+"app/iconos/pico_eco.webp": [
+3614,
+"fa834956e71b05625f9c51560559da7502d22bf38e9242142e4306eab7259135"
+],
+"app/iconos/pico_fino.webp": [
+2980,
+"b751087c76a6f5cffa587d1fcb01cc0464466716067e5c33463fe9883ef1f428"
+],
 "app/iconos/piedra.webp": [
 12930,
 "1104a52e75af2d30ac35d5ee97be3eb8c43d60693e6265dfc146c5b41c5215d9"
@@ -1169,8 +1185,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-66545,
-"16a355ee43ab1a9c296ddd281006d59c7e22be534f9ed3d08eb6777ad220370c"
+66581,
+"0ee6118ef0ab241a15dccf754955572e02eb9742294b3628403549368126910c"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1189,8 +1205,8 @@
 "463fea193d82a28b8e4ea415edd87a123acd3a8773510cd378e7bb8ac1c1cca2"
 ],
 "app/js/apie.js": [
-75948,
-"968a1554b71622cc9c8aa7b4de5546b242aa7df4538136d07f0fd8680f54209f"
+76135,
+"0fadc91c0461da2d88d240b6f20d7c705b0b0a0169b7756ae64d782dac96039f"
 ],
 "app/js/armas.js": [
 25103,
@@ -1217,8 +1233,8 @@
 "82661ab40f985f38c745f6891c421f46299c738ae349a6df7bc5673117ae0328"
 ],
 "app/js/bloques.js": [
-35904,
-"6cf486ad9504b0c00a22531059687383e6b1f58a2a42e4ab11d96a804c55430f"
+36052,
+"53b336f5ad7ef3facea7e75d90c45b27dddb8704349f58d9af45d1ac02b4816b"
 ],
 "app/js/bosque.js": [
 10790,
@@ -1257,12 +1273,16 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-9947,
-"481d452586b09add2ec20d16982cbdf9ea87b0a2638b368c9cfaacfcfb013d97"
+10065,
+"ba50effaa3fb88f9842bb0676a2733f468551f13a344028f5b44334ca7b97c14"
 ],
 "app/js/criaturas.js": [
 47796,
 "6f9067824b2ae8861fd3dd2c89b9411da04102da56e0af52f2f98946c6465719"
+],
+"app/js/cuevas.js": [
+29726,
+"972a319a0cde042ff3051f71547238ce13669ea3e3da2b703cf5b89692d02e97"
 ],
 "app/js/desafios.js": [
 4465,
@@ -1361,8 +1381,8 @@
 "fafd4e23fb977c8fbda9227f38d8ac974479068f577fd532efcab52994139ede"
 ],
 "app/js/mina.js": [
-27153,
-"75457e81605d495ff7be23bdf5a175005154e3125bc9127ccac713c82a5cdebf"
+27423,
+"e4ccbdbc242643c636e93469b5d13dc8de0989011da7414eaf9bdc0b41f721d2"
 ],
 "app/js/mochila.js": [
 17911,
@@ -1381,8 +1401,8 @@
 "8d5765375a12e5a60bec9fbea2034323a71f81225d46ed612ab95c87233e5dd7"
 ],
 "app/js/objetos3d.js": [
-96840,
-"e948ae8a35abfb372327a876c171f2984cd19342c9e8fe62e54dc5d474c8f338"
+97796,
+"ce9905242a1893c734c8157b4c2261e2c96db8cf7a007bacc75a1384ed67fa2b"
 ],
 "app/js/obra2.js": [
 30307,
@@ -1469,8 +1489,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-295,
-"51fe15b9988392090625ed240b32db6b7f7914e72d8c674c83b27f7800d08478"
+260,
+"1ecca4b8dff1b2755933895d7760adfb5b183f5e4517abb71ec24e9a35065aa6"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1702,7 +1722,7 @@
 ],
 "app/package.json": [
 105,
-"fe4663bd00ae75a7577dcaaff6820e8fdad5357b5897ff028e4d74b403b345a7"
+"fde5fc2513a5a05907296f60defc8dec7a54e8ca30c29bd98db64e05ef0913e8"
 ],
 "app/preload.js": [
 874,
