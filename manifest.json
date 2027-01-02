@@ -1,8 +1,8 @@
 {
-"version": "1.31.0",
-"ref": "65e1fb4c2871899d8d68281c52fdce0a53ab2932",
+"version": "1.32.0",
+"ref": "f73ffc70240f66c833fcc5414b9e1ad868f78fd9",
 "electron": "45.8.3",
-"notas": "Mina profunda: criaturas, campamento y una capa nueva",
+"notas": "Base de troncos en la mina: paredes, puertas, columnas y derrumbes",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -379,6 +379,10 @@
 "app/iconos/cofre_2.webp": [
 13776,
 "1f2976945239910c03762990810ddc5023b743a8b6f6047de55004a8d9ee6031"
+],
+"app/iconos/columna_tronco.webp": [
+4974,
+"7902ca8a02d040ecf7336796c7d5c92cf6e658b8877d2c74e6153709a784af43"
 ],
 "app/iconos/contactos.webp": [
 13808,
@@ -880,6 +884,10 @@
 15414,
 "6284de8529a3c5cec6b5ee5940c57d2afefa7c0cff7af37a308dc53aa12d0012"
 ],
+"app/iconos/pared_tronco.webp": [
+6052,
+"39af5a6e436f50e88b0a7b00b5c7dc39067a7b52488a27bd770c448251985172"
+],
 "app/iconos/peldanos.webp": [
 5240,
 "01410ff077d5d135011de95f553f0ae5e6550cc2d39b1b850559d6d447b4bd1c"
@@ -1003,6 +1011,10 @@
 "app/iconos/puerta_m.webp": [
 16876,
 "ddabeef9a99a2f9441b2547263cb67553ab663a8c62f2839e5a9b9c63929c4da"
+],
+"app/iconos/puerta_tronco.webp": [
+5578,
+"62b5a6b397fe07bd904f600623b4fd4309a006f06265247ff5308cd9fc285aba"
 ],
 "app/iconos/punta.webp": [
 11350,
@@ -1201,8 +1213,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-67346,
-"075d2df1484ee1d2dcb0bd2775d6f05e7a63308b576ef75c252dc6f0e95c342b"
+67380,
+"b12988ff531df2a7f373f73ff062f04e8cc8ef5b9ad26e972410e9c68bc3fca3"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1217,8 +1229,8 @@
 "0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-38430,
-"463fea193d82a28b8e4ea415edd87a123acd3a8773510cd378e7bb8ac1c1cca2"
+38404,
+"58603c0ef479352deddde4af6c46a0a06d1b248cb8eee437d41b02328d274d1f"
 ],
 "app/js/apie.js": [
 76290,
@@ -1248,13 +1260,17 @@
 62909,
 "82661ab40f985f38c745f6891c421f46299c738ae349a6df7bc5673117ae0328"
 ],
+"app/js/base.js": [
+22771,
+"8b04933811ceb42bab4da6f02a3b8bd0471aca3bcadb4d1ab62cd03dec8d5273"
+],
 "app/js/biomas.js": [
 5260,
 "196ab2931c29fdc10c527237fe792fece552dfda9843b39967c1087fb815f250"
 ],
 "app/js/bloques.js": [
-37239,
-"e513efd6d0ec7fcfdae985646039af1d464f141a6557e8290cbb270a7e52a8a4"
+37741,
+"2ccf45b62f24172d1e29aff8c86891ed67dc875e06ce04da15713634bad2410b"
 ],
 "app/js/bosque.js": [
 10790,
@@ -1293,16 +1309,16 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-10292,
-"b3107498bfb28da864adc648c54f6346c502fd64d3e750ce85a698eb1472c5df"
+10360,
+"3281697e41ff1234d620bceb5f553a4da85fcace190f281331874ff6f93aacd4"
 ],
 "app/js/criaturas.js": [
 48031,
 "9fbd24f31636ab4ba255af646beeb8d370b95873f27fa8f820eb57a4b2a4cad1"
 ],
 "app/js/cuevas.js": [
-29932,
-"0f8a2a96018d151b7b74c85f3384bafc632fe43e39b922162e0c5b9107a5b0cd"
+29923,
+"69401628a658a303ead890f917936a528b5a8e0bcee7f957529bdc4c04d089b7"
 ],
 "app/js/desafios.js": [
 4465,
@@ -1409,8 +1425,8 @@
 "42b1c6e2a021320b85ec9d96106e80afd421396d48aadb5e4cd46feca6e634f5"
 ],
 "app/js/minado.js": [
-8897,
-"0fb3afe63b1f4673e037017ed82b556f5d32c7f0b9db1db1c41562c6a4a45ef4"
+8947,
+"1e5632f5a0e166618d67a1e38ccf409de54bcd0e92e282b0ac90cbe0301b24c4"
 ],
 "app/js/mochila.js": [
 17911,
@@ -1429,8 +1445,8 @@
 "8d5765375a12e5a60bec9fbea2034323a71f81225d46ed612ab95c87233e5dd7"
 ],
 "app/js/objetos3d.js": [
-99127,
-"bd89aca7503d3ff4ca36617a99d9bc06b0aa7ad46cd98688e1b709a2639ea611"
+99984,
+"19718d62f7d9d1546cd6b1a17df431b4f1ece6cf718e8af8932eb5fcbb84fe4a"
 ],
 "app/js/obra2.js": [
 30390,
@@ -1461,8 +1477,8 @@
 "fe938cb42999a44f1ed3be9f6db13e3dea5441168815ead79fd15e9b4a341271"
 ],
 "app/js/profundo.js": [
-36556,
-"7f8d8678a851168fc373a238ccea10187ad224d5853b8773986264f8a427ee89"
+37625,
+"2e5d8e8f6a1334cc653f3f94b56cc73e778526b7acda4e2b1660b06aafd3f530"
 ],
 "app/js/progreso.js": [
 10165,
@@ -1521,8 +1537,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-222,
-"a3ef7534a6c192a102f11c6b9f595bd28ee592e3b88c1af3dc628e607dff5b83"
+235,
+"b16dbcf8d172a65a28892b2375fd5caa05ccd5a0d0ee335bdd7bd4f4401a96c0"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1758,7 +1774,7 @@
 ],
 "app/package.json": [
 105,
-"28087deaccb720b8508ce6425bc6b7884cfff25183d82164d5a67cf126ab9367"
+"23a607a4b14cf66a5d5c35c03426962e80fe3ef490fa5046679b80fbafaf8f8c"
 ],
 "app/preload.js": [
 914,
