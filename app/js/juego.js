@@ -63,7 +63,7 @@ function armarAutos() {
   loco = null;
   autos.forEach(a => { mundo.esc.remove(a.modelo.grupo); a.modelo.borrar(); });
   Auxilio.quitar(); Rotos.limpiar(); Efectos.limpiar(); Roturas.sueltos.forEach(q => q.g.removeFromParent()); Roturas.sueltos = []; if (pista.abierto) Sueltos.olvidar(); else Sueltos.limpiar(); quitarFantasma(); cinta = null; if (AV.on) { AV.quitar(); AV.armar(); AV.estrenar(); grilla(); const p = hist.pos || pista.ciudad.puntos.cochera; Object.assign(yo, { x: p.x, z: p.z, ang: p.a ?? Math.PI, y: pista.altura(p.x, p.z) }); AV.faltantes(); yo.dibujar(0); return; } AV.quitar();
-  const rivales = op.modo === 1 || op.modo === 4 ? [] : AUTOS.map((_, i) => i).filter(i => i < 6 && i !== op.auto).slice(0, 5), mia = claseMia(), fut = op.modo === 6 && op.loco === 1, dy = { ...pintar_(AUTOS[op.auto], mia), ...(fut ? EQUIPOS[0] : {}) };
+  const rivales = op.modo === 1 || op.modo === 4 || Fut.si ? [] : AUTOS.map((_, i) => i).filter(i => i < 6 && i !== op.auto).slice(0, 5), mia = claseMia(), fut = op.modo === 6 && op.loco === 1, dy = { ...pintar_(AUTOS[op.auto], mia), ...(fut ? EQUIPOS[0] : {}) };
   autos = rivales.map((i, n) => new Auto(fut ? { ...AUTOS[i], ...EQUIPOS[n < 2 ? 0 : 1] } : AUTOS[i], PILOTOS[n], false, op.modo === 5 || op.mezcla ? CLASES_B[(Math.max(0, CLASES_B.indexOf(mia)) + n + 1) % CLASES_B.length] : mia)); yo = new Auto(dy, 'Vos', true, mia, ajusteMio()); autos.push(yo);
   autos.forEach((a, i) => { mundo.esc.add(a.modelo.grupo); a.mania = Math.sin(i * 2.7) * .7; }); mundo.esc.userData.autos = autos.map(a => a.modelo.grupo); mundo.esc.userData.ref = autos; mundo.esc.userData.yo = yo; autos.forEach(a => { if (a !== yo) a.per = PERSONAS[a.nombre]; if (ses.noche === 1 && a.modelo.faro) a.modelo.faro.emissiveIntensity = 9; }); grilla();
 }
@@ -182,7 +182,7 @@ function pintarLogros() {
 const recL = Guardado.leer('locos', {}); let pelota = null, faro3 = null;
 const marcaLoco = () => { const r = recL[LOCOS[op.loco].id]; return r ? op.loco === 0 ? ` La ganaste ${r} ${r > 1 ? 'veces' : 'vez'}.` : op.loco === 1 ? ` Ganaste ${r} ${r > 1 ? 'partidos' : 'partido'}.` : ` Tu récord: los cinco en ${tiempo(r)}.` : ''; };
 function empezarLoco() {
-  cinta = null; mundo.campo?.ban.forEach(b => { b.visible = false; }); autos.forEach(a => { a.fuera = false; a.modelo.grupo.visible = true; }); loco = new [Eliminacion, Futbol, Persecucion][op.loco](yo, autos, pista); camAng = yo.ang; ponerCam(1, true); $('semaforo').className = 'ver'; $('hud').classList.add('desafio');
+  cinta = null; mundo.campo?.ban.forEach(b => { b.visible = false; }); autos.forEach(a => { a.fuera = false; a.modelo.grupo.visible = true; }); loco = Fut.si ? Fut.armar() : new [Eliminacion, Futbol, Persecucion][op.loco](yo, autos, pista); camAng = yo.ang; ponerCam(1, true); $('semaforo').className = 'ver'; $('hud').classList.add('desafio');
   if (loco.b && pelota?.parent !== mundo.esc) { pelota = new THREE.Group(); const g = new THREE.Box3(); for (const { geo, m } of R.mod.pelota) { geo.computeBoundingBox(); g.union(geo.boundingBox); } const c = g.getCenter(new THREE.Vector3()), t = g.getSize(new THREE.Vector3()).y / 2; for (const { geo, m } of R.mod.pelota) { const x = new THREE.Mesh(geo, material(m)); x.castShadow = x.receiveShadow = true; x.position.copy(c).negate(); const e = new THREE.Group(); e.scale.setScalar(loco.b.R / t); e.add(x); pelota.add(e); } mundo.esc.add(pelota); }
   if (op.loco === 2) { if (yo.modelo.sirena == null) { const s = yo.modelo.sirena = new THREE.Group(); [[-.2, '#1450ff'], [.2, '#ff1a1a']].forEach(([x, c]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.3, .16, .2), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1, roughness: .3 })); m.position.x = x; s.add(m); }); s.position.set(0, yo.clase.techo + .02, -.15); yo.modelo.chasis.add(s); } cartel('Alcanzalos y tocalos', 2.4); }
 }
@@ -198,13 +198,13 @@ function terminarLoco() {
 }
 function finalLoco() {
   const L = loco; if (!L) return; $('siguiente').hidden = true; $('revancha').hidden = $('copaTexto').hidden = false; const n = L.presos?.length;
-  $('resultado').textContent = L.id === 'elim' ? (L.gano ? '¡Ganaste!' : `Quedaste ${L.puesto}.º`) : L.id === 'futbol' ? `${L.gano ? '¡Ganaron' : 'Perdieron'} ${L.goles[0]} a ${L.goles[1]}${L.gano ? '!' : ''}` : L.gano ? '¡Los cinco!' : `${n} de 5`;
+  $('resultado').textContent = L.id === 'elim' ? (L.gano ? '¡Ganaste!' : `Quedaste ${L.puesto}.º`) : L.id === 'futbol' ? `${L.gano ? '¡Ganaron' : 'Perdieron'} ${L.goles[L.yo.eq]} a ${L.goles[1 - L.yo.eq]}${L.gano ? '!' : ''}` : L.gano ? '¡Los cinco!' : `${n} de 5`;
   $('copaTexto').textContent = L.id === 'elim' ? (L.gano ? 'Eliminaste a los cinco rivales.' : 'Te alcanzó la cuenta regresiva en el último lugar.') : L.id === 'futbol' ? (L.mios ? `Metiste ${L.mios} ${L.mios > 1 ? 'goles' : 'gol'}.` : 'Esta vez no metiste goles.') : L.gano ? `Tardaste ${tiempo(L.usado)}.${L.record ? ' ¡Es tu récord!' : ` Tu récord es ${tiempo(recL.caza)}.`}` : 'Se te escaparon por la ruta. Cortar camino por el campo ayuda.';
 }
 function hudLoco() {
   const L = loco, p = $('puesto'); p.hidden = false; p.className = 'grande cuenta'; $('dif').className = 'grande pierde'; $('dif').textContent = ''; $('tMejor').textContent = '';
   if (L.id === 'elim') { const v = L.orden(), i = v.indexOf(yo); p.textContent = `${i + 1}.º`; $('vuelta').textContent = `de ${L.vivos().length}`; $('tVuelta').textContent = `${Math.max(0, Math.ceil(L.t))} s`; $('tMejor').textContent = L.ultimo ? `Último: ${L.ultimo.nombre}` : ''; if (L.ultimo === yo && !L.fin) $('dif').textContent = 'Vas último'; }
-  else if (L.id === 'futbol') { p.textContent = `${L.goles[0]} - ${L.goles[1]}`; $('vuelta').textContent = 'Celestes y rojos'; $('tVuelta').textContent = L.oro ? 'Gol de oro' : tiempo(Math.max(.001, L.t)).slice(0, -3); }
+  else if (L.id === 'futbol') { p.textContent = `${L.goles[0]} - ${L.goles[1]}`; $('vuelta').textContent = L.red ? `Sos ${yo.eq ? 'rojo' : 'celeste'}` : 'Celestes y rojos'; $('tVuelta').textContent = L.previa ? 'Calentando' : L.oro ? 'Gol de oro' : tiempo(Math.max(.001, L.t)).slice(0, -3); }
   else { p.textContent = `${L.presos.length}/5`; $('vuelta').textContent = 'atrapados'; $('tVuelta').textContent = tiempo(Math.max(.001, L.t)).slice(0, -3); const q = L.cerca(); $('tMejor').textContent = q ? `${q.nombre} a ${Math.round(Math.hypot(q.x - yo.x, q.z - yo.z) / 6)} m` : ''; }
   const g = $('mini').getContext('2d'); g.clearRect(0, 0, 400, 290); const punto = (x, z, r, c, w = 3) => { g.beginPath(); g.arc(x, z, r, 0, 7); g.fillStyle = c; g.fill(); g.lineWidth = w; g.strokeStyle = '#15171c'; g.stroke(); };
   if (L.b) { const e = 3.4, C = CANCHA; g.save(); g.translate(200, 145); g.scale(e, e); g.fillStyle = '#8a6038e8'; g.strokeStyle = '#fff'; g.lineWidth = .8; g.beginPath(); g.roundRect(-C.A, -C.B, C.A * 2, C.B * 2, C.r); g.fill(); g.stroke(); g.beginPath(); g.moveTo(0, -C.B); g.lineTo(0, C.B); g.stroke(); g.fillStyle = '#3cb4ec'; g.fillRect(-C.A - 3, -C.G, 3, C.G * 2); g.fillStyle = '#d5202a'; g.fillRect(C.A, -C.G, 3, C.G * 2); g.restore(); for (const a of autos) punto(200 + a.x * e, 145 + a.z * e, a === yo ? 11 : 8, a.d.a, a === yo ? 5 : 3); punto(200 + L.b.x * e, 145 + L.b.z * e, 8, '#fff'); return; }
@@ -231,7 +231,7 @@ function pasoCarrera(dt) {
     }
   }
   chocarAutos(loco?.fuera ? loco.vivos() : AV.on ? AV.vivos : autos); if (trafico && correr) trafico.chocar(AV.on ? AV.vivos : autos); if (AV.on && correr) { Auxilio.chocar(); AV.sub(dt); }
-  if (loco && correr) { loco.paso(dt); if (loco.aviso) { cartel(...loco.aviso); const q = loco.oro && loco.espera <= 0 && !loco.fin ? 'oro' : loco.n && loco.ultimo === yo ? 'cuenta' : null; if (q) Relator.decir(q, 2, 15); } if (loco.salio) { const a = loco.salio; if (!loco.fin) Relator.decir('afuera', 2, 5); loco.salio = null; mundo.estallar(a.x, a.y, a.z, 16, 6); if (a !== yo) { a.modelo.grupo.visible = false; a.y = -60; } } if (loco.fin && estado === 'carrera') terminarLoco(); }
+  if (loco && correr) { loco.paso(dt); if (loco.aviso) { cartel(...loco.aviso); loco.aviso = null; const q = loco.oro && loco.espera <= 0 && !loco.fin ? 'oro' : loco.n && loco.ultimo === yo ? 'cuenta' : null; if (q) Relator.decir(q, 2, 15); } if (loco.salio) { const a = loco.salio; if (!loco.fin) Relator.decir('afuera', 2, 5); loco.salio = null; mundo.estallar(a.x, a.y, a.z, 16, 6); if (a !== yo) { a.modelo.grupo.visible = false; a.y = -60; } } if (loco.fin && estado === 'carrera') terminarLoco(); }
   if (correr && op.modo === 1) Fantasma.grabar(yo, reloj - yo.inicioVuelta);
 }
 function alCompletar(t) {
@@ -441,7 +441,7 @@ function avanzar(dt) {
     if (semaforo <= 0) { estado = 'carrera'; cartel('¡Dale!', 1); Relator.decir('largan', 2, 0); setTimeout(() => { $('semaforo').className = ''; }, 900); }
   } else reloj += dt;
   if (ses.clima === 3 && (proxClima -= dt) < 0) { const i = ['nublado', 'lluvia', 'despejado'], q = i[(i.indexOf(mundo.clima) + 1) % 3]; mundo.fijar(q); proxClima = AV.on ? (q === 'lluvia' ? 55 : 110) : q === 'lluvia' ? 60 : 32; if (q === 'lluvia') cartel('Se viene la lluvia', 2); }
-  dt = ultDt = Choque.tiempo(dt); const n = Math.max(1, Math.round(dt * 240)); for (let i = 0; i < n; i++) { pasoCarrera(dt / n); if (Cable.f === 'atado') Cable.tirar(dt / n); } if (Pie.on && AV.on) Pie.paso(Math.min(dt, .05));
+  dt = ultDt = Fut.on ? dt : Choque.tiempo(dt); const n = Math.max(1, Math.round(dt * 240)); for (let i = 0; i < n; i++) { pasoCarrera(dt / n); if (Cable.f === 'atado') Cable.tirar(dt / n); } if (Pie.on && AV.on) Pie.paso(Math.min(dt, .05));
   if (estado !== 'largada' && cinta) cinta.grabar(autos, dt);
   if (op.modo === 1 && estado === 'carrera') Fantasma.mostrar(yo.vuelta ? reloj - yo.inicioVuelta : -1, dt, pista);
   if (estado === 'carrera' && !yo.fin) { Relator.paso(dt, { yo, orden: pista.abierto || op.modo === 1 || desa || loco ? null : orden(), reloj, ultimaV: op.modo !== 1 && !loco && yo.vuelta === ses.vueltas && ses.vueltas > 1, loco }); progresar(dt); }

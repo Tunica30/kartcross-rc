@@ -37,42 +37,48 @@ function irHacia(a, x, z, v, dt) {
 class Futbol {
   constructor(yo, autos, pista) {
     Object.assign(this, { id: 'futbol', yo, autos, pista, t: 150, goles: [0, 0], mios: 0, fin: false, aviso: null, espera: 0, oro: false }); this.b = { x: 0, y: 1.4, z: 0, vx: 0, vy: 0, vz: 0, R: 1.4, golpe: 0, ult: null };
-    const r = autos.filter(a => a !== yo); [yo, ...r].forEach((a, i) => { a.eq = i < 3 ? 0 : 1; a.rol = i % 3; }); this.saque();
+    const r = autos.filter(a => a !== yo); [yo, ...r].forEach((a, i) => { a.eq = i < 3 ? 0 : 1; a.pue = i % 3; }); this.saque();
   }
   suelo(x, z) { return this.pista.altura(clamp(x, -52, 52), z); }
   saque() {
     const b = this.b; Object.assign(b, { x: 0, z: 0, y: 1.5 + this.suelo(0, 0), vx: 0, vy: 7, vz: (Math.random() - .5) * 9, ult: null });
-    for (const a of this.autos) { a.ubicarEn(this.pista, 0, 0); const s = a.eq ? 1 : -1, [x, z] = [[17, 0], [27, 13], [40, 0]][a.rol]; a.x = s * x; a.z = s * z; a.ang = a.eq ? -Math.PI / 2 : Math.PI / 2; a.y = this.suelo(a.x, a.z); a.turbo = .5; a.reversa = 0; a.gana = .82 + Math.random() * .3; a.err = 0; }
+    for (const a of this.autos) { a.ubicarEn(this.pista, 0, 0); const s = a.eq ? 1 : -1, [x, z] = [[17, 0], [27, 13], [40, 0], [27, -13]][a.pue]; a.x = s * x; a.z = s * z; a.ang = a.eq ? -Math.PI / 2 : Math.PI / 2; a.y = this.suelo(a.x, a.z); a.turbo = .5; a.reversa = 0; a.gana = .82 + Math.random() * .3; a.err = 0; }
     this.quieto = 1.2; this.saco = true;
   }
   pensar(a, nivel, dt) {
     if (this.quieto > 0) { Object.assign(a.ctl, { gas: 0, freno: 0, giro: 0, mano: 1, turbo: false }); a.quieto = 0; return; }
     const b = this.b, C = CANCHA, s = a.eq ? -1 : 1, gx = s * C.A, vm = (15 + 9 * nivel.v ** 2) * (a.gana || 1), d = Math.hypot(b.x - a.x, b.z - a.z), T = Math.min(.9, d / 26), px = clamp(b.x + b.vx * T, -C.A + 1, C.A - 1), pz = clamp(b.z + b.vz * T, -C.B + 1, C.B - 1);
-    const lado = this.autos.filter(o => o.eq === a.eq && !o.humano), ord = lado.sort((p, q) => Math.hypot(b.x - p.x, b.z - p.z) + (b.x - p.x) * -s * .6 - Math.hypot(b.x - q.x, b.z - q.z) - (b.x - q.x) * -s * .6), i = ord.indexOf(a), ataca = a.eq ? i === 0 || i === 1 : i === 0;
+    const lado = this.autos.filter(o => o.eq === a.eq && !o.humano), ord = lado.sort((p, q) => Math.hypot(b.x - p.x, b.z - p.z) + (b.x - p.x) * -s * .6 - Math.hypot(b.x - q.x, b.z - q.z) - (b.x - q.x) * -s * .6), i = ord.indexOf(a), ataca = i < (this.nAt?.[a.eq] ?? (a.eq ? 2 : 1));
     if (!ataca || a.eq && i === 1 && s * b.x < -6 && false) { // el que cuida el arco se mueve entre la pelota y el centro del arco
       if (d < 9 && s * (b.x - a.x) > 0) return irHacia(a, px, pz, vm, dt); const x = -gx + s * 6, z = clamp(b.z * .4, -C.G, C.G); if (Math.hypot(a.x - x, a.z - z) < 3) { a.ctl.gas = 0; a.ctl.freno = a.vel > 1 ? .6 : 0; a.ctl.mano = a.vel > 1 ? 0 : 1; a.ctl.giro = 0; a.quieto = 0; return; } return irHacia(a, x, z, 13, dt);
     }
-    if (a.eq && i === 1 && d > 14) return irHacia(a, clamp(b.x - s * 15, -C.A + 6, C.A - 6), clamp(b.z * .5 + 6 * Math.sign(a.z || 1), -C.B + 6, C.B - 6), 14, dt);
+    if (i === 1 && d > 14) return irHacia(a, clamp(b.x - s * 15, -C.A + 6, C.A - 6), clamp(b.z * .5 + 6 * Math.sign(a.z || 1), -C.B + 6, C.B - 6), 14, dt);
     if ((a.tErr = (a.tErr || 0) - dt) < 0) { a.tErr = .8 + Math.random(); a.err = (Math.random() - .5) * (2.1 - nivel.v * 1.2) * 13; } // no todos apuntan perfecto
     const gz = a.err || 0, l = Math.hypot(gx - px, gz - pz) || 1, ux = (gx - px) / l, uz = (gz - pz) / l, al = ((px - a.x) * ux + (pz - a.z) * uz) / (Math.hypot(px - a.x, pz - a.z) || 1);
     if (al > .72) return irHacia(a, px - ux * .6, pz - uz * .6, vm, dt); // bien parado: a pegarle hacia el arco
     let tx = px - ux * 7.5, tz = pz - uz * 7.5; if (al < 0) { const k = Math.sign((a.x - px) * -uz + (a.z - pz) * ux) || 1; tx += -uz * 5.5 * k; tz += ux * 5.5 * k; } // si quedó del lado malo, la rodea
     return irHacia(a, clamp(tx, -C.A + 1.5, C.A - 1.5), clamp(tz, -C.B + 1.5, C.B - 1.5), vm * .85, dt);
   }
-  paso(dt) {
-    const b = this.b, C = CANCHA; if (this.quieto > 0) this.quieto -= dt;
+  paso(dt) { this.tiempo(dt); this.bola(dt, this.autos); this.arco(); }
+  tiempo(dt) {
+    if (this.quieto > 0) this.quieto -= dt;
     if (this.espera > 0) { if ((this.espera -= dt) <= 0 && !this.fin) this.saque(); } else if (!this.fin && this.quieto <= 0) { this.t -= dt; if (this.t <= 0 && !this.oro) { if (this.goles[0] !== this.goles[1]) this.cerrar(); else { this.oro = true; this.aviso = ['Empatados: gana el próximo gol', 2.4, 'aviso']; } } }
-    b.vy -= 21 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; const h = this.suelo(b.x, b.z) + b.R, f = Math.exp(-dt * (b.y < h + .05 ? .42 : .06)); b.vx *= f; b.vz *= f;
+  }
+  bola(dt, patean, toca) {
+    const b = this.b, C = CANCHA; b.vy -= 21 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; const h = this.suelo(b.x, b.z) + b.R, f = Math.exp(-dt * (b.y < h + .05 ? .42 : .06)); b.vx *= f; b.vz *= f;
     if (b.y < h) { b.y = h; if (b.vy < -2.2) { b.golpe = Math.max(b.golpe, -b.vy * .4); b.vy *= -.56; } else b.vy = 0; }
     const reb = (nx, nz, ex, e = .72) => { b.x -= nx * ex; b.z -= nz * ex; const vn = b.vx * nx + b.vz * nz; if (vn > 0) { b.vx -= nx * vn * (1 + e); b.vz -= nz * vn * (1 + e); b.golpe = Math.max(b.golpe, vn); } };
     const enBoca = Math.abs(b.z) < C.G - b.R * .55 && b.y - h + b.R < C.H, dentro = Math.abs(b.x) > C.A - b.R && enBoca;
     if (dentro || this.adentro) { this.adentro = Math.abs(b.x) > C.A - b.R; const s = Math.sign(b.x); if (this.adentro) { if (Math.abs(b.x) > C.A + C.fondo - b.R) reb(s, 0, Math.abs(b.x) - (C.A + C.fondo - b.R), .2); if (Math.abs(b.x) > C.A && Math.abs(b.z) > C.G - b.R) reb(0, Math.sign(b.z), Math.abs(b.z) - (C.G - b.R), .2); if (Math.abs(b.x) > C.A && b.y > this.suelo(b.x, b.z) + C.H - b.R) { b.y = this.suelo(b.x, b.z) + C.H - b.R; b.vy = Math.min(0, b.vy); } } }
     else { const q = bordeCancha(b.x, b.z); if (q.d > -b.R) reb(q.nx, q.nz, q.d + b.R); }
-    for (const a of this.autos) for (const u of [.75, -.75]) {
+    for (const a of patean) for (const u of [.75, -.75]) {
       const ax = a.x + Math.sin(a.ang) * u, az = a.z + Math.cos(a.ang) * u, dy = b.y - (a.y + .55), R = b.R + a.clase.radio * .92; let dx = b.x - ax, dz = b.z - az; const d = Math.hypot(dx, dz, dy); if (d >= R || !d) continue; const p = Math.hypot(dx, dz) || .01; dx /= p; dz /= p; b.x += dx * (R - d); b.z += dz * (R - d);
-      const vr = (a.vx - b.vx) * dx + (a.vz - b.vz) * dz; if (vr > 0) { const k = vr * 1.42; b.vx += dx * k; b.vz += dz * k; b.vy += Math.min(7, vr * .27); const m = Math.hypot(b.vx, b.vz); if (m > 42) { b.vx *= 42 / m; b.vz *= 42 / m; } a.vx -= dx * vr * .12 / a.clase.masa; a.vz -= dz * vr * .12 / a.clase.masa; b.golpe = Math.max(b.golpe, vr); b.ult = a; }
+      const vr = (a.vx - b.vx) * dx + (a.vz - b.vz) * dz; if (vr > 0) { const k = vr * 1.42; b.vx += dx * k; b.vz += dz * k; b.vy += Math.min(7, vr * .27); const m = Math.hypot(b.vx, b.vz); if (m > 42) { b.vx *= 42 / m; b.vz *= 42 / m; } a.vx -= dx * vr * .12 / a.clase.masa; a.vz -= dz * vr * .12 / a.clase.masa; b.golpe = Math.max(b.golpe, vr); b.ult = a; toca?.(a); }
     }
-    if (!this.fin && this.espera <= 0 && Math.abs(b.x) > C.A + b.R * .6 && Math.abs(b.z) < C.G) { const e = b.x > 0 ? 0 : 1; this.goles[e]++; const u = b.ult, mio = e === 0 && u === this.yo; if (mio) this.mios++; this.gol = { e, mio }; this.aviso = [mio ? '¡Golazo tuyo!' : e === 0 ? u && u.eq === 0 ? `¡Gol de ${u.nombre}!` : '¡Gol en contra, sirve igual!' : u && u.eq === 0 ? 'Gol en contra' : `Gol de ${u ? u.nombre : 'ellos'}`, 2.2, e ? 'aviso' : 'bien']; this.espera = 2.6; if (this.oro) this.cerrar(); }
+  }
+  arco() { const b = this.b, C = CANCHA; if (!this.fin && this.espera <= 0 && Math.abs(b.x) > C.A + b.R * .6 && Math.abs(b.z) < C.G) this.anoto(b.x > 0 ? 0 : 1, b.ult); }
+  anoto(e, u) {
+    this.goles[e]++; const mio = e === 0 && u === this.yo; if (mio) this.mios++; this.gol = { e, mio }; this.aviso = [mio ? '¡Golazo tuyo!' : e === 0 ? u && u.eq === 0 ? `¡Gol de ${u.nombre}!` : '¡Gol en contra, sirve igual!' : u && u.eq === 0 ? 'Gol en contra' : `Gol de ${u ? u.nombre : 'ellos'}`, 2.2, e ? 'aviso' : 'bien']; this.espera = 2.6; if (this.oro) this.cerrar();
   }
   cerrar() { this.fin = true; this.gano = this.goles[0] > this.goles[1]; }
 }
