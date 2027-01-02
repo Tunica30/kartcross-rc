@@ -1,8 +1,8 @@
 {
-"version": "1.30.0",
-"ref": "157e14c07d49e7c97020252d9924dbf549a61789",
+"version": "1.30.1",
+"ref": "5951e947bb981dd78eb87776d72ec8a10e583a63",
 "electron": "45.8.3",
-"notas": "Las m\u00e1quinas arman rampas con la altura y la inclinaci\u00f3n que elijas, la c\u00e1mara se mueve con el mouse tambi\u00e9n manejando y la mira est\u00e1 siempre a la vista.",
+"notas": "Subirse a una m\u00e1quina ya no pone pausa, y a la mina se entra solo a pie, con la carretilla o con la Tolvita.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1205,8 +1205,8 @@
 "463fea193d82a28b8e4ea415edd87a123acd3a8773510cd378e7bb8ac1c1cca2"
 ],
 "app/js/apie.js": [
-76320,
-"3928659582551a12be6491ef889e401252d4d9670eb776ea496816d081892f14"
+76290,
+"ddeb7f84a1c3474d34acc17fc93cd28e4d24a62e3a015d77edd6c430c542dfe4"
 ],
 "app/js/armas.js": [
 24637,
@@ -1377,8 +1377,8 @@
 "5bbf39b48a2399e5f7dd975de8d5aeb7262d667b77139fa296534ed00810fe38"
 ],
 "app/js/manejo.js": [
-11395,
-"1af92d04cb52ae50f76006ac4e85de950c3366ec72bd92687affb005dc683528"
+12936,
+"a2b4e45cbfb717b20f1b3875772da3f703ca2af10ce8f0e5409911a28e1cf18f"
 ],
 "app/js/maquinas.js": [
 25960,
@@ -1501,8 +1501,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-327,
-"e00cc2acfaf0aa94b5a6f34a8373a2e9589455f484d4b42144cb086c87cf323c"
+278,
+"fafda1cb118449b67fea90adbbdb1a9dc1e814b3147ad938945572a0f6ba0e66"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1734,7 +1734,7 @@
 ],
 "app/package.json": [
 105,
-"aa27ed9a133cc427ac79a1b9b6a6abe254177df8d1a2b4f86f64a560d86f40b5"
+"f5176d6f803359b7d07d6b7d37f20aad65cfc469ecbf560954c37689aafab1ad"
 ],
 "app/preload.js": [
 914,
