@@ -1,8 +1,8 @@
 {
-"version": "1.23.0",
-"ref": "d18b30b2637f888a3d923aafa43435f24a814052",
+"version": "1.23.1",
+"ref": "8834acc14959bfb742cb51d057a36cbd71ad7f26",
 "electron": "45.8.3",
-"notas": "F\u00fatbol con autos para jugar con amigos: se eligen dos equipos, la compu completa los lugares y todos ven la misma pelota y el mismo marcador. Est\u00e1 en Jugar con amigos.",
+"notas": "Creativo: al viajar desde el mapa aparec\u00e9s justo donde tocaste, a pie y en veh\u00edculo.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1241,8 +1241,8 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-9047,
-"ca8ebf3f6bf8c1aaee1abcd3d2389e0bad66a8605d3a1ec63720fadeb042fdeb"
+9870,
+"1e7634e49fc2c69b9b9506fc9e42e9bb660a6cbb76226b42a266aa9cd834393f"
 ],
 "app/js/criaturas.js": [
 47792,
@@ -1345,8 +1345,8 @@
 "fafd4e23fb977c8fbda9227f38d8ac974479068f577fd532efcab52994139ede"
 ],
 "app/js/mina.js": [
-35056,
-"cb0071482e36cde22017eddb521f9edc3f5c47e319c7aac8a1fe7bc11e74e6ec"
+35074,
+"95b8cfc6e6fac446b2b6a99b1d9ea14d29ef958be495087e6829cb3876948e13"
 ],
 "app/js/mochila.js": [
 17882,
@@ -1441,8 +1441,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-338,
-"71279cec4563b098fb4925ab9b3bae02d6ed04e52bab1a28933e2ac0d874686c"
+255,
+"02d29cd86452cf03bc42c5416f2833171078846a6e3ad3570176a4a5bff87ac4"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1662,7 +1662,7 @@
 ],
 "app/package.json": [
 105,
-"f493f7a81521b944e10c4aec97d21a6db73b5a3a1fc8ee01f37b591cc497d2fb"
+"47d82189b107b0bce65236a49b7b4eb4d5a3057e216ad80bcfb5cfa2dd68c359"
 ],
 "app/preload.js": [
 874,
