@@ -1,8 +1,8 @@
 {
-"version": "1.32.0",
-"ref": "f73ffc70240f66c833fcc5414b9e1ad868f78fd9",
+"version": "1.32.1",
+"ref": "e69ed02e31fce8b0056fe3663f8ed9545848098b",
 "electron": "45.8.3",
-"notas": "Base de troncos en la mina: paredes, puertas, columnas y derrumbes",
+"notas": "Base de troncos en la mina, y el campamento ya se fabrica en la Historia",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1429,8 +1429,8 @@
 "1e5632f5a0e166618d67a1e38ccf409de54bcd0e92e282b0ac90cbe0301b24c4"
 ],
 "app/js/mochila.js": [
-17911,
-"8377f175fa0e7674c06f495564530ee51e2679ecfeca0540c3261ee89e2fcad3"
+17922,
+"0a07d5305c0da89babd94735ffa36261f1ee00b9bf0b2ad6757ae0be54b0ac11"
 ],
 "app/js/modos.js": [
 12053,
@@ -1537,8 +1537,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-235,
-"b16dbcf8d172a65a28892b2375fd5caa05ccd5a0d0ee335bdd7bd4f4401a96c0"
+241,
+"dca0189f51dcab13c845125f3ae4f7377f5b122fffad05455a8803c1b1abfe5e"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1774,7 +1774,7 @@
 ],
 "app/package.json": [
 105,
-"23a607a4b14cf66a5d5c35c03426962e80fe3ef490fa5046679b80fbafaf8f8c"
+"5ef3f2dd7a6944b7e89211498b0a50c88c0c854f127a286be7e1484422c098fa"
 ],
 "app/preload.js": [
 914,
