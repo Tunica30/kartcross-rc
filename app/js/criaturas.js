@@ -101,7 +101,7 @@ const Senda = {
   // hacia dónde seguir, o null si no hay camino
   rumbo(x, z) { const M = Mina, n1 = M.n + 1, D = this.D; if (!D) return null; const i = Math.round((x - M.ox) / M.c), j = Math.round((z - M.oz) / M.c); let m = 1e9, bx = 0, bz = 0; const yo = D[j * n1 + i]; for (let q = -4; q <= 4; q++) for (let p = -4; p <= 4; p++) { const d = D[(j + q) * n1 + i + p]; if (d >= 0) { const c = d + Math.hypot(p, q) * .3; if (c < m) { m = c; bx = p; bz = q; } } } if (m > 1e8) return null; const X = M.ox + (i + bx) * M.c - x, Z = M.oz + (j + bz) * M.c - z, l = Math.hypot(X, Z) || 1; return { x: X / l, z: Z / l, d: (yo < 0 ? m : yo) * M.c }; },
   // ¿se ve derecho?
-  ve(x, z, X, Z) { if (x < 2000) return true; const d = Math.hypot(X - x, Z - z), n = Math.ceil(d / .8); for (let k = 1; k < n; k++) if (Mina.i(lerp(x, X, k / n), lerp(z, Z, k / n)) < .25) return false; return true; }
+  ve(x, z, X, Z) { if (x < 2000) return true; const d = Math.hypot(X - x, Z - z), n = Math.ceil(d / .8); for (let k = 1; k < n; k++) if (Blq.iA(lerp(x, X, k / n), lerp(z, Z, k / n)) < .25) return false; return true; }
 };
 const Bichos = {
   L: [], R: [], modo: 1, tN: 0,
@@ -114,8 +114,8 @@ const Bichos = {
   // ---------- nidos: aparecen cuando el jugador se acerca y se olvidan cuando se aleja
   nidos() {
     const Q = Comp.presas(), H = hist.cri ||= {}, le = (x, z) => Math.min(...Q.map(q => Math.hypot(x - q.x, z - q.z))); for (const n of NIDOS) { const d = le(n.x, n.z), ce = n.ce || (n.x > 2000 ? 70 : 105); if (n.on) { if (d > ce + 30 && !this.L.some(b => b.nido === n && !b.fin && le(b.x, b.z) < 50)) { this.L = this.L.filter(b => b.nido !== n); n.on = false; } continue; }
-      if (d > ce || n.cuando === 'noche' && !Dia.noche) continue; const h = H[n.id], J = ESPECIES[n.t].jefe; let m = 0; if (h) { if (hist.seg - h[1] > (J ? 3600 : 1200)) delete H[n.id]; else m = h[0]; } if (m >= n.n) continue; n.on = true; n.sabe = new Set(); for (let i = m; i < n.n; i++) { let x = n.x, z = n.z; for (let k = 0; k < 20; k++) { const a = Math.random() * 6.3, r = Math.sqrt(Math.random()) * n.r; x = n.x + Math.cos(a) * r; z = n.z + Math.sin(a) * r; if (n.x < 2000 ? pista.libre(x, z, 1) : Mina.i(x, z) > ESPECIES[n.t].r + .2) break; } this.nace(n.t, x, z, n); }
-      if (n.t === 'reina') for (let k = 0; k < 10; k++) { const a = k / 10 * 6.3 + .3, r = 11 + (k % 3) * 1.6, x = n.x + Math.cos(a) * r, z = n.z - 4 + Math.sin(a) * r; if (Mina.i(x, z) > .5) this.L.push(this.huevo(x, z, k, .8 + (k % 3) * .2, n)); } }
+      if (d > ce || n.cuando === 'noche' && !Dia.noche) continue; const h = H[n.id], J = ESPECIES[n.t].jefe; let m = 0; if (h) { if (hist.seg - h[1] > (J ? 3600 : 1200)) delete H[n.id]; else m = h[0]; } if (m >= n.n) continue; n.on = true; n.sabe = new Set(); for (let i = m; i < n.n; i++) { let x = n.x, z = n.z; for (let k = 0; k < 20; k++) { const a = Math.random() * 6.3, r = Math.sqrt(Math.random()) * n.r; x = n.x + Math.cos(a) * r; z = n.z + Math.sin(a) * r; if (n.x < 2000 ? pista.libre(x, z, 1) : Blq.iA(x, z) > ESPECIES[n.t].r + .2) break; } this.nace(n.t, x, z, n); }
+      if (n.t === 'reina') for (let k = 0; k < 10; k++) { const a = k / 10 * 6.3 + .3, r = 11 + (k % 3) * 1.6, x = n.x + Math.cos(a) * r, z = n.z - 4 + Math.sin(a) * r; if (Blq.iA(x, z) > .5) this.L.push(this.huevo(x, z, k, .8 + (k % 3) * .2, n)); } }
   },
   huevo: (x, z, k, e, nido) => ({ E: { m: 'huevo', e, r: .4, vida: 1 }, t: 'huevo', x, z, y: pista.altura(x, z), ang: k, s: k, f: 0, vr: 0, hp: 20, est: 'huevo', prep: 0, peg: 0, dol: 0, nido, R: new Float32Array(3), tinte: new THREE.Color('#fff'), cT: new THREE.Color() }),
   lej: b => { const q = quien(); return Math.hypot(b.x - q.x, b.z - q.z); },
@@ -151,7 +151,7 @@ const Bichos = {
         if (E.id === 'reina') this.reina(b, dt);
       } else if (b.ux !== undefined) { meta = { x: b.ux, z: b.uz }; v = E.v * .8; b.est = 'busca'; if (Math.hypot(b.ux - b.x, b.uz - b.z) < 1.6) { b.ux += (Math.random() - .5) * 9; b.uz += (Math.random() - .5) * 9; } }
       if (b.est !== b.antes) { if (b.est !== 'prepara') b.te = 0; b.antes = b.est; }
-      if (meta) { let mx = meta.x - b.x, mz = meta.z - b.z, l = Math.hypot(mx, mz) || 1; if (b.x > 2000 && !b.ve && tu) { const r = Senda.rumbo(b.x, b.z); if (r && r.d < 80) { mx = r.x; mz = r.z; l = 1; } } else if (b.x > 2000 && !Senda.ve(b.x, b.z, meta.x, meta.z)) { const g = Mina.grad(b.x, b.z); mx = mx / l + g[0]; mz = mz / l + g[1]; l = Math.hypot(mx, mz) || 1; } if (b.est === 'rodea' && l < .4) v = 0; vx = mx / l; vz = mz / l; }
+      if (meta) { let mx = meta.x - b.x, mz = meta.z - b.z, l = Math.hypot(mx, mz) || 1; if (b.x > 2000 && !b.ve && tu) { const r = Senda.rumbo(b.x, b.z); if (r && r.d < 80) { mx = r.x; mz = r.z; l = 1; } } else if (b.x > 2000 && !Senda.ve(b.x, b.z, meta.x, meta.z)) { const g = Blq.gradA(b.x, b.z); mx = mx / l + g[0]; mz = mz / l + g[1]; l = Math.hypot(mx, mz) || 1; } if (b.est === 'rodea' && l < .4) v = 0; vx = mx / l; vz = mz / l; }
     }
     if (b.quieta > 0) v = 0; if (b.pega_) v *= .5; for (const o of this.L) if (o !== b && !o.fin) { const ex = b.x - o.x, ez = b.z - o.z, e = Math.hypot(ex, ez), m = E.r + o.E.r; if (e < m && e > .01) { const k = (m - e) * (o.est === 'huevo' ? 1 : .5); b.x += ex / e * k; b.z += ez / e * k; } }
     if (v) { const te = Trampas.esquiva(b); if (te) { vx += te[0]; vz += te[1]; const l = Math.hypot(vx, vz) || 1; vx /= l; vz /= l; } }
@@ -162,7 +162,7 @@ const Bichos = {
   },
   // paredes, troncos, el auto y el jugador
   paredes(b, q) {
-    const r = Math.min(b.E.r, 1.5); if (b.x > 2000) { const v = Mina.i(b.x, b.z); if (v < r) { const [gx, gz] = Mina.grad(b.x, b.z); b.x += gx * (r - v); b.z += gz * (r - v); } } else { if (b.E.r < 1.2) for (const f of Pie.fijos(b.x, b.z)) { if (f.roto) continue; const dx = b.x - f.x, dz = b.z - f.z, d = Math.hypot(dx, dz), m = f.r + r; if (d < m && d > .001) { b.x = f.x + dx / d * m; b.z = f.z + dz / d * m; } } const T0 = pista.borde - 3; b.x = clamp(b.x, -T0, T0); b.z = clamp(b.z, -T0, T0); }
+    const r = Math.min(b.E.r, 1.5); if (b.x > 2000) { const v = Blq.iA(b.x, b.z); if (v < r) { const [gx, gz] = Blq.gradA(b.x, b.z); b.x += gx * (r - v); b.z += gz * (r - v); } } else { if (b.E.r < 1.2) for (const f of Pie.fijos(b.x, b.z)) { if (f.roto) continue; const dx = b.x - f.x, dz = b.z - f.z, d = Math.hypot(dx, dz), m = f.r + r; if (d < m && d > .001) { b.x = f.x + dx / d * m; b.z = f.z + dz / d * m; } } const T0 = pista.borde - 3; b.x = clamp(b.x, -T0, T0); b.z = clamp(b.z, -T0, T0); }
     if (Comp.due) Comp.aparta(b); this.contra(b);
   },
   contra(b) {
@@ -200,7 +200,7 @@ const Bichos = {
   tela(b, q) { const d = Math.hypot(q.x - b.x, q.z - b.z); Gruta.son('silbo', b.x, b.z); this.tiro({ tela: 1, x: b.x + Math.sin(b.ang) * 2, y: b.y + 1.2, z: b.z + Math.cos(b.ang) * 2, vx: (q.x - b.x) / d * 15, vz: (q.z - b.z) / d * 15, vy: (q.y + .9 - b.y - 1.2) / d * 15 + 6 * d / 15 * .5, g: 6, d: 4, e: .5, t: 0 }); },
   tirar(b, q) { const e = b.E.e, x = b.x + Math.sin(b.ang) * 1.2 * e, z = b.z + Math.cos(b.ang) * 1.2 * e, y = b.y + 2.3 * e, dx = q.x + (q.vx || 0) * .5 - x, dz = q.z + (q.vz || 0) * .5 - z, d = Math.hypot(dx, dz), t = d / 15; this.tiro({ x, y, z, vx: dx / t, vz: dz / t, vy: (q.y + .7 - y) / t + 6 * t, g: 12, d: b.E.dano * .7, e: .8 * e, t: 0 }); },
   derrumbe(b, q) { for (let i = 0; i < 5; i++) { const x = q.x + (Math.random() - .5) * 9, z = q.z + (Math.random() - .5) * 9; this.tiro({ x, z, y: pista.altura(x, z) + 9 + i * 2, vx: 0, vy: 0, vz: 0, g: 12, d: 14, e: 1.1, t: 0, cae: 1 }); } },
-  rocas(dt, q) { for (const r of this.R) { r.t += dt; r.vy -= r.g * dt; r.x += r.vx * dt; r.y += r.vy * dt; r.z += r.vz * dt; if (!r.ya && Math.hypot(r.x - q.x, r.z - q.z) < (Pie.on ? .55 : 1.3) + r.e * .25 && Math.abs(r.y - q.y - .8) < 1.1 + r.e * .2) { r.ya = true; this.pega({ ...r, E: { e: 1 } }, r.d); if (r.tela) { Pie.enred = 2.6; cartel('Te enredó en la tela', 1.5, 'aviso'); r.fin = 1; } } const h = pista.altura(r.x, r.z); if (r.y < h + .15 * r.e || r.x > 2000 && Mina.i(r.x, r.z) < 0) { r.fin = 1; if (!r.tela) { mundo.estallar(r.x, h, r.z, 10, 4); Gruta.son('golpe', r.x, r.z); } } } this.R = this.R.filter(r => !r.fin && r.t < 8); },
+  rocas(dt, q) { for (const r of this.R) { r.t += dt; r.vy -= r.g * dt; r.x += r.vx * dt; r.y += r.vy * dt; r.z += r.vz * dt; if (!r.ya && Math.hypot(r.x - q.x, r.z - q.z) < (Pie.on ? .55 : 1.3) + r.e * .25 && Math.abs(r.y - q.y - .8) < 1.1 + r.e * .2) { r.ya = true; this.pega({ ...r, E: { e: 1 } }, r.d); if (r.tela) { Pie.enred = 2.6; cartel('Te enredó en la tela', 1.5, 'aviso'); r.fin = 1; } } const h = pista.altura(r.x, r.z); if (r.y < h + .15 * r.e || r.x > 2000 && Blq.lleno(r.x, r.y, r.z)) { r.fin = 1; if (!r.tela) { mundo.estallar(r.x, h, r.z, 10, 4); Gruta.son('golpe', r.x, r.z); } } } this.R = this.R.filter(r => !r.fin && r.t < 8); },
   // el gusano: bajo la arena es una estela; sale de golpe donde siente pasos y queda un rato afuera
   gusano(b, dt, q) {
     const E = b.E, d = Math.hypot(q.x - b.x, q.z - b.z), lej = Math.hypot(q.x - b.hx, q.z - b.hz); b.te += 0; if (b.est === 'duerme') { if (lej < 52 && q.vivo) { b.est = 'bajo'; b.te = 0; b.ve = true; Gruta.son('gusano', b.x, b.z, 1.2); this.lej(b) < 70 && cartel('Algo se mueve bajo la arena', 2.6, 'aviso'); } return; }

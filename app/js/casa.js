@@ -126,6 +126,7 @@ const Casa = {
   // ---------- choques, pisos y cámara
   cerca(x, z, m = 1) { const l = enLote(x, z, m); return l && l.seg ? l : null; },
   suelo(x, z, y) {
+    if (x > 2000) return Blq.suelo(x, z, y);
     let h = pista.altura(x, z); const l = this.cerca(x, z, 0), D = l && this.de(l); if (!D) return h; const [u, v] = this.loc(l, x, z), i = Math.floor(u), j = Math.floor(v), b = this.y(l); for (let n = 0; n < CPL; n++) { if (D.p[`f:${i}:${j}:${n}`]) { const q = b + n * CH + .045; if (q <= y + .55 && q > h) h = q; } const e = this.escEn(D, i, j, n); if (e) { const r = D.p[e][1], [, a, c] = this.par(e), d = [[0, 1], [1, 0], [0, -1], [-1, 0]][r], t = ((u - a - .5) * d[0] + (v - c - .5) * d[1] + .5) / 2, q = b + n * CH + clamp(t, 0, 1) * CH + .04; if (q <= y + .6 && q > h) h = q; } if (D.p[`t:${i}:${j}:${n}`]) { const q = b + (n + 1) * CH + this.alza(l.S[n], u * 2, v * 2); if (q <= y + .55 && q > h) h = q; } } return h;
   },
   chocarPie(P) {

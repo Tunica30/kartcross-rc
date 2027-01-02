@@ -288,7 +288,7 @@ function camTv(dt) {
 
 // en la ciudad, la cámara no se mete adentro de los edificios
 function libreAtras(a, ang, D, y) {
-  if (a.x > 2000) { const s = Math.sin(ang), k = Math.cos(ang); for (let t = .4; t <= D; t += .2) if (Mina.i(a.x - s * t, a.z - k * t) < .45) return Math.max(.7, t - .2); return D; }
+  if (a.x > 2000) { const s = Math.sin(ang), k = Math.cos(ang); for (let t = .4; t <= D; t += .2) if (Blq.iA(a.x - s * t, a.z - k * t) < .45) return Math.max(.7, t - .2); return D; }
   const c = pista.ciudad; if (!c) return D; if (!pista.solidos) pista.solidos = c.L.filter(l => l.w > 5 && l.d > 5 && l.m !== 'autoE' && l.neg !== 'estacion'); const s = Math.sin(ang), k = Math.cos(ang);
   for (const l of pista.solidos) { if (Math.abs(l.x - a.x) > 34 || Math.abs(l.z - a.z) > 34) continue; const cr = Math.cos(l.r || 0), sr = Math.sin(l.r || 0); for (let t = 1.2; t <= D; t += .4) { const x = a.x - s * t - l.x, z = a.z - k * t - l.z; if (Math.abs(x * cr - z * sr) < l.w / 2 + .5 && Math.abs(x * sr + z * cr) < l.d / 2 + .5) { D = Math.max(1.6, t - .4); break; } } }
   if (AV.on) for (let t = 1; t <= D; t += .2) if (Abuelo.tapa(a.x - s * t, a.z - k * t)) return Math.max(1.6, t - .3); return D;
@@ -314,7 +314,7 @@ function ponerCam(dt, salto) {
       cam.lookAt(yy.x + Math.sin(camAng) * 4.5, lerp(yy.y, camP.y - 2.9 * yy.clase.lejos, .5) + .95 * yy.clase.lejos, yy.z + Math.cos(camAng) * 4.5); cam.fov = 58 + v * .28 + (yy.usando ? 5 : 0) - 12 * Choque.zoom;
     }
   }
-  if (cam.position.x > 2000) cam.position.y = Math.min(cam.position.y, Mina.techo(cam.position.x, cam.position.z) - .3);
+  if (cam.position.x > 2000 && !Pie.on) cam.position.y = Math.min(cam.position.y, Mina.techo(cam.position.x, cam.position.z) - .3);
   if (sacude > .01 && cq !== 2) { cam.position.x += (Math.random() - .5) * sacude * .1; cam.position.y += (Math.random() - .5) * sacude * .1; sacude *= Math.exp(-9 * dt); }
   cam.updateProjectionMatrix();
 }
