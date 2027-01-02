@@ -1,8 +1,8 @@
 {
-"version": "1.22.1",
-"ref": "bee65d3b9f7dca66ff058c4e9555c42ac16a5781",
+"version": "1.22.2",
+"ref": "686a4b1e8d20f4839f3c87047e77940189181d2a",
 "electron": "45.8.3",
-"notas": "Tus amigos ya se ven a pie aunque hayan dejado el auto lejos. En Ultra la imagen ya no se pone borrosa, y la carga de la pista prepara los materiales varios a la vez.",
+"notas": "El juego y las partidas preparan la carga con menos trabajo repetido. En la misma casa, el c\u00f3digo de la sala conecta directo por la red. En Opciones se ve cu\u00e1nto tard\u00f3 la carga en tu PC.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1157,8 +1157,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-65880,
-"2ac0a8c9145c4b89e100d583980837b8523bc886a81e0a5a8ec0a7481a166b20"
+65933,
+"1ecfb4201590abc5c7578bd65538c9ed4a9d0890307993d4c22c01c5596950ae"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1173,8 +1173,8 @@
 "0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-36780,
-"6a19e836cbc1a602b1f4b579637292db4f008c8eff288244c908d97c4359570a"
+38492,
+"cd5197058dba8fdf00405b1583512ebc45859f2cab68dab255d705fe1dd0f581"
 ],
 "app/js/apie.js": [
 74298,
@@ -1313,8 +1313,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-100052,
-"45bbd18a4943e9fa029e3614dc9d9d3ce18104292b707b259aa7ad3574a9db44"
+101746,
+"4cd1a7a3e1b2f3e80148ddbd1b3bbe4ab82e5fa01224c70bb19a4a8881e2d5ce"
 ],
 "app/js/jugadores.js": [
 45644,
@@ -1337,8 +1337,8 @@
 "c0385849b2b68583befd1781532ec3ac54197f7fdd6bc8a5329a0bf050411e84"
 ],
 "app/js/menu.js": [
-4541,
-"1a8d39f8acbe95bc67e00cbbdcd69257ec2a9d5dbd4bf370122d9917c5010d02"
+4558,
+"fafd4e23fb977c8fbda9227f38d8ac974479068f577fd532efcab52994139ede"
 ],
 "app/js/mina.js": [
 35056,
@@ -1353,8 +1353,8 @@
 "db2a8088e671b5d2be172adc4db550c73519f9e169dbab304c09f99db240aa4e"
 ],
 "app/js/mundo.js": [
-52725,
-"a047795b90500254163447579515a502d84e6736f192e7016d65110ee264f3e4"
+53641,
+"c47fd6fd89fe204e711079d1ac335ab764a28c6b80d2de9963ada83534fd688a"
 ],
 "app/js/noche.js": [
 7807,
@@ -1381,8 +1381,8 @@
 "1cd2501072f77872cb56afa02534c4a805ba1d7c57b9d2683da55989fd341f6e"
 ],
 "app/js/post.js": [
-15984,
-"f57d636adae917db88f49585adfb0101d67f6ca31b1942bacc612b8fe6e13c5c"
+16333,
+"02a8a6e20b1616701bb4837e3607f9e3080e4a97d8864dc77b9fcfad13903677"
 ],
 "app/js/progreso.js": [
 10165,
@@ -1437,8 +1437,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-335,
-"f9aa8a45df9469604559e01ffdd4056bb8589545b8f7fbda387022738a718cbb"
+358,
+"c6803e82c1244d43d41096d2ba62317c24dc02d348c5971011622ce9b6a4d5fc"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1461,8 +1461,8 @@
 "5ee81006503959d7c5ffd94bd44a64c7473d87e32e1d0c8074b98f2f4a43d1d7"
 ],
 "app/main.js": [
-3452,
-"e22171656ab5e136569a547fee37759262a3c740ce544c5656a4103f30b1c3f6"
+3799,
+"ae5d00f423811e846debb279bba41f912c867c275c21e9bf9e9d7309c4915fac"
 ],
 "app/modelos/abuelo.glb": [
 1448600,
@@ -1658,19 +1658,19 @@
 ],
 "app/package.json": [
 105,
-"a499b1cce6b24a8521f4a6f0e24e2b2d6e78413f63f7a831aa93697e71785c61"
+"c4bd5460b0d9730bd812e84eab2e51d675776d25e51dde6c18704ca2e21828fb"
 ],
 "app/preload.js": [
-774,
-"3e6d3105ab9b4ef39d1aab7be74fcb15ad15e87419380c9547a5ee8ddbd365c3"
+874,
+"f4b57222360d63083e98b1456eb74be8df503b4328589f165307469fa4660b14"
 ],
 "app/red/peerjs-LICENSE": [
 1108,
 "9407807dba7f47a79bfb3ac55759d63d77c9371ebd0616d5a093e97d3e810397"
 ],
 "app/red/servidor.js": [
-1486,
-"bf40976270283079151a441d982626d167d2d2a9c7fdc93acbdb1e10c76eeb97"
+3375,
+"c5736ae7d7146ea423b5b65dd678c9879c0d0f79932c9e66852ef60dd612d4ce"
 ],
 "app/red/ws/LICENSE": [
 1183,
