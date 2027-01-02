@@ -1,20 +1,20 @@
 {
-"version": "1.28.0",
-"ref": "70c20f37df4a875ff2877a9e55d149d3611dbace",
+"version": "1.29.0",
+"ref": "fd5984534f5dd340190a50466357b08603c7321e",
 "electron": "45.8.3",
-"notas": "Cuevas escondidas en la mina, con agua y lava, ascensor para los pozos y tres picos nuevos.",
+"notas": "El mapa abierto ahora tiene zonas completas: un gran pantano de lodo con lagunas, un desierto de dunas que crecen hacia adentro, la tierra helada, los ca\u00f1adones y el bosque de monta\u00f1a, con el suelo y el relieve que cambian de a poco entre una y otra. Tu auto arranca en su garage.",
 "archivos": {
 "app/actualizar.js": [
 4664,
 "1b7f42b0f80cf76cdbb0361f2b30e7ecb16ceb33401d8322dc19d24e35f9422f"
 ],
 "app/datos/campo.gz": [
-31469105,
-"15aaf4bed29ea758381e5ef70505b5db401d8683b87ea53097a502df77c0843f"
+33310897,
+"5ec617080d085b48c00b5de5f72ecfc0745b24e21c83e2e8ae97926f70d28c90"
 ],
 "app/datos/mapa.jpg": [
-1234207,
-"ea4df89a56a66e57609f895d53abb6499ebdbcf5adb52c2b581119a713eb659b"
+1599842,
+"fcbeeb33e55466377ec9d66c274cd22b16c4a37580997266d40437cf538a891b"
 ],
 "app/efectos/Texture/Particle_Hard.png": [
 5737,
@@ -1185,8 +1185,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-66581,
-"0ee6118ef0ab241a15dccf754955572e02eb9742294b3628403549368126910c"
+66617,
+"b3ad9d813e86f8ac8120a32795b0113b137d465612f633b445c9d10d4658c23d"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1205,8 +1205,8 @@
 "463fea193d82a28b8e4ea415edd87a123acd3a8773510cd378e7bb8ac1c1cca2"
 ],
 "app/js/apie.js": [
-76135,
-"0fadc91c0461da2d88d240b6f20d7c705b0b0a0169b7756ae64d782dac96039f"
+76161,
+"1d2930aaa6b40502b8e8f45e19a1989a7adac8e4efa9cea0160b4bc3a0160785"
 ],
 "app/js/armas.js": [
 25103,
@@ -1232,6 +1232,10 @@
 62909,
 "82661ab40f985f38c745f6891c421f46299c738ae349a6df7bc5673117ae0328"
 ],
+"app/js/biomas.js": [
+5260,
+"196ab2931c29fdc10c527237fe792fece552dfda9843b39967c1087fb815f250"
+],
 "app/js/bloques.js": [
 36052,
 "53b336f5ad7ef3facea7e75d90c45b27dddb8704349f58d9af45d1ac02b4816b"
@@ -1245,8 +1249,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-73839,
-"7a541360ea4bbe378956f737432d15bd42f39cf2ba4f5b9e584381b4500cd571"
+82360,
+"d4d259355950317f1b5965e4c4737182d94f4824ce3e382a8d453b846b2f197c"
 ],
 "app/js/casa.js": [
 45941,
@@ -1273,8 +1277,8 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-10065,
-"ba50effaa3fb88f9842bb0676a2733f468551f13a344028f5b44334ca7b97c14"
+10078,
+"cb6ffe4c0a4501184b4d4128e238c35161668fded87d61bbf3677703cae097f6"
 ],
 "app/js/criaturas.js": [
 47796,
@@ -1345,16 +1349,16 @@
 "9cd4a001c130b4332a0f842bb107dc38f1894119b3ecf445c140d525a12948e4"
 ],
 "app/js/historia.js": [
-43496,
-"84061401dc7321fbf44dc23b03a2690510ff92e880b972a946855c86c263c2a3"
+43625,
+"e11fb53072031ad2e0e47befe54100c8fd3e7899e9b38049ca9e003c59324565"
 ],
 "app/js/jolt.min.js": [
 4016607,
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-104011,
-"3df59726eb779abf3028437863e576c08d09a392eec7626cb7d5b4754c847f0c"
+104397,
+"f3b2c675e3952933ed1d0f89331bb73a399aba85833a1dd829c38cc4e78b3cbb"
 ],
 "app/js/jugadores.js": [
 46595,
@@ -1393,8 +1397,8 @@
 "db2a8088e671b5d2be172adc4db550c73519f9e169dbab304c09f99db240aa4e"
 ],
 "app/js/mundo.js": [
-53657,
-"b4fe087d594c1a793c1015248951788630d4499875bf81d2843c19a8262a815e"
+53696,
+"a8f91b90d1766b80328faa0d55d68124f5284af4b29002f9f786ed4c68275b7a"
 ],
 "app/js/noche.js": [
 7807,
@@ -1437,8 +1441,8 @@
 "874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
 ],
 "app/js/puentes.js": [
-27821,
-"a8cd3397206e611a343665b7dd2e64240ea298f2e6c9df5b227c1405eded997c"
+28623,
+"5ef9ea9b7a126639c6b5f307895ff393e58356b8d1797c6a8e80b6b2b886488d"
 ],
 "app/js/rally.js": [
 24923,
@@ -1489,8 +1493,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-260,
-"1ecca4b8dff1b2755933895d7760adfb5b183f5e4517abb71ec24e9a35065aa6"
+451,
+"d5f23c59fbcf23b4ae5b3bdca46058bada50c8e1e70dc353066cb6c7877489be"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1722,7 +1726,7 @@
 ],
 "app/package.json": [
 105,
-"fde5fc2513a5a05907296f60defc8dec7a54e8ca30c29bd98db64e05ef0913e8"
+"07ba78dc57410305d12f689c936ee8048a941aa21a0ab20aac4340005459cbf4"
 ],
 "app/preload.js": [
 874,
