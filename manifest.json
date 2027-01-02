@@ -1,8 +1,8 @@
 {
-"version": "1.25.0",
-"ref": "0c8940c325a5dd61a1fa626680aaf4df0d769b1e",
+"version": "1.26.0",
+"ref": "5531e9c1c23f162f9addc297e20ddcfd393278c4",
 "electron": "45.8.3",
-"notas": "La pelea nueva: golpes encadenados, esquivar y fijar al rival. Pod\u00e9s da\u00f1ar el veh\u00edculo de otro y levantar a un amigo con un kit.",
+"notas": "Puentes y rampas: armalos por tramos en el campo con la tecla B y sub\u00ed a monta\u00f1as que antes no ten\u00edan camino.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1169,8 +1169,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-66240,
-"4dcc5087eaea5925d499174d300f77272f75a8b7eb0a280bb8411593b6800ca1"
+66510,
+"45163bcc51ae36d298df4f984f8888adf750a7a0ada11f1b4fd8bb6c2763086d"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1189,16 +1189,16 @@
 "463fea193d82a28b8e4ea415edd87a123acd3a8773510cd378e7bb8ac1c1cca2"
 ],
 "app/js/apie.js": [
-75919,
-"b72109c560e7fb4cecb927cede9879dcfa8b8ad39c2322302fc4903d73308c2b"
+75948,
+"968a1554b71622cc9c8aa7b4de5546b242aa7df4538136d07f0fd8680f54209f"
 ],
 "app/js/armas.js": [
 25103,
 "2415d3f2cad16c72d226d785027addcd2c1daac85b250100f643fb77db0dfda6"
 ],
 "app/js/auto.js": [
-44146,
-"b7af2eec5f5dc9a873bb44ad7439407640954360dfc8f8d592e3b1acbfeacdf3"
+44556,
+"15e0c5a30910e1372979b25d0a8a09f10ae2e4b83cc297d88281645a8ae12181"
 ],
 "app/js/autopista.js": [
 15375,
@@ -1229,8 +1229,8 @@
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-73045,
-"d06aaf4e745bc0db21bbfc9bf72a8420cb5550ff45bfa11a26b29cc0ad0bd05d"
+73084,
+"6202cdc923b14b059b62ed169ca70a2527646d7d2db4627333f8d54c4fe360b4"
 ],
 "app/js/casa.js": [
 45941,
@@ -1317,8 +1317,8 @@
 "9a0a2d72a028b8ca7939e1ed306ea41555ee6688b5e254bfcbf93b0a68545374"
 ],
 "app/js/golpes.js": [
-11328,
-"4f24413c31db701e2d7053791abd4b9545e086517c695c1cdb178926f4357d2a"
+11422,
+"bbee8e493e5577b90620be7eccaa01243f62157f868b8d22df202621a022befa"
 ],
 "app/js/gomas.js": [
 16090,
@@ -1353,8 +1353,8 @@
 "5bbf39b48a2399e5f7dd975de8d5aeb7262d667b77139fa296534ed00810fe38"
 ],
 "app/js/maquinas.js": [
-25315,
-"c0385849b2b68583befd1781532ec3ac54197f7fdd6bc8a5329a0bf050411e84"
+25456,
+"05e5673620c90116570f3f0e29a11d0feb143a4454a296b1c7e9c416c785f2ea"
 ],
 "app/js/menu.js": [
 4558,
@@ -1393,8 +1393,8 @@
 "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168"
 ],
 "app/js/pelea.js": [
-24712,
-"c422bdcd91efe3ea1c8daffdaf36adf05685e881df4a38b96e5f41fa6ef2f790"
+24722,
+"2ad37b1f0e3de0a588b7cc6298e2f4a3a3eb208a08be0af20cb60215526e53a9"
 ],
 "app/js/pista.js": [
 17707,
@@ -1411,6 +1411,10 @@
 "app/js/progreso.js": [
 10165,
 "874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
+],
+"app/js/puentes.js": [
+27821,
+"a8cd3397206e611a343665b7dd2e64240ea298f2e6c9df5b227c1405eded997c"
 ],
 "app/js/rally.js": [
 24923,
@@ -1461,8 +1465,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-300,
-"cb4566a30f70446747b04cc189d2fd7847dd3f8b2aa14d1a3344416756b97745"
+281,
+"27560df572f526ce1b045384f9604b0d728442e7078babbf7d81c37955c6a9de"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1682,7 +1686,7 @@
 ],
 "app/package.json": [
 105,
-"48194b691c77d9e5db038bcf7d839e98f8beda613da66bb0f92f66bc1da4cf6b"
+"f30fcbf1e6905590343ffcd8ba30c3778200de70b8b4df240ca33b29a8b98165"
 ],
 "app/preload.js": [
 874,
