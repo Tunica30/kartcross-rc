@@ -1,8 +1,8 @@
 {
-"version": "1.23.1",
-"ref": "8834acc14959bfb742cb51d057a36cbd71ad7f26",
+"version": "1.24.0",
+"ref": "97108d41a4a98b67e0aa62bda5103d9af83658e7",
 "electron": "45.8.3",
-"notas": "Creativo: al viajar desde el mapa aparec\u00e9s justo donde tocaste, a pie y en veh\u00edculo.",
+"notas": "La mina nueva: romp\u00e9s y pon\u00e9s bloques para cualquier lado, hac\u00e9s varios pisos, y cuanto m\u00e1s hondo, mejores minerales.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -864,6 +864,10 @@
 15414,
 "6284de8529a3c5cec6b5ee5940c57d2afefa7c0cff7af37a308dc53aa12d0012"
 ],
+"app/iconos/peldanos.webp": [
+5240,
+"01410ff077d5d135011de95f553f0ae5e6550cc2d39b1b850559d6d447b4bd1c"
+],
 "app/iconos/pescado.webp": [
 13196,
 "656a571662d4e1ffca9b838f7ed2a35cec228e8b0d407ffa955bc52f53d782dd"
@@ -984,6 +988,10 @@
 23870,
 "36a0a36aba464301c23fae84393a5e18f3828288561b04ae0988f3ea2fabc79b"
 ],
+"app/iconos/roca.webp": [
+2970,
+"ad734ae664ff2534633bc62d64afd5a8cf9838d664b457b7a5f301aace16bfdf"
+],
 "app/iconos/rubi.webp": [
 12438,
 "fb99ac92d31aa7b66f0d2590f45d852ae60b6f4ea7f6d9557d9b03c98f32735d"
@@ -1088,6 +1096,10 @@
 14856,
 "c5c2994e635a5c93f43c799604d8fb02051874ca566eebbc8dfa084f6a6225b2"
 ],
+"app/iconos/tierra.webp": [
+3438,
+"5e8aa1e5cee144ef6cfd970f4f0e367950258c3234c8353e8f2bf73ec5468229"
+],
 "app/iconos/titanio.webp": [
 11748,
 "d6dbb1c1ca2d5077613d1c65d8d10c53c205b2b4a3f42501de3fd3f9cab7726f"
@@ -1157,8 +1169,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-66167,
-"471e28ae0419e61caeefe461edea74fda44bd604626605a6c91e0c7fffa40abf"
+66204,
+"16d41e71c6dd6f77b26af6d6d343f8c78a70313c68436aa95eb0ad58858ef2cf"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1173,16 +1185,16 @@
 "0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-38503,
-"faeee22a80fdb43f3cf4df2bd4a8e59712fe74194171d95a91a3c87166116d65"
+38376,
+"bb586468274567cb8498bb1715c9bd1fc2544e320180aa861d2f9e5e06d91352"
 ],
 "app/js/apie.js": [
-74298,
-"c254b56e6daf2649839e8ed1364e1ba0695206e7ce9009518ce3bf2d5e51c606"
+74945,
+"af4e13846a2e6ca3739e11618a879bae1950ff8418ecea01e4e7c590f3d733bd"
 ],
 "app/js/armas.js": [
-24889,
-"6f2a105d82a57b471ce37428ac723c29a26075e2c7435c633309524f30cb8331"
+25103,
+"2415d3f2cad16c72d226d785027addcd2c1daac85b250100f643fb77db0dfda6"
 ],
 "app/js/auto.js": [
 44146,
@@ -1204,6 +1216,10 @@
 62909,
 "82661ab40f985f38c745f6891c421f46299c738ae349a6df7bc5673117ae0328"
 ],
+"app/js/bloques.js": [
+35904,
+"6cf486ad9504b0c00a22531059687383e6b1f58a2a42e4ab11d96a804c55430f"
+],
 "app/js/bosque.js": [
 10790,
 "babf70de328791c3c3122769244c7ab6121a825d8500aaaf7b191108cffe53f9"
@@ -1217,8 +1233,8 @@
 "d06aaf4e745bc0db21bbfc9bf72a8420cb5550ff45bfa11a26b29cc0ad0bd05d"
 ],
 "app/js/casa.js": [
-45896,
-"be683a924714843063aec61270f81d5b25c77f182aac0c48ea7033b393e0faf1"
+45941,
+"2e3fdc024ebf6eeb6c0849380a9eb71c702424cd25381d84e1d5e928b3282ba1"
 ],
 "app/js/castillo.js": [
 45234,
@@ -1241,12 +1257,12 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-9870,
-"1e7634e49fc2c69b9b9506fc9e42e9bb660a6cbb76226b42a266aa9cd834393f"
+9935,
+"77a51975eb889b69b2efd573d11d9539183a0885f5461a79922fef7030af45f7"
 ],
 "app/js/criaturas.js": [
-47792,
-"062b3ffa9f81d119d5f9efa9d07713c3db46cd18ea55ebec8d9ea07de69a19cd"
+47796,
+"6f9067824b2ae8861fd3dd2c89b9411da04102da56e0af52f2f98946c6465719"
 ],
 "app/js/desafios.js": [
 4465,
@@ -1317,8 +1333,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-104000,
-"42dbe7d5f1f9a6432c0d9153392f40a59722b409f8bdd5f9fcec03059f582a48"
+104011,
+"3df59726eb779abf3028437863e576c08d09a392eec7626cb7d5b4754c847f0c"
 ],
 "app/js/jugadores.js": [
 45644,
@@ -1345,12 +1361,12 @@
 "fafd4e23fb977c8fbda9227f38d8ac974479068f577fd532efcab52994139ede"
 ],
 "app/js/mina.js": [
-35074,
-"95b8cfc6e6fac446b2b6a99b1d9ea14d29ef958be495087e6829cb3876948e13"
+27153,
+"75457e81605d495ff7be23bdf5a175005154e3125bc9127ccac713c82a5cdebf"
 ],
 "app/js/mochila.js": [
-17882,
-"388054fb02e488fda4bb04029c8e0bebd3806e533d7a559fd82f6934b7d90639"
+17911,
+"8377f175fa0e7674c06f495564530ee51e2679ecfeca0540c3261ee89e2fcad3"
 ],
 "app/js/modos.js": [
 12053,
@@ -1365,8 +1381,8 @@
 "8d5765375a12e5a60bec9fbea2034323a71f81225d46ed612ab95c87233e5dd7"
 ],
 "app/js/objetos3d.js": [
-95917,
-"fb3967bd0d8881a3e64d3d18649bfedd93da93c7c195d087a94c324bcfab09a4"
+96465,
+"4b2735839fcd0335c33f6d04b4659d1f1d190bda0939b507c3b5e966641fb420"
 ],
 "app/js/particulas.js": [
 12998,
@@ -1441,8 +1457,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-255,
-"02d29cd86452cf03bc42c5416f2833171078846a6e3ad3570176a4a5bff87ac4"
+290,
+"a98c73ce71061d2f81ad3a0dfedad3c3974ffbb003127910f796851344282915"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1662,7 +1678,7 @@
 ],
 "app/package.json": [
 105,
-"47d82189b107b0bce65236a49b7b4eb4d5a3057e216ad80bcfb5cfa2dd68c359"
+"81f173e42d4d633f72213d38960f073f677edec50b07255945d491dcb747f371"
 ],
 "app/preload.js": [
 874,
