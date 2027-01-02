@@ -1,8 +1,8 @@
 {
-"version": "1.30.1",
-"ref": "5951e947bb981dd78eb87776d72ec8a10e583a63",
+"version": "1.31.0",
+"ref": "65e1fb4c2871899d8d68281c52fdce0a53ab2932",
 "electron": "45.8.3",
-"notas": "Subirse a una m\u00e1quina ya no pone pausa, y a la mina se entra solo a pie, con la carretilla o con la Tolvita.",
+"notas": "Mina profunda: criaturas, campamento y una capa nueva",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -236,6 +236,10 @@
 19524,
 "92e72b4152cf60ab07c030c441e583f4ad26fc0d58f06920f5a63f28cac91ab7"
 ],
+"app/iconos/botiquin.webp": [
+6720,
+"3342202b6b3d9437e3b430b55990b3ade231c6cc97b60a81dc4b45143ad1912e"
+],
 "app/iconos/bronce.webp": [
 11956,
 "0d1769ab697a334e32f5eb226a50412ae845fcfb306c104eb23e7f905b995d47"
@@ -263,6 +267,10 @@
 "app/iconos/cama.webp": [
 15256,
 "b595e074ced63e197feadc0cfb5503580a159f4527a60246e67736d336299d8e"
+],
+"app/iconos/campamento.webp": [
+8262,
+"93a778deb9b8e22ae777b42e0947083298c3409b467985a25b11c354b0341954"
 ],
 "app/iconos/campera.webp": [
 15768,
@@ -375,6 +383,10 @@
 "app/iconos/contactos.webp": [
 13808,
 "b521f36ae93ef49d577b624262cf878750f77b5d58d94d48dcafcb7ef1b57285"
+],
+"app/iconos/coraza.webp": [
+6222,
+"5af6a76e12bc45ca7b644da7cc90e3866d05848a76d4ef1a10d57bc893eac65a"
 ],
 "app/iconos/criquet.webp": [
 14376,
@@ -996,6 +1008,10 @@
 11350,
 "3b15d9aada6dcfe0a9f71901ac4ee9d80ce895239908d168f26214e8773258d7"
 ],
+"app/iconos/quitina.webp": [
+6272,
+"716d2c86d362f41a50f46c99182df619e4e59c5444f828ae01c89572f892825f"
+],
 "app/iconos/rama.webp": [
 16046,
 "01bc570ccd28233bc1faf53aaf6f9e5bd6b49c5892d5b084eec5dfeed2541aaa"
@@ -1185,8 +1201,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-67308,
-"cade6d48110b5a79b1b434fdda3ab8d835ceb0b850057a34e335d88acd3365c6"
+67346,
+"075d2df1484ee1d2dcb0bd2775d6f05e7a63308b576ef75c252dc6f0e95c342b"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1209,8 +1225,8 @@
 "ddeb7f84a1c3474d34acc17fc93cd28e4d24a62e3a015d77edd6c430c542dfe4"
 ],
 "app/js/armas.js": [
-24637,
-"c9721b8251ce8b3775e24557168b754b2aeb3ba322523e9948bd7c5599f72b60"
+24653,
+"dd2f29ef49bfa94934b22520d66d02e932b7ae3511c4440ed4102e0f367f726a"
 ],
 "app/js/auto.js": [
 44556,
@@ -1237,8 +1253,8 @@
 "196ab2931c29fdc10c527237fe792fece552dfda9843b39967c1087fb815f250"
 ],
 "app/js/bloques.js": [
-36853,
-"4fbe89d762e8bcb764bc34320db7c80c918daa23c22d5babb086bd6bd1d25825"
+37239,
+"e513efd6d0ec7fcfdae985646039af1d464f141a6557e8290cbb270a7e52a8a4"
 ],
 "app/js/bosque.js": [
 10790,
@@ -1277,16 +1293,16 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-10078,
-"cb6ffe4c0a4501184b4d4128e238c35161668fded87d61bbf3677703cae097f6"
+10292,
+"b3107498bfb28da864adc648c54f6346c502fd64d3e750ce85a698eb1472c5df"
 ],
 "app/js/criaturas.js": [
-47796,
-"6f9067824b2ae8861fd3dd2c89b9411da04102da56e0af52f2f98946c6465719"
+48031,
+"9fbd24f31636ab4ba255af646beeb8d370b95873f27fa8f820eb57a4b2a4cad1"
 ],
 "app/js/cuevas.js": [
-29762,
-"3eff3e7fdeb2bf2a06a2b87e398e3b6f38bdd40c8b5ba593bfdefb645aa56f5a"
+29932,
+"0f8a2a96018d151b7b74c85f3384bafc632fe43e39b922162e0c5b9107a5b0cd"
 ],
 "app/js/desafios.js": [
 4465,
@@ -1389,8 +1405,8 @@
 "fafd4e23fb977c8fbda9227f38d8ac974479068f577fd532efcab52994139ede"
 ],
 "app/js/mina.js": [
-27423,
-"e4ccbdbc242643c636e93469b5d13dc8de0989011da7414eaf9bdc0b41f721d2"
+27546,
+"42b1c6e2a021320b85ec9d96106e80afd421396d48aadb5e4cd46feca6e634f5"
 ],
 "app/js/minado.js": [
 8897,
@@ -1413,8 +1429,8 @@
 "8d5765375a12e5a60bec9fbea2034323a71f81225d46ed612ab95c87233e5dd7"
 ],
 "app/js/objetos3d.js": [
-97796,
-"ce9905242a1893c734c8157b4c2261e2c96db8cf7a007bacc75a1384ed67fa2b"
+99127,
+"bd89aca7503d3ff4ca36617a99d9bc06b0aa7ad46cd98688e1b709a2639ea611"
 ],
 "app/js/obra2.js": [
 30390,
@@ -1444,6 +1460,10 @@
 16357,
 "fe938cb42999a44f1ed3be9f6db13e3dea5441168815ead79fd15e9b4a341271"
 ],
+"app/js/profundo.js": [
+36556,
+"7f8d8678a851168fc373a238ccea10187ad224d5853b8773986264f8a427ee89"
+],
 "app/js/progreso.js": [
 10165,
 "874a96693a89f654508c66c2f9f93b09f28136ceef069db9f0b1fbf96f05da2d"
@@ -1461,8 +1481,8 @@
 "848bfbbf1486c267f8b64812437293f562ffd99be0f0589ee2aba6d51db20dbc"
 ],
 "app/js/recursos.js": [
-34440,
-"3aced3f11d7d7cf2fc8fc615bb2cc9dcbd0193c1e40c4094d911b4519bde7585"
+34454,
+"d15dc36425ec38553e14797033298203abd3da0ca381c925cab9baea97851e20"
 ],
 "app/js/rotos.js": [
 4702,
@@ -1501,8 +1521,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-278,
-"fafda1cb118449b67fea90adbbdb1a9dc1e814b3147ad938945572a0f6ba0e66"
+222,
+"a3ef7534a6c192a102f11c6b9f595bd28ee592e3b88c1af3dc628e607dff5b83"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1591,6 +1611,10 @@
 "app/modelos/criaturas.glb": [
 8490524,
 "3ec4add981f7b14960933159e4efcee912d43bfa10a0259ec270ab0fe534fb15"
+],
+"app/modelos/criaturas3.glb": [
+2224688,
+"53035346c86f4e2f5003556b45b8a2c91c2b25a6ee7da38af122c632d18003d7"
 ],
 "app/modelos/dragon.glb": [
 1573256,
@@ -1734,7 +1758,7 @@
 ],
 "app/package.json": [
 105,
-"f5176d6f803359b7d07d6b7d37f20aad65cfc469ecbf560954c37689aafab1ad"
+"28087deaccb720b8508ce6425bc6b7884cfff25183d82164d5a67cf126ab9367"
 ],
 "app/preload.js": [
 914,
