@@ -1,3 +1,3 @@
 // Versión del juego: se ve en el menú, al cargar y en el título de la ventana.
-const VERSION = '1.27.0', NOVEDADES = 'Tres máquinas nuevas: topadora para emparejar, aplanadora para dejar caminos firmes y camión grúa para levantar vehículos.';
+const VERSION = '1.28.0', NOVEDADES = 'Cuevas escondidas en la mina, con agua y lava, ascensor para los pozos y tres picos nuevos.';
 document.title = `KartCross RC ${VERSION}`;
