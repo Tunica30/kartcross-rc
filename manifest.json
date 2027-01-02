@@ -1,8 +1,8 @@
 {
-"version": "1.29.1",
-"ref": "0a8d871886a635b54fe8680f04827d54042ecc4f",
+"version": "1.30.0",
+"ref": "157e14c07d49e7c97020252d9924dbf549a61789",
 "electron": "45.8.3",
-"notas": "En la mina la c\u00e1mara queda quieta, el clic pica siempre lo que mir\u00e1s y los minerales caen al piso.",
+"notas": "Las m\u00e1quinas arman rampas con la altura y la inclinaci\u00f3n que elijas, la c\u00e1mara se mueve con el mouse tambi\u00e9n manejando y la mira est\u00e1 siempre a la vista.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1185,8 +1185,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-66653,
-"333c28b33b493ee5bccdc5887a23c46d4c670f5d31d3df645173bc078c849bcd"
+67308,
+"cade6d48110b5a79b1b434fdda3ab8d835ceb0b850057a34e335d88acd3365c6"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1205,12 +1205,12 @@
 "463fea193d82a28b8e4ea415edd87a123acd3a8773510cd378e7bb8ac1c1cca2"
 ],
 "app/js/apie.js": [
-76236,
-"16a7e5df2e6a95cacdc12767ba2a3fd8f1e3177e2bc01dc3d300ec8031b81466"
+76320,
+"3928659582551a12be6491ef889e401252d4d9670eb776ea496816d081892f14"
 ],
 "app/js/armas.js": [
-25103,
-"2415d3f2cad16c72d226d785027addcd2c1daac85b250100f643fb77db0dfda6"
+24637,
+"c9721b8251ce8b3775e24557168b754b2aeb3ba322523e9948bd7c5599f72b60"
 ],
 "app/js/auto.js": [
 44556,
@@ -1357,8 +1357,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-104397,
-"f3b2c675e3952933ed1d0f89331bb73a399aba85833a1dd829c38cc4e78b3cbb"
+105181,
+"588512a4ed89a3b784ff9bea843a66d56481f7692aa2e33c6fc53df31847f506"
 ],
 "app/js/jugadores.js": [
 46595,
@@ -1376,9 +1376,13 @@
 16901,
 "5bbf39b48a2399e5f7dd975de8d5aeb7262d667b77139fa296534ed00810fe38"
 ],
+"app/js/manejo.js": [
+11395,
+"1af92d04cb52ae50f76006ac4e85de950c3366ec72bd92687affb005dc683528"
+],
 "app/js/maquinas.js": [
-25456,
-"05e5673620c90116570f3f0e29a11d0feb143a4454a296b1c7e9c416c785f2ea"
+25960,
+"8120220868e853f218dd3a87315410f1488ce692c5d81852fa8d524c9e8ae5f0"
 ],
 "app/js/menu.js": [
 4558,
@@ -1413,8 +1417,8 @@
 "ce9905242a1893c734c8157b4c2261e2c96db8cf7a007bacc75a1384ed67fa2b"
 ],
 "app/js/obra2.js": [
-30307,
-"fe7a7cf661e2cc225e5d6c92395d252e8a05092f0e3cb36f9204e2124a26ba44"
+30390,
+"785858037177d7ad6d78718c5a70bfba328997d6544f621a30659c6471e04897"
 ],
 "app/js/particulas.js": [
 12998,
@@ -1489,16 +1493,16 @@
 "afb167aa5fb73f8739bec193eb21d06bc88ac6eb873a0f00ef09de87c60d579d"
 ],
 "app/js/tierra.js": [
-17106,
-"877e8e2d79792dd8ce1829c7e59ac412c116a0cd64727821cb6e619e5f224fc9"
+17133,
+"ee7804236e94f409a1b91c64e4cc6218100b5e6aad1c56a3f32bff6acb18baf4"
 ],
 "app/js/transito.js": [
 22486,
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-269,
-"44c8451b2764d3008d5d59a4e90ed488dadaffcaf1e265de5d7c419301a93110"
+327,
+"e00cc2acfaf0aa94b5a6f34a8373a2e9589455f484d4b42144cb086c87cf323c"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1509,8 +1513,8 @@
 "863cf917c343bfb19213a9b9c6c500c0f5d06295e81fe7184c42981f8febaae9"
 ],
 "app/js/volante.js": [
-10494,
-"77ef5fc9f0a0fe1cec099fb927a995c7370dc2fda9d954555542926c73c1a486"
+10796,
+"ef21b68870ef43e6c80a91a5b191e10e1404d0ee7460a44aad1d2533aacb0203"
 ],
 "app/js/voz.js": [
 1906,
@@ -1521,8 +1525,8 @@
 "5ee81006503959d7c5ffd94bd44a64c7473d87e32e1d0c8074b98f2f4a43d1d7"
 ],
 "app/main.js": [
-3799,
-"ae5d00f423811e846debb279bba41f912c867c275c21e9bf9e9d7309c4915fac"
+3959,
+"af246654b84279b1439067d937a455bc9bfbcca77d0cd175edb6bedecaee0f46"
 ],
 "app/modelos/abuelo.glb": [
 1448600,
@@ -1730,11 +1734,11 @@
 ],
 "app/package.json": [
 105,
-"8d4605dcf5f1b44640dd220480be7a5b1015ed140c4904ca5c062a6cf4ff5557"
+"aa27ed9a133cc427ac79a1b9b6a6abe254177df8d1a2b4f86f64a560d86f40b5"
 ],
 "app/preload.js": [
-874,
-"f4b57222360d63083e98b1456eb74be8df503b4328589f165307469fa4660b14"
+914,
+"c3e90f4453a60d349aaf64bc277465781218db6d8a6cbb06f12330ae37ba4b57"
 ],
 "app/red/peerjs-LICENSE": [
 1108,
