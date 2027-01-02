@@ -191,8 +191,15 @@ function crearMundo(pista, ren, cal, noche) {
     }
     caA = -1; rtA = pm.fromCubemap(cuA.renderTarget.texture, rtA); brillan.clear(); const com = new Set(Object.values(hechos)); for (const g of esc.userData.autos || []) g.traverse(o => { for (const m of [].concat(o.material || [])) if (m.isMeshStandardMaterial && !com.has(m) && (m.clearcoat > .5 || m.metalness > .2)) { m.envMap = rtA.texture; brillan.add(m); } });
   };
+  const hazCubo = () => { if (!cubo) { const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: false }); cubo = new THREE.CubeCamera(.1, 900, rt); cubo.position.set(cam0.x, (ab ? pista.altura(cam0.x, cam0.z) + 1 : 0) + 1.6, cam0.z); cubo.coordinateSystem = ren.coordinateSystem; cubo.updateCoordinateSystem(); cubo.updateMatrixWorld(); } };
+  // Primero una foto del cielo solo. Así los materiales ya nacen con luz indirecta: sin esto se preparaban dos veces, sin y con ella
+  const previa = () => {
+    if (rtE) return; hazCubo(); const oc = esc.children.filter(o => o.visible && !o.isLight && o !== cielo.malla), ant = ren.getRenderTarget(), tm = ren.toneMapping, sa = ren.shadowMap.autoUpdate; for (const o of oc) o.visible = false; ren.shadowMap.autoUpdate = false; ren.toneMapping = THREE.NoToneMapping;
+    for (let i = 0; i < 6; i++) { ren.setRenderTarget(cubo.renderTarget, i); ren.clear(); ren.render(esc, cubo.children[i]); } ren.setRenderTarget(ant); ren.toneMapping = tm; ren.shadowMap.autoUpdate = sa; for (const o of oc) o.visible = true;
+    rtE = pm.fromCubemap(cubo.renderTarget.texture, rtE); esc.environment = rtE.texture; esc.environmentIntensity = 1.5; esc.userData.preparar?.();
+  };
   const pasoEnt = () => {
-    if (!cubo) { const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: false }); cubo = new THREE.CubeCamera(.1, 900, rt); cubo.position.set(cam0.x, (ab ? pista.altura(cam0.x, cam0.z) + 1 : 0) + 1.6, cam0.z); cubo.coordinateSystem = ren.coordinateSystem; cubo.updateCoordinateSystem(); cubo.updateMatrixWorld(); }
+    hazCubo();
     if (cara < 6) {
       const oc2 = [...part.lista, huella, ...(luces?.luces() || []), ...(esc.userData.autos || [])], vi = oc2.map(o => o.visible), pv = parc.map(p => p.lejos.visible), sa = ren.shadowMap.autoUpdate, ant = ren.getRenderTarget(), tm = ren.toneMapping; oc2.forEach(o => { o.visible = false; }); parc.forEach(p => { p.cerca.forEach(m => { m.visible = false; }); p.lejos.visible = true; });
       ren.shadowMap.autoUpdate = primera; ren.toneMapping = THREE.NoToneMapping; ren.setRenderTarget(cubo.renderTarget, cara); ren.clear(); if (bosque) bosque.reflejo = true; ren.render(esc, cubo.children[cara]); if (bosque) bosque.reflejo = false; ren.setRenderTarget(ant); ren.toneMapping = tm; ren.shadowMap.autoUpdate = sa; primera = false; oc2.forEach((o, i) => { o.visible = vi[i]; }); parc.forEach((p, i) => { p.lejos.visible = pv[i]; p.cerca.forEach(m => { m.visible = !pv[i]; }); }); cara++; return;
@@ -200,7 +207,7 @@ function crearMundo(pista, ren, cal, noche) {
     cara = -1; rtE = pm.fromCubemap(cubo.renderTarget.texture, rtE); esc.environment = rtE.texture; esc.environmentIntensity = 1.5;
   }, entorno = ya => { if (ya) { cara = 0; while (cara >= 0) pasoEnt(); } else if (cara < 0 && !Mina.dentro) cara = 0; };
   let primera = true;
-  const fijar = (c, ya) => { clave = c; if (ya) { Object.assign(est, CLIMAS[c]); est.mojado = CLIMAS[c].lluvia; aplicar(); cielo.completo(); primera = true; entorno(true); entorno(true); } };
+  const fijar = (c, ya) => { clave = c; if (ya) { Object.assign(est, CLIMAS[c]); est.mojado = CLIMAS[c].lluvia; aplicar(); cielo.completo(); previa(); primera = true; entorno(true); entorno(true); } };
   return {
     get nk() { return nk(); }, ciclo,
     esc, sol, torre, marcar, part, est, fijar, campo, uCor, uPj, zonas, cielo, entorno, bosque,

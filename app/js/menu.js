@@ -23,7 +23,7 @@ const Menu = {
   },
   // al volver de una carrera, el auto queda tan sucio como terminó
   dejar() { this.k = ''; if (!AV.on && yo) { this.suc[yo.clase.id] = +clamp(yo.modelo.uSucio.value, 0, 1).toFixed(2); Guardado.escribir('suc', this.suc); } },
-  salir() { const w = cambiaMundo(); if (!w && !Menu.pend) return largar(); cargando(() => { Menu.pend = false; if (w) cargarPista(); else { armarAutos(); ponerClima(); } largar(); }); },
+  salir() { const w = cambiaMundo(); if (!w && !Menu.pend) return largar(); cargando(() => { Menu.pend = false; if (w) cargarPista(); else { armarAutos(); ponerClima(); climaDe = mundo; } largar(); }); },
   paso(dt, m) {
     Garage.lento = .05; Garage.paso(dt); Garage.lento = 0; this.giro = Garage.giro; this.t = (this.t || 0) + dt; const g = Garage.modelos[0]; if (g) for (let k = 0; k < 2; k++) g.ruedas[k].eje.rotation.y = Mando.volanteListo() ? m.giro * .5 : Math.sin(this.t * .8) * .3;
     const an = innerWidth / innerHeight; cam.position.y = 1.75; cam.fov = an > 2 ? 34 : 38; cam.lookAt(0, .62, 1.3); cam.updateProjectionMatrix();

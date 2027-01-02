@@ -5,6 +5,7 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('force_high_performance_gpu');
 // lugar de sobra para guardar los materiales ya preparados: si no entran, hay que prepararlos en cada arranque
 app.commandLine.appendSwitch('gpu-program-cache-size-kb', '262144'); app.commandLine.appendSwitch('gpu-disk-cache-size-kb', '262144');
+app.commandLine.appendSwitch('disable-features', 'WebRtcHideLocalIpsWithMdns'); // entre amigos, la conexión directa necesita la dirección de la PC
 let win, ayudante, cerrando = false, intentos = 0;
 
 function iniciarVolante() {
@@ -31,6 +32,7 @@ else {
   ipcMain.on('act-reiniciar', () => { app.relaunch(); app.quit(); });
   const sala = () => require('./red/servidor.js'); // sala para jugar con amigos
   ipcMain.handle('sala-abrir', (e, p) => sala().abrir(Number.isInteger(p) && p > 1023 && p < 65536 ? p : 24680, (...a) => { if (!e.sender.isDestroyed()) e.sender.send('sala', ...a); }).catch(() => ({ error: 'error' })));
+  ipcMain.on('sala-codigo', (_, c) => { if (typeof c === 'string') sala().codigo(c); }); ipcMain.handle('sala-buscar', (_, c) => typeof c === 'string' ? sala().buscar(c).catch(() => null) : null);
   ipcMain.on('sala-enviar', (_, id, d) => { if (typeof d === 'string' || d instanceof Uint8Array) sala().enviar(id, d); }); ipcMain.on('sala-echar', (_, id) => sala().echar(id)); ipcMain.on('sala-cerrar', () => sala().cerrar());
   ipcMain.on('salir', () => app.quit());
   app.on('window-all-closed', () => app.quit());

@@ -1,3 +1,3 @@
 // Versión del juego: se ve en el menú, al cargar y en el título de la ventana.
-const VERSION = '1.22.1', NOVEDADES = 'Tus amigos ya se ven a pie aunque hayan dejado el auto lejos. En Ultra la imagen ya no se pone borrosa, y la carga de la pista prepara los materiales varios a la vez.';
+const VERSION = '1.22.2', NOVEDADES = 'El juego y las partidas preparan la carga con menos trabajo repetido. En la misma casa, el código de la sala conecta directo por la red. En Opciones se ve cuánto tardó la carga en tu PC.';
 document.title = `KartCross RC ${VERSION}`;
