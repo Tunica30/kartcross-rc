@@ -29,7 +29,7 @@ const Cue = {
   poner() { this.sitios(); const B = Blq; for (const c of this.L) for (const o of c.C.keys()) { if (!B.M[o]) B.toc[o % 78400]++; B.M[o] = 9; } this.sucia = true; },
   pegado(i, j, k) { const S = this.S, o = Blq.id(i, j, k); return S.has(o + 1) || S.has(o - 1) || S.has(o + 280) || S.has(o - 280) || S.has(o + 78400) || S.has(o - 78400) || S.has(o + 2) || S.has(o - 2) || S.has(o + 560) || S.has(o - 560); },
   // ---------- agua y lava
-  ab(o) { const m = Blq.M[o]; if (m) return m !== 2 && m !== 3; const i = o % 280, j = Math.floor(o % 78400 / 280), k = Math.floor(o / 78400); return !Blq.base(i + 2860.5, k - 85.5, j - 139.5); },
+  ab(o) { const m = Blq.M[o]; if (m) return !SOL_M(m); const i = o % 280, j = Math.floor(o % 78400 / 280), k = Math.floor(o / 78400); return !Blq.base(i + 2860.5, k - 85.5, j - 139.5); },
   correr() {
     this.sucia = false; const Q = this.liq; Q.clear(); for (const c of this.L) { if (!c.t) continue; const la = c.t === 'lava' ? 1 : 0; let A = []; for (const [o, p] of c.C) if (p && this.ab(o)) { Q.set(o, { la, n: 0, f: 1 }); A.push(o); } let tot = 0;
       while (A.length && tot < 700) { const N = []; for (const o of A) { const q = Q.get(o), d = o - 78400; if (d > 0 && !Q.has(d) && this.ab(d)) { Q.set(d, { la, n: 1 }); N.push(d); tot++; continue; } const ba = Q.get(d); if (ba && !ba.f && !q.f) continue; if (q.n > (la ? 3 : 5)) continue; for (const s of [1, -1, 280, -280]) { const e = o + s; if (Q.has(e) || !this.ab(e)) continue; Q.set(e, { la, n: q.n + 1 }); N.push(e); tot++; } } A = N; } }
