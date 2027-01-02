@@ -98,8 +98,8 @@ class Auto {
     if (this.usando) this.turbo = Math.max(0, this.turbo - F.turboGasto * dt);
     const vm = F.velMax * (this.pot ?? 1) * ayuda * (this.usando ? F.turboVel : 1);
     const pegado = this.piso || this.aire < 0.05, largo = F.ejeDel + F.ejeTra, D4 = F.trac4 > 0, av = Math.abs(vf);
-    const zona = this.zona = this.pista.zonaEn(this.s, this), pisa = zona && pegado ? zona.pisar(this, vf, dt) : null, hund = pisa ? pisa.hund * F.hunde * (facil ? FACIL.barro : 1) : 0, barro = !!pisa && zona.tipo === 'barro';
-    const bl = this.bl = !zona && pegado && this.pista.abierto && Tierra.on ? Tierra.tipo(this.x, this.z) : 0, des = this.des || 0; // material blando, y cuánto se desinflaron las ruedas (0 a 1)
+    const tab = this.tab = this.pista.abierto && Obr.n ? Obr.bajo(this) : null; if (tab && pegado && this.y - Obr.h < .3) Obr.carga(this, tab, dt); const zona = this.zona = tab ? null : this.pista.zonaEn(this.s, this), pisa = zona && pegado ? zona.pisar(this, vf, dt) : null, hund = pisa ? pisa.hund * F.hunde * (facil ? FACIL.barro : 1) : 0, barro = !!pisa && zona.tipo === 'barro';
+    const bl = this.bl = !zona && !tab && pegado && this.pista.abierto && Tierra.on ? Tierra.tipo(this.x, this.z) : 0, des = this.des || 0; // material blando, y cuánto se desinflaron las ruedas (0 a 1)
     this.hund = hund; this.medio = pisa && hund > 0.015 ? zona.tipo : '';
     // Charcos de la lluvia: a velocidad la goma flota
     const ch = !zona && pegado && SUELO.mojado > .3 && this.pista.charco ? clamp((this.pista.charco(this.x, this.z) + SUELO.mojado - 1.1) * 3, 0, 1) : 0; if (ch) vf -= vf * ch * .22 * dt;
@@ -121,7 +121,7 @@ class Auto {
     const rot = this.rotas; if (rot) { const ti = (rot[0] - rot[1]) * .055 + (rot[2] - rot[3]) * .025; if (ti || rot[0] + rot[1] > .5) { this.giraRota = (this.giraRota || 0) + vf * dt / .4; delta = clamp(delta * (1 - .16 * Math.max(rot[0], rot[1])) + (ti + Math.sin(this.giraRota) * .012 * (rot[0] + rot[1])) * suave(.5, 6, av), -F.dobla, F.dobla); } }
     // ruedas desinfladas en piso firme: la goma se retuerce, el auto contesta tarde y se pasa de largo, como flotando
     const fl = this.floja = des && pegado && !bl && !barro ? des * (this.pisoDuro ?? .6) : 0; if (fl && dt > 0) { const w = lerp(16, 8.5, fl); this.gomV = (this.gomV || 0) + ((delta - (this.gomD ??= delta)) * w * w - (this.gomV || 0) * 2 * lerp(.6, .24, fl) * w) * dt; this.gomD += this.gomV * dt; delta = clamp(lerp(delta, this.gomD, Math.min(1, fl * 1.3) * suave(1, 7, av)), -F.dobla, F.dobla); } else { this.gomD = delta; this.gomV = 0; }
-    this.delta = delta; this.auto = 0; if (this.humano && dt > 0) { const e = F.ejeDel, w = F.medioAncho, hx = this.x + sn * e, hz = this.z + cs * e, dh = this.piso ? this.pista.altura(hx + cs * w, hz - sn * w) - this.pista.altura(hx - cs * w, hz + sn * w) : 0; this.bacheV = (this.bacheV || 0) + (clamp((dh - (this.dhA ?? dh)) / dt, -6, 6) - (this.bacheV || 0)) * Math.min(1, 60 * dt); this.dhA = dh; }
+    this.delta = delta; this.auto = 0; if (this.humano && dt > 0) { const e = F.ejeDel, w = F.medioAncho, hx = this.x + sn * e, hz = this.z + cs * e, dh = this.piso && !this.tab ? this.pista.altura(hx + cs * w, hz - sn * w) - this.pista.altura(hx - cs * w, hz + sn * w) : 0; this.bacheV = (this.bacheV || 0) + (clamp((dh - (this.dhA ?? dh)) / dt, -6, 6) - (this.bacheV || 0)) * Math.min(1, 60 * dt); this.dhA = dh; }
     let mano = c.mano === true ? 1 : +c.mano || 0, gas = correr ? c.gas : 0, fre = correr ? c.freno : 0; const tira = mano;
     if (this.humano) mano *= facil ? .5 : est > .5 ? .75 : 1; // el freno de mano cruza de a poco
     // En Fácil, si venís demasiado rápido para la curva, el auto afloja el gas y frena apenas
@@ -234,9 +234,9 @@ class Auto {
 
     this.bordes(dt, facil);
     // Vertical: sigue el piso y despega cuando el piso cae más rápido que la gravedad
-    const AL = this.AL = (x, z) => this.pista.altura(x, z) + (this.zona ? this.zona.apoyo(x, z) : 0) - this.hundV;
+    const AS = (x, z) => this.pista.altura(x, z) + (this.zona ? this.zona.apoyo(x, z) : 0) - this.hundV, puT = this.pista.abierto && Obr.n && (this.tab || Obr.cercanos(this.x, this.z).length) ? Obr.bajo(this) : null, AL = this.AL = puT || Obr.n && this.pista.abierto && Obr.cercanos(this.x, this.z).length ? Obr.suelo(this, puT, AS) : AS;
     this.pasoN = (this.pasoN || 0) + 1; if (this.bl && this.piso && (this.humano || this.cercaT !== false)) this.marcarTierra(dt);
-    const RT = this.pista.abierto && Tierra.n && (this.bl || Tierra.tocada(this.x, this.z)) ? this.apoyar(dt) : null, e = 0.35, g = RT ? RT.y : AL(this.x, this.z); this.rt = RT;
+    const RT = !puT && this.pista.abierto && Tierra.n && (this.bl || Tierra.tocada(this.x, this.z)) ? this.apoyar(dt) : null, e = 0.35, g = RT ? RT.y : AL(this.x, this.z); this.rt = RT;
     const gx = RT ? RT.gx : (AL(this.x + e, this.z) - AL(this.x - e, this.z)) / (2 * e), gz = RT ? RT.gz : (AL(this.x, this.z + e) - AL(this.x, this.z - e)) / (2 * e);
     let vs = gx * this.vx + gz * this.vz; if (this.pista.abierto) (this.cuesta ||= [0, 0]), this.cuesta[0] = gx, this.cuesta[1] = gz;
     // El piso que sube carga las ruedas y el que cae las alivia

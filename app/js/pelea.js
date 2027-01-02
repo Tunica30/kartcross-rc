@@ -99,7 +99,7 @@ const Pel = {
   $('hud').insertAdjacentHTML('beforeend', '<div id="hFijo" hidden></div><div id="hCaido" hidden></div>');
   const li = $('lienzo'), jue = () => Pie.on && AV.on && estado === 'carrera' && !Moch.abierta;
   li.addEventListener('mousedown', e => { if (!jue() || document.pointerLockElement !== li) return; if (e.button === 0) Pel.nu = .32; else if (e.button === 1) { e.preventDefault(); Pel.fijar(); } });
-  addEventListener('keydown', e => { if (e.repeat || !jue() || Casa.obra || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) return; if (e.code === 'KeyQ') Pel.esquivar(); else if (e.code === 'KeyV') Pel.fijar(); });
+  addEventListener('keydown', e => { if (e.repeat || !jue() || Casa.obra || Obr.on || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) return; if (e.code === 'KeyQ') Pel.esquivar(); else if (e.code === 'KeyV') Pel.fijar(); });
 
   // ---------- armas
   const cl = Armas.clic; Armas.clic = function () { const q = Pie.enMano(), o = q && OBJ[q.i]; if (Pel.tor > 0) return; if (!o || !AGARRE[o.uso] || AGARRE[o.uso][2] === 'tensar') { Pel.nu = 0; return cl.call(this); } if (Pie.act || Pie.nada || Pie.cai > 0) return; const nu = Pel.nu > 0; Pel.nu = 0; Pel.atacar(q, o, !nu); };

@@ -25,7 +25,7 @@ const Golpe = {
   puntos(a) { return a.pun ||= (() => { const { hw, hl, H, hc } = this.medidas(a), r = a.clase.ruedas; return [...r.map(q => [q[0], -hc, q[2], 1]), ...[[1, 1], [-1, 1], [1, -1], [-1, -1]].flatMap(([s, z]) => [[s * hw * .85, .34 - hc, z * hl, 0], [s * hw * .9, .55 * H - hc, z * hl * .55, 0], [s * hw * .52, H - hc, z * hl * .26 - .1, 0]])]; })(); },
   // un paso del cuerpo suelto. a.x, a.z: centro; a.y: altura del piso del auto como si estuviera derecho
   paso(a, dt) {
-    const T = a.tum, m = this.medidas(a), g = a.F.gravedad, AL = (x, z) => a.pista.altura(x, z) + (a.zona ? a.zona.apoyo(x, z) : 0); T.t += dt; a.vy -= g * dt;
+    const T = a.tum, m = this.medidas(a), g = a.F.gravedad, AS = (x, z) => a.pista.altura(x, z) + (a.zona ? a.zona.apoyo(x, z) : 0), AL = Obr.n && a.pista.abierto && Obr.cercanos(a.x, a.z).length ? Obr.suelo(a, null, AS) : AS; T.t += dt; a.vy -= g * dt;
     a.x += a.vx * dt; a.y += a.vy * dt; a.z += a.vz * dt; const wl = T.w.length(); if (wl > 1e-5) T.q.premultiply(_q1.setFromAxisAngle(_v1.copy(T.w).multiplyScalar(1 / wl), wl * dt)).normalize();
     let rue = 0, toca = 0, fue = 0; const gr = this._g ||= { x: 0, z: 0 }, up = _v1.copy(ARRIBA).applyQuaternion(T.q).y, cy = a.y + m.hc;
     const h0 = AL(a.x, a.z), e = .3, gx = clamp((AL(a.x + e, a.z) - AL(a.x - e, a.z)) / .6, -3, 3), gz = clamp((AL(a.x, a.z + e) - AL(a.x, a.z - e)) / .6, -3, 3), nl = 1 / Math.sqrt(1 + gx * gx + gz * gz), N = this._n ||= new THREE.Vector3(); N.set(-gx * nl, nl, -gz * nl);

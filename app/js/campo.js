@@ -207,7 +207,7 @@ function armarCampo(def) {
     limites(a, dt) {
       const topar = (nx, nz, ex) => { a.x -= nx * ex; a.z -= nz * ex; Golpe.contra(a, nx, nz, nx, nz); };
       const T = borde; if (Math.abs(a.x) > T) topar(Math.sign(a.x), 0, Math.abs(a.x) - T); if (Math.abs(a.z) > T) topar(0, Math.sign(a.z), Math.abs(a.z) - T);
-      const ci = Math.floor(a.x / 16), cj = Math.floor(a.z / 16); for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) { const l = fijos.get(clave(i, j)); if (l) for (const f of l) if (a.y <= f.y && !f.roto) Golpe.circulo(a, f, ceder); } if (!enCiudad(a.x, a.z)) Golpe.pared(a);
+      const ci = Math.floor(a.x / 16), cj = Math.floor(a.z / 16); for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) { const l = fijos.get(clave(i, j)); if (l) for (const f of l) if (a.y <= f.y && !f.roto) Golpe.circulo(a, f, ceder); } if (!enCiudad(a.x, a.z) && !a.tab) Golpe.pared(a); if (Obr.n) Obr.choca(a, dt);
       const h = a.zona?.tipo === 'agua' ? a.zona.nivel - altura(a.x, a.z) : 0, tope = a.clase.techo * .72; a.agua = h > tope ? (a.agua || 0) + dt : 0; if (a.agua > .9) { a.ahogado = true; a.volver(); }
       a.tSeg = (a.tSeg || 0) + dt; if (a.tSeg > .7 && a.piso && !a.zona && pendiente(a.x, a.z) < .5) { a.tSeg = 0; (a.seguro ||= []).push({ x: a.x, z: a.z, ang: a.ang }); if (a.seguro.length > 5) a.seguro.shift(); }
     },
