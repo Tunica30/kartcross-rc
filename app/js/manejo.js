@@ -9,7 +9,7 @@ const Raton = {
   toma() { if (!this.on() && this.quiere()) $('lienzo').requestPointerLock?.()?.catch?.(() => {}); },
   pide() { this.tP = performance.now(); this.toma(); },
   paso() {
-    const q = this.quiere(), t = performance.now(); if (this.on()) { if (!q) { this.tS = t; this.iz = false; this.sol = true; document.exitPointerLock(); } return; } this.iz = false;
+    const q = this.quiere(), t = performance.now(); if (this.on()) { if (!q) { this.tS = t; this.iz = false; document.exitPointerLock(); } return; } this.iz = false;
     if (!q || !document.hasFocus() || t - this.tP < 450 || t - this.tS < 250) return; this.tP = t; if (navigator.userActivation?.isActive) this.toma(); else window.nativo?.gesto?.();
   }
 };
@@ -81,4 +81,18 @@ const Niv = {
   const mp = Maq.paso; Maq.paso = function (dt) { mp.call(this, dt); Niv.tH = Math.max(0, Niv.tH - dt); this.alz = lerp(this.alz || 0, this.on ? this.aq || 0 : 0, 1 - Math.exp(-8 * dt)); };
   const pc = ponerCam; ponerCam = function (dt, s) { if (estado !== 'repe') Vis.paso(dt); pc(dt, s); if (!Pie.on && estado !== 'repe') Vis.obra(dt, s); else Vis.m = 0; if (yo && pista?.abierto) Niv.dibuja(dt); if (!Pie.on) Mira.pinta(null, null, dt); };
   setInterval(() => Raton.paso(), 120);
+}
+// si el que suelta el mouse es el juego (mochila, chat, un negocio), no es una pausa
+{ const ex = document.exitPointerLock.bind(document); document.exitPointerLock = () => { if (document.pointerLockElement) { Raton.sol = true; Raton.tS = performance.now(); } ex(); }; }
+// ---------- a la mina se entra a pie, con la carretilla o con la Tolvita. Los demás vehículos quedan en la puerta
+{
+  const entra = () => autoSel()?.c === 'tolva', pa = Mina.paso; Mina.paso = function (dt) {
+    const b = this.boca; if (b && !entra() && !AV.act) {
+      if (this.en(yo.x)) { Object.assign(yo, { x: b.x, z: b.z + 14, y: pista.altura(b.x, b.z + 14), ang: 0, vx: 0, vz: 0, vy: 0, w: 0, seguro: [], tum: null }); hist.pos = { x: yo.x, z: yo.z, a: 0 }; if (!Pie.on) { camAng = 0; ponerCam(1, true); this.avisa(); } }
+      else if (!Pie.on && Math.abs(yo.x - b.x) < 5) { const z = b.z + 1.2 + Golpe.medidas(yo).hl; if (yo.z < z && yo.z > b.z - 5) { yo.z = z; yo.vz = Math.max(0, yo.vz); this.avisa(); } }
+    }
+    if (b && hist.est !== this.esR) { this.esR = hist.est; let n = 0; for (const e of hist.est || []) if (this.en(e.x) && hist.autos.find(q => q.id === e.id)?.c !== 'tolva') { e.x = b.x + (n & 1 ? -1 : 1) * 6; e.z = b.z + 16 + (n++ >> 1) * 7; e.a = 0; delete e.y; Maq.E.get(e.id)?.modelo.grupo.removeFromParent(); Maq.E.delete(e.id); } }
+    return pa.call(this, dt);
+  };
+  Mina.avisa = function () { const t = performance.now(); if (t - (this.tAv || -9e9) < 3500) return; this.tAv = t; cartel('A la mina se entra a pie o con la Tolvita', 2.6, 'aviso'); };
 }

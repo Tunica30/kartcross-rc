@@ -1,3 +1,3 @@
 // Versión del juego: se ve en el menú, al cargar y en el título de la ventana.
-const VERSION = '1.30.0', NOVEDADES = 'Las máquinas arman rampas con la altura y la inclinación que elijas, la cámara se mueve con el mouse también manejando y la mira está siempre a la vista.';
+const VERSION = '1.30.1', NOVEDADES = 'Subirse a una máquina ya no pone pausa, y a la mina se entra solo a pie, con la carretilla o con la Tolvita.';
 document.title = `KartCross RC ${VERSION}`;
