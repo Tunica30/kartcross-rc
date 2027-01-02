@@ -102,7 +102,7 @@ const Suelo = {
     for (let n = 0; n < 3; n++) {
       const x = (i + r()) * this.C, z = (j + r()) * this.C, a = r(), b = r(), g = r() * 6.3, e = .85 + r() * .35, cs = r(); if (Math.abs(x) > P.borde - 6 || Math.abs(z) > P.borde - 6 || enCiudad(x, z, 3) || enPistaAvion(x, z) || Cas.cerca(x, z, 2)) continue; const co = P.comarca(x, z), rd = P.aPista(x, z), pe = P.pendiente(x, z); if (rd < 5.4 || pe > 1.3) continue;
       let o = 9; for (const l of P.lagos) if (Math.abs(x - l.x) < l.r * 2 && Math.abs(z - l.z) < l.r * 2) o = Math.min(o, P.orilla(l, x, z)); if (o < 1.02) continue; let t = '';
-      if (o < 1.32) t = a < .75 ? 'fibra' : ''; else if (co === 'El pantano' && a < .6) t = 'fibra'; else if (rd > 9 && rd < 34 && a > .975) t = b < .62 ? 'chatarra' : 'caucho'; else if (/aer/.test(co) && a > .965) t = 'caucho';
+      if (o < 1.32) t = a < .75 ? 'fibra' : ''; else if (/antano/.test(co) && a < (co === 'El pantano' ? .6 : .22)) t = 'fibra'; else if (rd > 9 && rd < 34 && a > .975) t = b < .62 ? 'chatarra' : 'caucho'; else if (/aer/.test(co) && a > .965) t = 'caucho';
       else { const bo = /pinar|monte|bosque/.test(co), pi = /pedregal|minas|cantera|sierra|Morro|cumbre/.test(co); t = a < (bo ? .5 : .10) ? 'rama' : a < (bo ? .60 : pi ? .55 : .20) ? 'piedra' : ''; if (P.suelo(x, z) === 2 && t === 'rama') t = ''; }
       if (!t || enLote(x, z, 1) || this.choca(x, z)) continue; L.push({ k: k * 4 + n, t, x, z, y: P.altura(x, z), g, e, v: !JUNTA_MANO[t], golpes: 0 });
     } return L;
@@ -217,7 +217,7 @@ const Pie = {
     }
     L.sort((a, b) => a[0] - b[0]); return L[0]?.[1] || null;
   },
-  tierra(x, z) { return pista.comarca(x, z) === 'El pantano' || pista.zonaEn(0, { x, z })?.tipo === 'barro' ? 'arcilla' : pista.suelo(x, z) === 2 ? 'arena' : ''; },
+  tierra(x, z) { return /antano/.test(pista.comarca(x, z)) || pista.zonaEn(0, { x, z })?.tipo === 'barro' ? 'arcilla' : pista.suelo(x, z) === 2 ? 'arena' : ''; },
   hacer(o) { if (o.f) { this.usa = false; o.f(); this.ob = null; this.tM = 0; return; } this.act = { ...o, ob: o, t: 0, u: 0, da: false }; if (o.id !== undefined) this.pj.en(o.id); if (o.txt) { const e = $('hAccion'); e.hidden = false; e.innerHTML = `<span>${o.txt}</span><u><i></i></u>`; this.tV = ''; } },
   cortar() { if (this.act?.boya) this.act.boya.removeFromParent(); this.act = null; this.tV = null; if (this.linea) this.linea.visible = false; this.mano(); },
   actuar(dt) {
