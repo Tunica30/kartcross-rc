@@ -42,14 +42,14 @@ const TIEMPOS = [['Despejado', 'despejado'], ['Nublado', 'nublado'], ['Lluvia', 
 let proxClima = 0, trafico = null, gente = null;
 const CAMS = ['Detrás', 'A bordo', 'Tarima de pilotos'];
 
-function cargarPista() { mundo?.borrar(); autos.forEach(a => a.modelo.borrar()); autos = []; armarSesion(); pista = PISTAS[ses.pista].abierto ? crearCampo(PISTAS[ses.pista]) : crearPista(PISTAS[ses.pista]); pista.noche = ses.noche; Dia.on = false; if (ses.noche === 2) { Dia.iniciar(); Dia.de = op.modo; } mundo = crearMundo(pista, ren, op.cal, ses.noche); post.u.uExp.value = ses.noche ? 1.62 : 1.22; Sonido.ambiente(pista.def.lugar || 'patio'); plano = planito(); armarAutos(); ponerClima(); trafico = pista.abierto && (op.modo === 3 || AV.on) && !op.sinTransito ? new Transito(pista, mundo.esc, op.cal, AV.red ||= new Red(pista.caminos)) : null; gente = trafico && R.mod.genteA ? new Gente(pista, mundo.esc, op.cal) : null; if (trafico) trafico.golpeado = () => { if (AV.on) AV.decir('Tito', 'Le diste a un auto de la calle. Ojo que esos no son de carrera, y el golpe también lo paga el tuyo.', 'transito'); };  if (pista.abierto) precalentar(); }
+function cargarPista() { const viejos = mundo?.borrar(); autos.forEach(a => a.modelo.borrar()); autos = []; armarSesion(); pista = PISTAS[ses.pista].abierto ? crearCampo(PISTAS[ses.pista]) : crearPista(PISTAS[ses.pista]); pista.noche = ses.noche; Dia.on = false; if (ses.noche === 2) { Dia.iniciar(); Dia.de = op.modo; } mundo = crearMundo(pista, ren, op.cal, ses.noche); post.u.uExp.value = ses.noche ? 1.62 : 1.22; Sonido.ambiente(pista.def.lugar || 'patio'); plano = planito(); armarAutos(); ponerClima(); trafico = pista.abierto && (op.modo === 3 || AV.on) && !op.sinTransito ? new Transito(pista, mundo.esc, op.cal, AV.red ||= new Red(pista.caminos)) : null; gente = trafico && R.mod.genteA ? new Gente(pista, mundo.esc, op.cal) : null; if (trafico) trafico.golpeado = () => { if (AV.on) AV.decir('Tito', 'Le diste a un auto de la calle. Ojo que esos no son de carrera, y el golpe también lo paga el tuyo.', 'transito'); };  if (pista.abierto) precalentar(); if (viejos) { mundo.esc.traverse(o => { for (const m of [].concat(o.material || [])) viejos.delete(m); }); viejos.forEach(m => m.dispose()); } }
 // Antes de largar dibuja algunos cuadros completos con el auto ya a la vista, así los primeros segundos no van a los saltos
 function preparado() { if (preparado.de === mundo || !post) return; preparado.de = mundo; const g = ren.getContext(), px = new Uint8Array(4); for (let i = 0; i < 3; i++) { pintar(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); } cuadros = lentos = 0; }
 // Mundo abierto: dibuja una vez todo lo que existe, en chiquito, para que nada se prepare recién al verlo (eso trababa la entrada a la ciudad)
 function precalentar() {
   const e = mundo.esc, q = [], rt = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType, samples: op.cal ? 4 : 0 }), c = new THREE.PerspectiveCamera(60, 1, .1, 2000), v = new Set(), oc = [], ca = AV.on ? Pie.calor() : null, tx = t => { if (t?.isTexture && !t.isRenderTargetTexture && t.image && !v.has(t)) { v.add(t); ren.initTexture(t); } };
   e.traverse(o => { if (o.userData.teja) return; if (!o.visible && !o.isLight) { oc.push(o); o.visible = true; } if (!o.material) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) { for (const k in m) tx(m[k]); for (const k in m.uniforms || {}) tx(m.uniforms[k].value); } if (o.frustumCulled) { q.push(o); o.frustumCulled = false; } });
-  const f = yo?.modelo.grupo.position || new THREE.Vector3(); c.position.set(f.x, f.y + 4, f.z + 8); c.lookAt(f); c.updateMatrixWorld(); mundo.bosque.calor = true; ren.setRenderTarget(rt); ren.render(e, c); mundo.bosque.calor = false; for (const o of q) o.frustumCulled = true; for (const o of oc) o.visible = false; ca?.removeFromParent(); ren.setRenderTarget(null); rt.dispose();
+  const f = yo?.modelo.grupo.position || new THREE.Vector3(); c.position.set(f.x, f.y + 4, f.z + 8); c.lookAt(f); c.updateMatrixWorld(); mundo.bosque.calor = true; ren.setRenderTarget(rt); ren.compile(e, c); ren.render(e, c); mundo.bosque.calor = false; for (const o of q) o.frustumCulled = true; for (const o of oc) o.visible = false; ca?.removeFromParent(); ren.setRenderTarget(null); rt.dispose();
 }
 function ponerClima() { armarSesion(); if (PISTAS[ses.pista].techo) ses.clima = 0; mundo.fijar(AV.on ? 'despejado' : TIEMPOS[ses.clima][1], true); proxClima = AV.on ? 110 : 25; }
 const EQUIPOS = [{ a: '#3cb4ec', b: '#f6f1e6' }, { a: '#d5202a', b: '#22252b' }];
@@ -380,9 +380,11 @@ let antes = 0, lentos = 0, cuadros = 0;
 // Si la placa no llega, baja un poco la nitidez. Cuando vuelve a sobrar, la recupera: antes quedaba baja para siempre.
 // Los tirones de la carga no cuentan, y si un escalón no aguantó no lo vuelve a intentar enseguida.
 const Nitidez = { bien: 0, espera: 8, desde: 0 };
+// Cuánto puede bajar según lo elegido: en Ultra nunca baja, así la imagen no queda borrosa sin que nadie lo haya pedido.
+const PISO_NIT = [.6, .7, .85, 1];
 function nitidez(dr) {
   const max = Math.min(devicePixelRatio || 1, op.cal > 1 ? 2 : op.cal ? 1.25 : 1), N = Nitidez; if (dr > .2 || document.hidden) { cuadros = lentos = 0; return; } cuadros++; if (dr > .021) lentos++; if (cuadros <= 150) return;
-  if (lentos > 90) { N.bien = 0; if (calidad > .6) { if (N.desde && performance.now() - N.desde < 2e4) N.espera = Math.min(80, N.espera * 2); N.desde = 0; calidad = Math.max(.6, calidad * .82); medida(); } }
+  if (lentos > 90) { N.bien = 0; const pi = max * PISO_NIT[op.cal]; if (calidad > pi + .01) { if (N.desde && performance.now() - N.desde < 2e4) N.espera = Math.min(80, N.espera * 2); N.desde = 0; calidad = Math.max(pi, calidad * .82); medida(); } }
   else if (lentos < 12) { if (calidad < max - .01 && ++N.bien >= N.espera) { N.bien = 0; N.desde = performance.now(); calidad = Math.min(max, calidad / .82); medida(); } } else N.bien = 0;
   cuadros = lentos = 0;
 }
@@ -396,8 +398,8 @@ let ultDt = .016;
 function pintar() {
   if (estado === 'menu' || estado === 'local' && AV.adentro) { ren.info.reset(); cam.updateMatrixWorld(); return Garage.dibujar(); }
   ren.info.reset(); cam.updateMatrixWorld(); const q = estado === 'repe' ? rep.a : yo, cq = estado === 'repe' ? (rep.cam ? rep.cam - 1 : 2) : op.cam, d = Avi.on ? 12 : Pie.on ? 3.4 : Math.hypot(cam.position.x - q.x, cam.position.y - q.y - .6, cam.position.z - q.z), menu = estado === 'menu';
-  // cuánto se desenfoca el fondo: mucho en el menú y desde la tarima (parece una maqueta), poco manejando, nada a bordo
-  post.dibujar(mundo.esc, cam, U.uSolDir.value, { fx: Efectos, auto: q.modelo.grupo.matrixWorld, caja: q.clase.caja, dt: ultDt, obt: menu || estado === 'pausa' ? 0 : 1, foco: menu ? d - .5 : d, dof: Avi.on ? 0 : menu ? 4.5 : cq === 1 ? 0 : cq === 2 ? d * .45 : 1.1 });
+  // cuánto se desenfoca el fondo: mucho en el menú y desde la tarima (parece una maqueta), nada manejando, a bordo ni a pie
+  post.dibujar(mundo.esc, cam, U.uSolDir.value, { fx: Efectos, auto: q.modelo.grupo.matrixWorld, caja: q.clase.caja, dt: ultDt, obt: menu || estado === 'pausa' || Pie.on && !Avi.on ? 0 : .6, foco: menu ? d - .5 : d, dof: Avi.on ? 0 : menu ? 4.5 : cq === 2 && !Pie.on ? d * .45 : 0 });
 }
 function avanzar(dt) {
   const dtR = ultDt = dt; Amigos.paso(dt);

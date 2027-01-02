@@ -3,6 +3,8 @@ const { app, BrowserWindow, ipcMain, Menu } = require('electron');
 const { spawn } = require('child_process'), path = require('path'), fs = require('fs');
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('force_high_performance_gpu');
+// lugar de sobra para guardar los materiales ya preparados: si no entran, hay que prepararlos en cada arranque
+app.commandLine.appendSwitch('gpu-program-cache-size-kb', '262144'); app.commandLine.appendSwitch('gpu-disk-cache-size-kb', '262144');
 let win, ayudante, cerrando = false, intentos = 0;
 
 function iniciarVolante() {
