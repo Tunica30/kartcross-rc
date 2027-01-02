@@ -1,8 +1,8 @@
 {
-"version": "1.22.0",
-"ref": "286cdc765abae3274388d69d54f6eeb38500d4a3",
+"version": "1.22.1",
+"ref": "bee65d3b9f7dca66ff058c4e9555c42ac16a5781",
 "electron": "45.8.3",
-"notas": "La mina cambi\u00f3: los minerales est\u00e1n enterrados, hay yacimientos grandes para buscar, se puede cavar para abajo y hay que llevar luz. En el garage, los poderes se leen bien y el Taller propio se elige con botones",
+"notas": "Tus amigos ya se ven a pie aunque hayan dejado el auto lejos. En Ultra la imagen ya no se pone borrosa, y la carga de la pista prepara los materiales varios a la vez.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1173,8 +1173,8 @@
 "0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-36617,
-"1ad03df3f285a9e934ba017e8031b316447c7e1e3a746ec38402fa3c816d576d"
+36780,
+"6a19e836cbc1a602b1f4b579637292db4f008c8eff288244c908d97c4359570a"
 ],
 "app/js/apie.js": [
 74298,
@@ -1313,8 +1313,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-99654,
-"97567ce8148fefb0f811bd2053476569ba3dab538914bb6a42b06b11666ae55d"
+100052,
+"45bbd18a4943e9fa029e3614dc9d9d3ce18104292b707b259aa7ad3574a9db44"
 ],
 "app/js/jugadores.js": [
 45644,
@@ -1353,8 +1353,8 @@
 "db2a8088e671b5d2be172adc4db550c73519f9e169dbab304c09f99db240aa4e"
 ],
 "app/js/mundo.js": [
-52582,
-"81c821a6258dec0ab2e9bff8ed4eda3de8cfddfbb2f03c6875ce6bd127af2f10"
+52725,
+"a047795b90500254163447579515a502d84e6736f192e7016d65110ee264f3e4"
 ],
 "app/js/noche.js": [
 7807,
@@ -1437,8 +1437,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-382,
-"ee15dbe5f27a2c0875febead5c88daebea66dbdfb73c67fb20b951c73164fae6"
+335,
+"f9aa8a45df9469604559e01ffdd4056bb8589545b8f7fbda387022738a718cbb"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1461,8 +1461,8 @@
 "5ee81006503959d7c5ffd94bd44a64c7473d87e32e1d0c8074b98f2f4a43d1d7"
 ],
 "app/main.js": [
-3205,
-"54328a801ef82d859b8fd7526b3d8b293169cf37fecd11af1c2cd26384ba0b6d"
+3452,
+"e22171656ab5e136569a547fee37759262a3c740ce544c5656a4103f30b1c3f6"
 ],
 "app/modelos/abuelo.glb": [
 1448600,
@@ -1658,7 +1658,7 @@
 ],
 "app/package.json": [
 105,
-"475614936e11f465fd2bc8cf4fb0a3f84a86b9dbefc9435125e1ce0736b22bfb"
+"a499b1cce6b24a8521f4a6f0e24e2b2d6e78413f63f7a831aa93697e71785c61"
 ],
 "app/preload.js": [
 774,
