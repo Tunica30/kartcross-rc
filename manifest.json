@@ -1,8 +1,8 @@
 {
-"version": "1.22.3",
-"ref": "2d94d79e876825f66ae3cc3fd9eaac8ddcd28507",
+"version": "1.23.0",
+"ref": "d18b30b2637f888a3d923aafa43435f24a814052",
 "electron": "45.8.3",
-"notas": "La placa de video trabaja menos: hay un l\u00edmite de cuadros en Opciones, que viene en 60, y un nivel de gr\u00e1ficos nuevo, Livianos. Ultra queda igual.",
+"notas": "F\u00fatbol con autos para jugar con amigos: se eligen dos equipos, la compu completa los lugares y todos ven la misma pelota y el mismo marcador. Est\u00e1 en Jugar con amigos.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1157,8 +1157,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-66014,
-"e1cb54fd0a436c8119f7363f0eb2719f52d7d57ea11d49f93f9690cca82e2a8f"
+66167,
+"471e28ae0419e61caeefe461edea74fda44bd604626605a6c91e0c7fffa40abf"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1173,8 +1173,8 @@
 "0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-38492,
-"cd5197058dba8fdf00405b1583512ebc45859f2cab68dab255d705fe1dd0f581"
+38503,
+"faeee22a80fdb43f3cf4df2bd4a8e59712fe74194171d95a91a3c87166116d65"
 ],
 "app/js/apie.js": [
 74298,
@@ -1284,6 +1284,10 @@
 28294,
 "fe2714a9766e56665582a2fac6cd17ee8b2319caca622b82e179158509e881aa"
 ],
+"app/js/futbolred.js": [
+22114,
+"f44c9df544651937422326d328ba3fe4ca518a7e888795e7ddf4312552038132"
+],
 "app/js/garage.js": [
 11199,
 "8166b1e30c4c126317b1f2beb4823d620fbd8bbb79fc165f214e406fc5113b2d"
@@ -1313,8 +1317,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-103846,
-"c635f037562d44ee364d2ca27ac55a669058c1e4574e2c47f5e96c3750b17be8"
+104000,
+"42dbe7d5f1f9a6432c0d9153392f40a59722b409f8bdd5f9fcec03059f582a48"
 ],
 "app/js/jugadores.js": [
 45644,
@@ -1325,8 +1329,8 @@
 "2f40a83143ec91831f51fa34ddd2226a05e3d6402bcb6101e152cb822ec27d32"
 ],
 "app/js/locos.js": [
-11958,
-"b3d006a63460f34bf5050d45d2b0f1e317f767eef3e4c99b0ccbdccc4aae5e63"
+12135,
+"e881f38778752dae8554e5b1ce4171bc285895a7f22162df15c22e6c3bafa064"
 ],
 "app/js/lugares.js": [
 16901,
@@ -1437,8 +1441,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-317,
-"ef49651a40934da59784a8850e2966b6cd54106d02f6f23a3f51b3136cc66bbe"
+338,
+"71279cec4563b098fb4925ab9b3bae02d6ed04e52bab1a28933e2ac0d874686c"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1658,7 +1662,7 @@
 ],
 "app/package.json": [
 105,
-"44f0c6333cff3bfa822d10efead0bf25bbbceceb9acb5d3142cbd5487beb1253"
+"f493f7a81521b944e10c4aec97d21a6db73b5a3a1fc8ee01f37b591cc497d2fb"
 ],
 "app/preload.js": [
 874,
