@@ -1,8 +1,8 @@
 {
-"version": "1.24.0",
-"ref": "97108d41a4a98b67e0aa62bda5103d9af83658e7",
+"version": "1.25.0",
+"ref": "0c8940c325a5dd61a1fa626680aaf4df0d769b1e",
 "electron": "45.8.3",
-"notas": "La mina nueva: romp\u00e9s y pon\u00e9s bloques para cualquier lado, hac\u00e9s varios pisos, y cuanto m\u00e1s hondo, mejores minerales.",
+"notas": "La pelea nueva: golpes encadenados, esquivar y fijar al rival. Pod\u00e9s da\u00f1ar el veh\u00edculo de otro y levantar a un amigo con un kit.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -653,8 +653,8 @@
 "f9577c30915bee100be125d896f17c35a9560994e834a5f32eb4848adf0d1158"
 ],
 "app/iconos/kit.webp": [
-12672,
-"ea61f044c8ea7179c1e4468e1f1c66f9d36fe6b2f7f12fbd0436e1ad799f0055"
+5388,
+"a7b59fdf6b7ef679e8ffee3c1d162e6b6035f0cfc4325feb00a0de2ca18189a9"
 ],
 "app/iconos/ladrillo.webp": [
 14346,
@@ -1169,8 +1169,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-66204,
-"16d41e71c6dd6f77b26af6d6d343f8c78a70313c68436aa95eb0ad58858ef2cf"
+66240,
+"4dcc5087eaea5925d499174d300f77272f75a8b7eb0a280bb8411593b6800ca1"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1185,12 +1185,12 @@
 "0d76ed2d378df0fe8402315ea862c6f44d81fe22d074a50a3213bc82f2c882cd"
 ],
 "app/js/amigos.js": [
-38376,
-"bb586468274567cb8498bb1715c9bd1fc2544e320180aa861d2f9e5e06d91352"
+38430,
+"463fea193d82a28b8e4ea415edd87a123acd3a8773510cd378e7bb8ac1c1cca2"
 ],
 "app/js/apie.js": [
-74945,
-"af4e13846a2e6ca3739e11618a879bae1950ff8418ecea01e4e7c590f3d733bd"
+75919,
+"b72109c560e7fb4cecb927cede9879dcfa8b8ad39c2322302fc4903d73308c2b"
 ],
 "app/js/armas.js": [
 25103,
@@ -1257,8 +1257,8 @@
 "49dd0d0b8a4106b46feda02b4241ba7dccec998f78b2545bc15000d378ed9eda"
 ],
 "app/js/creativo.js": [
-9935,
-"77a51975eb889b69b2efd573d11d9539183a0885f5461a79922fef7030af45f7"
+9947,
+"481d452586b09add2ec20d16982cbdf9ea87b0a2638b368c9cfaacfcfb013d97"
 ],
 "app/js/criaturas.js": [
 47796,
@@ -1337,8 +1337,8 @@
 "3df59726eb779abf3028437863e576c08d09a392eec7626cb7d5b4754c847f0c"
 ],
 "app/js/jugadores.js": [
-45644,
-"27f3924ea529c194662b6612c7671c05b8f1b477d618667862fecaaa753d489c"
+46595,
+"4cb8faaaaf54f7493ad2ce382ad7f7408e252f5ed9188d8aeae3cfeec694fcb0"
 ],
 "app/js/juntos.js": [
 15236,
@@ -1381,8 +1381,8 @@
 "8d5765375a12e5a60bec9fbea2034323a71f81225d46ed612ab95c87233e5dd7"
 ],
 "app/js/objetos3d.js": [
-96465,
-"4b2735839fcd0335c33f6d04b4659d1f1d190bda0939b507c3b5e966641fb420"
+96840,
+"e948ae8a35abfb372327a876c171f2984cd19342c9e8fe62e54dc5d474c8f338"
 ],
 "app/js/particulas.js": [
 12998,
@@ -1391,6 +1391,10 @@
 "app/js/peerjs.min.js": [
 86948,
 "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168"
+],
+"app/js/pelea.js": [
+24712,
+"c422bdcd91efe3ea1c8daffdaf36adf05685e881df4a38b96e5f41fa6ef2f790"
 ],
 "app/js/pista.js": [
 17707,
@@ -1457,8 +1461,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-290,
-"a98c73ce71061d2f81ad3a0dfedad3c3974ffbb003127910f796851344282915"
+300,
+"cb4566a30f70446747b04cc189d2fd7847dd3f8b2aa14d1a3344416756b97745"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1678,7 +1682,7 @@
 ],
 "app/package.json": [
 105,
-"81f173e42d4d633f72213d38960f073f677edec50b07255945d491dcb747f371"
+"48194b691c77d9e5db038bcf7d839e98f8beda613da66bb0f92f66bc1da4cf6b"
 ],
 "app/preload.js": [
 874,
