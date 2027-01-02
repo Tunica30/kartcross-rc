@@ -1,8 +1,8 @@
 {
-"version": "1.22.2",
-"ref": "686a4b1e8d20f4839f3c87047e77940189181d2a",
+"version": "1.22.3",
+"ref": "2d94d79e876825f66ae3cc3fd9eaac8ddcd28507",
 "electron": "45.8.3",
-"notas": "El juego y las partidas preparan la carga con menos trabajo repetido. En la misma casa, el c\u00f3digo de la sala conecta directo por la red. En Opciones se ve cu\u00e1nto tard\u00f3 la carga en tu PC.",
+"notas": "La placa de video trabaja menos: hay un l\u00edmite de cuadros en Opciones, que viene en 60, y un nivel de gr\u00e1ficos nuevo, Livianos. Ultra queda igual.",
 "archivos": {
 "app/actualizar.js": [
 4664,
@@ -1157,8 +1157,8 @@
 "d99720d03a26fb2e9ab2347183f5ff3b561fcb78b3a9aedbe6bb6ea9645b0149"
 ],
 "app/index.html": [
-65933,
-"1ecfb4201590abc5c7578bd65538c9ed4a9d0890307993d4c22c01c5596950ae"
+66014,
+"e1cb54fd0a436c8119f7363f0eb2719f52d7d57ea11d49f93f9690cca82e2a8f"
 ],
 "app/js/LICENCIA-effekseer.txt": [
 1084,
@@ -1205,16 +1205,16 @@
 "82661ab40f985f38c745f6891c421f46299c738ae349a6df7bc5673117ae0328"
 ],
 "app/js/bosque.js": [
-10704,
-"48dd614b19ccf84c9fa53d93e82deae78c5de132235c3d4d61463ae65f25d4ec"
+10790,
+"babf70de328791c3c3122769244c7ab6121a825d8500aaaf7b191108cffe53f9"
 ],
 "app/js/boxes.js": [
 2429,
 "448715b38061cfc0561379e4b5c39d8f8e90e030036a4271802fa2fcfd5c61d1"
 ],
 "app/js/campo.js": [
-73017,
-"8852bb409fac7da5046d77b37c51d6829e6f451e933d81bfa0651f04a1bfe49b"
+73045,
+"d06aaf4e745bc0db21bbfc9bf72a8420cb5550ff45bfa11a26b29cc0ad0bd05d"
 ],
 "app/js/casa.js": [
 45896,
@@ -1293,8 +1293,8 @@
 "6dd216522e6b63c1e4e6022889f949c96e4fcbfefff41e35eae25d378d600641"
 ],
 "app/js/gente.js": [
-7973,
-"09cb24a8cdc54117550ae311a6fc8aeecb7fef218bb52d36ebd07bdd058289a9"
+7989,
+"9a0a2d72a028b8ca7939e1ed306ea41555ee6688b5e254bfcbf93b0a68545374"
 ],
 "app/js/golpes.js": [
 11328,
@@ -1313,8 +1313,8 @@
 "b13ccd9444484d029f07036d147948fccf4b5207208bec031f1d62bcdbe03615"
 ],
 "app/js/juego.js": [
-101746,
-"4cd1a7a3e1b2f3e80148ddbd1b3bbe4ab82e5fa01224c70bb19a4a8881e2d5ce"
+103846,
+"c635f037562d44ee364d2ca27ac55a669058c1e4574e2c47f5e96c3750b17be8"
 ],
 "app/js/jugadores.js": [
 45644,
@@ -1353,8 +1353,8 @@
 "db2a8088e671b5d2be172adc4db550c73519f9e169dbab304c09f99db240aa4e"
 ],
 "app/js/mundo.js": [
-53641,
-"c47fd6fd89fe204e711079d1ac335ab764a28c6b80d2de9963ada83534fd688a"
+53657,
+"b4fe087d594c1a793c1015248951788630d4499875bf81d2843c19a8262a815e"
 ],
 "app/js/noche.js": [
 7807,
@@ -1381,8 +1381,8 @@
 "1cd2501072f77872cb56afa02534c4a805ba1d7c57b9d2683da55989fd341f6e"
 ],
 "app/js/post.js": [
-16333,
-"02a8a6e20b1616701bb4837e3607f9e3080e4a97d8864dc77b9fcfad13903677"
+16357,
+"fe938cb42999a44f1ed3be9f6db13e3dea5441168815ead79fd15e9b4a341271"
 ],
 "app/js/progreso.js": [
 10165,
@@ -1437,8 +1437,8 @@
 "597e9a5c9e404280246a753b8b7602ebff12592bbb820cfe185bc88778b3556b"
 ],
 "app/js/version.js": [
-358,
-"c6803e82c1244d43d41096d2ba62317c24dc02d348c5971011622ce9b6a4d5fc"
+317,
+"ef49651a40934da59784a8850e2966b6cd54106d02f6f23a3f51b3136cc66bbe"
 ],
 "app/js/vivas.js": [
 14372,
@@ -1658,7 +1658,7 @@
 ],
 "app/package.json": [
 105,
-"c4bd5460b0d9730bd812e84eab2e51d675776d25e51dde6c18704ca2e21828fb"
+"44f0c6333cff3bfa822d10efead0bf25bbbceceb9acb5d3142cbd5487beb1253"
 ],
 "app/preload.js": [
 874,
