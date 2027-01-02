@@ -7,7 +7,7 @@ function crearMundo(pista, ren, cal, noche) {
   U.uSolDir.value.set(...d.solPos).normalize(); const S = U.uSolDir.value; if (ciclo) Dia.sol(S);
   // Sol con dos mapas de sombra: [0] fino alrededor del auto, [1] todo el patio, fijo
   const tam = cal > 1 ? 4096 : 2048, LADO = cal ? 21 : 19, sol = new THREE.DirectionalLight('#fff', 1), sol2 = new THREE.DirectionalLight('#fff', 0);
-  for (const [l, m, k] of [[sol, tam, LADO], [sol2, tam, 118]]) { l.castShadow = true; l.shadow.mapSize.set(m, m); Object.assign(l.shadow.camera, { left: -k, right: k, top: k, bottom: -k, near: 1, far: 420 }); esc.add(l, l.target); }
+  for (const [l, m, k] of [[sol, tam, LADO], [sol2, op.liv ? 1024 : tam, 118]]) { l.castShadow = true; l.shadow.mapSize.set(m, m); Object.assign(l.shadow.camera, { left: -k, right: k, top: k, bottom: -k, near: 1, far: 420 }); esc.add(l, l.target); }
   sol.shadow.bias = -.00012; sol.shadow.normalBias = .018; sol2.shadow.bias = -.0006; sol2.shadow.normalBias = .12; sol2.position.copy(S).multiplyScalar(210); sol2.shadow.autoUpdate = false; sol2.shadow.needsUpdate = true;
   const relleno = new THREE.HemisphereLight('#fff', '#6b5a40', .25); esc.add(relleno);
 

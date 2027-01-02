@@ -388,17 +388,32 @@ let antes = 0, lentos = 0, cuadros = 0;
 const Nitidez = { bien: 0, espera: 8, desde: 0 };
 // Cuánto puede bajar según lo elegido: en Ultra nunca baja, así la imagen no queda borrosa sin que nadie lo haya pedido.
 const PISO_NIT = [.6, .7, .85, 1];
+const nitMax = () => op.liv ? .85 * Math.min(devicePixelRatio || 1, 1) : Math.min(devicePixelRatio || 1, op.cal > 1 ? 2 : op.cal ? 1.25 : 1);
 function nitidez(dr) {
-  const max = Math.min(devicePixelRatio || 1, op.cal > 1 ? 2 : op.cal ? 1.25 : 1), N = Nitidez; if (dr > .2 || document.hidden) { cuadros = lentos = 0; return; } cuadros++; if (dr > .021) lentos++; if (cuadros <= 150) return;
-  if (lentos > 90) { N.bien = 0; const pi = max * PISO_NIT[op.cal]; if (calidad > pi + .01) { if (N.desde && performance.now() - N.desde < 2e4) N.espera = Math.min(80, N.espera * 2); N.desde = 0; calidad = Math.max(pi, calidad * .82); medida(); } }
+  const max = nitMax(), N = Nitidez; if (dr > .2 || document.hidden) { cuadros = lentos = 0; return; } cuadros++; if (dr > Math.max(.021, Ritmo.paso * 1.35)) lentos++; if (cuadros <= 150) return;
+  if (lentos > 90) { N.bien = 0; const pi = op.liv ? max * .8 : max * PISO_NIT[op.cal]; if (calidad > pi + .01) { if (N.desde && performance.now() - N.desde < 2e4) N.espera = Math.min(80, N.espera * 2); N.desde = 0; calidad = Math.max(pi, calidad * .82); medida(); } }
   else if (lentos < 12) { if (calidad < max - .01 && ++N.bien >= N.espera) { N.bien = 0; N.desde = performance.now(); calidad = Math.min(max, calidad / .82); medida(); } } else N.bien = 0;
   cuadros = lentos = 0;
 }
+// LÍMITE DE CUADROS: la placa descansa entre uno y otro. Se dibuja uno de cada tantos refrescos del monitor, siempre parejo:
+// repartir 60 cuadros en un monitor de 144 deja unos más largos que otros, y eso se ve como tironcitos.
+const LIMITES = [[60, 'Unos 60 por segundo'], [90, 'Unos 90 por segundo'], [120, 'Unos 120 por segundo'], [0, 'Sin límite']];
+const Ritmo = {
+  n: 1, k: 0, ult: 0, L: [], hz: 60, paso: 0, td: 0,
+  // ¿este refresco se saltea?
+  salta(ahora) {
+    const d = ahora - this.ult; this.ult = ahora; if (d > 1 && d < 100) this.L.push(d);
+    if (this.L.length >= 90) { this.hz = 1000 / this.L.sort((a, b) => a - b)[18]; this.L = []; }
+    const l = estado === 'pausa' ? 30 : op.lim ?? 60; this.n = l ? Math.max(1, Math.round(this.hz / l)) : 1; this.paso = this.n / this.hz; if (++this.k < this.n) return true; this.k = 0; return false;
+  },
+  // con otra ventana adelante se sigue jugando la sala, pero se dibuja apenas
+  dibuja(ahora) { if (document.hasFocus() || ahora - this.td > 100) { this.td = ahora; return true; } return false; }
+};
 function cuadro(ahora) {
-  requestAnimationFrame(cuadro);
+  requestAnimationFrame(cuadro); if (Ritmo.salta(ahora)) return;
   const dr = (ahora - antes) / 1000; antes = ahora; const dt = clamp(dr, .001, .05);
   nitidez(dr);
-  avanzar(dt); pintar();
+  avanzar(dt); if (Ritmo.dibuja(ahora)) pintar();
 }
 let ultDt = .016;
 function pintar() {
@@ -473,7 +488,8 @@ function pintarMenu() {
   $('abrirMando').classList.toggle('falta', !!hay.length && (!d || (d.ffb && !Mando.ffb.signo)));
 }
 const Tardo = { // cuánto llevó cada parte de la carga en esta PC (se ve en Opciones)
-  mat: 0, ver() { const d = Guardado.leer('tardo', {}), s = v => (v / 1000).toFixed(1).replace('.', ',') + ' s', e = $('oTardo'); if (e) e.textContent = [d.ab && `Abrir el juego: ${s(d.ab[0])} (archivos ${s(d.ab[1])}, mundo ${s(d.ab[2])}, materiales ${s(d.ab[3])})`, d.pa && `Entrar a la última partida: ${s(d.pa[0])} (materiales ${s(d.pa[1])})`].filter(Boolean).join('. '); },
+  mat: 0, ver() { const d = Guardado.leer('tardo', {}), s = v => (v / 1000).toFixed(1).replace('.', ',') + ' s', e = $('oTardo'); if (e) e.textContent = [d.ab && `Abrir el juego: ${s(d.ab[0])} (archivos ${s(d.ab[1])}, mundo ${s(d.ab[2])}, materiales ${s(d.ab[3])})`, d.pa && `Entrar a la última partida: ${s(d.pa[0])} (materiales ${s(d.pa[1])})`, this.placa()].filter(Boolean).join('. '); },
+  placa() { const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'), n = (x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : '').replace(/^ANGLE \([^,]*, /, '').replace(/ ?(\(0x|Direct3D|vs_).*$/, '').trim(); return `${n ? `Placa de video: ${n}. ` : ''}Monitor: ${Math.round(Ritmo.hz)} Hz, el juego dibuja ${Math.round(Ritmo.hz / Ritmo.n)} cuadros por segundo`; },
   anota(k, v) { const d = Guardado.leer('tardo', {}); d[k] = v.map(Math.round); Guardado.escribir('tardo', d); this.ver(); }
 };
 const cargando = (f) => { $('carga').hidden = false; requestAnimationFrame(() => setTimeout(() => { const t = performance.now(); Tardo.mat = 0; f(); Tardo.anota('pa', [performance.now() - t, Tardo.mat]); $('carga').hidden = true; }, 60)); };
@@ -510,7 +526,7 @@ $('lTec').onclick = e => { const b = e.target.closest('button'); if (!b) return;
 const FIJAS = { 'A pie': [['E', 'Bajarse, subirse y usar lo que tenés cerca'], ['Shift', 'Correr'], ['Espacio', 'Saltar'], ['1 a 6', 'Elegir lo que llevás en la mano'], ['Clic', 'Golpear, tirar con el arco o usar la herramienta'], ['I', 'Mochila'], ['B', 'Construir en tu terreno']], 'Con amigos': [['T', 'Escribir en el chat'], ['Y', 'Aceptar una carrera'], ['N', 'Rechazarla'], ['G', 'Enganchar la soga para remolcar']], 'En el avión': [['Mouse', 'Apuntar hacia dónde va'], ['W y S', 'Más o menos motor'], ['Clic', 'Tirar bolitas de pintura'], ['E dos veces', 'Saltar en paracaídas']] };
 $('lFijas').innerHTML = Object.entries(FIJAS).map(([t, l]) => `<h2>${t}</h2>${l.map(([k, n]) => `<div class="lin"><span>${n}</span><kbd>${k}</kbd></div>`).join('')}`).join('');
 $('abrirTeclas').onclick = () => { pintarTeclas(); mostrar('teclado'); }; $('cerrarTeclas').onclick = () => { Mando.cazar = null; mostrar('opciones'); }; $('teclas0').onclick = () => { Mando.cazar = null; Mando.tec = JSON.parse(JSON.stringify(TECLAS0)); Guardado.escribir('teclas', Mando.tec); pintarTeclas(); };
-$('abrirOpciones').onclick = () => { $('oHudT').value = op.hudT; $('oHudJ').value = op.hudJ; mostrar('opciones'); $('cerrarOpciones').focus(); }; $('cerrarOpciones').onclick = $('cerrarTaller').onclick = () => { mostrar('menu'); pintarMenu(); };
+$('abrirOpciones').onclick = () => { Tardo.ver(); $('oHudT').value = op.hudT; $('oHudJ').value = op.hudJ; mostrar('opciones'); $('cerrarOpciones').focus(); }; $('cerrarOpciones').onclick = $('cerrarTaller').onclick = () => { mostrar('menu'); pintarMenu(); };
 $('verRepe').onclick = $('verRepe2').onclick = verRepeticion; $('rSalir').onclick = salirRep; $('rPausa').onclick = () => { if (rep.t >= cinta.dura) saltarRep(0); rep.pausa = !rep.pausa; pintarRepe(); }; $('rLento').onclick = () => { rep.lento = !rep.lento; pintarRepe(); }; $('rCam').onclick = () => { rep.cam = (rep.cam + 1) % 3; pintarRepe(); }; $('rAtras').onclick = () => saltarRep(rep.t - 5); $('rAdel').onclick = () => saltarRep(rep.t + 5); $('rAuto').onclick = () => { rep.a = autos[(autos.indexOf(rep.a) + 1) % autos.length]; rep.iTv = -1; pintarRepe(); }; $('rBarra').oninput = e => saltarRep(+e.target.value * cinta.dura);
 function pintarTaller() {
   const c = claseMia(), t = taller[c.id] ||= {}; $('tTaller').textContent = c.nombre; $('perillas').innerHTML = PERILLAS.map(p => { const no = p.solo4 && !c.fis.trac4, v = no ? 0 : t[p.id] || 0; return `<div class="campo"><p>${p.nombre}</p><div class="per"><span>${p.menos}</span><input type="range" min="-2" max="2" step="1" value="${v}" data-p="${p.id}" ${no ? 'disabled' : ''} aria-label="${p.nombre}"><span>${p.mas}</span></div><small>${no ? 'El KartCross tiene tracción solo atrás.' : p.texto[Math.sign(v) + 1]}</small></div>`; }).join('');
@@ -522,8 +538,10 @@ $('abrirTaller').onclick = () => { pintarTaller(); mostrar('taller'); $('cerrarT
 grupo('oVeh', CLASES.map(c => c.corto || c.nombre), 'veh', Menu.cambio); grupo('oMezcla', ['Iguales', 'Mezclados'], 'mezcla', Menu.cambio);
 grupo('oPista', PISTAS.filter(p => !p.abierto && !p.cancha && !p.mia).map(p => p.corto || p.nombre), 'pista', Menu.cambio);
 grupo('oNivel', NIVELES.map(n => n.n), 'nivel'); grupo('oEstab', ['Fácil', 'Medio', 'Suelto'], 'manejo'); grupo('oClima', TIEMPOS.map(t => t[0]), 'clima', Menu.cambio);
-for (const [id, k, l] of [['oCam', 'cam', CAMS], ['oCal', 'cal', ['Bajos', 'Medios', 'Altos', 'Ultra']]]) { $(id).innerHTML = l.map((t, i) => `<option value="${i}">${t}</option>`).join(''); $(id).value = op[k]; $(id).onchange = e => { op[k] = +e.target.value; guardar(); if (k === 'cal') cargando(() => location.reload()); }; }
-function armarPost() { post?.borrar(); post = new Post(ren, op.cal); calidad = Math.min(devicePixelRatio || 1, op.cal > 1 ? 2 : op.cal ? 1.25 : 1); medida(); }
+for (const [id, k, l] of [['oCam', 'cam', CAMS]]) { $(id).innerHTML = l.map((t, i) => `<option value="${i}">${t}</option>`).join(''); $(id).value = op[k]; $(id).onchange = e => { op[k] = +e.target.value; guardar(); }; }
+$('oCal').innerHTML = [[0, 'Bajos'], ['L', 'Livianos'], [1, 'Medios'], [2, 'Altos'], [3, 'Ultra']].map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); $('oCal').value = op.liv ? 'L' : op.cal; $('oCal').onchange = e => { const v = e.target.value; op.liv = v === 'L' ? 1 : 0; op.cal = op.liv ? 1 : +v; guardar(); cargando(() => location.reload()); };
+$('oLim').innerHTML = LIMITES.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); $('oLim').value = op.lim ?? 60; $('oLim').onchange = e => { op.lim = +e.target.value; guardar(); setTimeout(() => Tardo.ver(), 1500); };
+function armarPost() { post?.borrar(); post = new Post(ren, op.cal); calidad = nitMax(); medida(); }
 $('oVueltas').innerHTML = [3, 5, 10, VUELTAS_BOX].map(n => `<button type="button" data-v="${n}" ${n === VUELTAS_BOX ? 'title="La batería se gasta: hay que parar en boxes"' : ''}>${n === VUELTAS_BOX ? n + ' con boxes' : n}</button>`).join(''); $('oVueltas').onclick = e => { const b = e.target.closest('button'); if (b) { op.vueltas = +b.dataset.v; guardar(); pintarMenu(); } };
 $('mAnt').onclick = () => Menu.otro(-1); $('mSig').onclick = () => Menu.otro(1); $('correr').onclick = Menu.salir; $('revancha').onclick = largar; $('reiniciar').onclick = () => AV.on ? AV.abandonar() : largar(); $('aMenu').onclick = $('aMenu2').onclick = irMenu; $('seguir').onclick = () => pausar(false);
 $('salir').onclick = () => window.nativo ? window.nativo.salir() : 0;
