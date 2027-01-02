@@ -78,7 +78,7 @@ const Mina = {
     if (this.G) while (Blq.uno() < 34);
   },
   // ---------- minerales: en las paredes de siempre hay pocos y comunes. Los demás están enterrados y aparecen cuando se pica hasta ellos
-  COL: { carbon: '#2b2b33', min_hierro: '#a4552f', min_cobre: '#2fa585', min_plomo: '#66708c', min_estano: '#a9a08c', azufre: '#e0c838', bauxita: '#b4502c', min_plata: '#d5dfee', min_oro: '#f0b32c', min_cromo: '#8fb3a6', min_titanio: '#8d93b8', diamante_b: '#9fe4ff' },
+  COL: { carbon: '#2b2b33', min_hierro: '#a4552f', min_cobre: '#2fa585', min_plomo: '#66708c', min_estano: '#a9a08c', azufre: '#e0c838', bauxita: '#b4502c', min_plata: '#d5dfee', min_oro: '#f0b32c', min_cromo: '#8fb3a6', min_titanio: '#8d93b8', diamante_b: '#9fe4ff', esmeralda: '#25c472', rubi: '#e02a4a' },
   sitios() {
     const S = this.sit = [], SY = this.sitY = [], p = 4.2; for (let i = 0; i < 64; i++) for (let j = 0; j < 64; j++) {
       const r = Suelo.azar(i + 400, j + 900), x = 2866 + (i + .15 + r() * .7) * p, z = -118 + (j + .15 + r() * .7) * p, h = this.hondo(z), b = r(), g = r() * 6.3, e = r(), u = r(); if (this.borde(x, z)) continue; const v = this.bil(this.v0, x, z), id = i + '_' + j;
@@ -104,7 +104,7 @@ const Mina = {
     this.plano = null; this.dibLuces(); return true;
   },
   dibLuces() {
-    const G = this.gL; if (!G) return; G.clear(); for (const l of this.luces) { const L = this.LUZ[l.k], y = Blq.suelo(l.x, l.z, l.b ?? this.piso(l.x, l.z)), o = Obj3D.hacer(L.i, L.e); l.b = y; l.y = y + 2.5; if (!o) continue; o.position.set(l.x, y + (l.k === 1 ? .72 : .42), l.z); o.traverse(q => { q.castShadow = false; }); G.add(o); }
+    const G = this.gL; if (!G) return; G.clear(); for (const l of this.luces) { const L = this.LUZ[l.k], y = Blq.suelo(l.x, l.z, l.b ?? this.piso(l.x, l.z)); if (l.k === 6) { l.b ??= y; l.y = y + 1.7; Hondo.modelo(G, l, y); continue; } const o = Obj3D.hacer(L.i, L.e); l.b = y; l.y = y + 2.5; if (!o) continue; o.position.set(l.x, y + (l.k === 1 ? .72 : .42), l.z); o.traverse(q => { q.castShadow = false; }); G.add(o); }
   },
   buscar(p, mete, he) { Blq.buscar(p, mete, he); },
   // ---------- dibujo

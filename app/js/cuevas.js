@@ -8,12 +8,12 @@ Object.assign(OBJ, {
   ascensor: { id: 'ascensor', nombre: 'Ascensor de mina', cat: 'herramienta', uso: 'ascensor', nivel: 1, estacion: 'herreria', receta: { tablon: 4, acero: 4, soga: 4 }, peso: 16, valor: 340, efecto: 'Va arriba de un pozo de dos por dos. Te sube y te baja con todo lo que llevás, y con la carretilla' },
 }); for (const k of ['pico_ancho', 'pico_fino', 'pico_eco', 'ascensor']) RECETAS.objetos.push(OBJ[k]);
 const Cue = {
-  L: [], S: new Set(), liq: new Map(), luces: [], LUGAR: [['agua', 15, 22, 1], ['', 18, 28, .9], ['agua', 24, 32, 1], ['lava', 34, 42, .9], ['agua', 38, 48, 1.1], ['', 42, 52, 1], ['lava', 50, 58, 1], ['lava', 60, 68, 1.15], ['agua', 64, 74, 1]],
+  L: [], S: new Set(), liq: new Map(), luces: [], LUGAR: [['agua', 15, 22, 1], ['', 18, 28, .9], ['agua', 24, 32, 1], ['lava', 34, 42, .9], ['agua', 38, 48, 1.1], ['', 42, 52, 1], ['lava', 50, 58, 1], ['lava', 60, 68, 1.15], ['agua', 64, 74, 1], ['guarida', 74, 78, 1.35], ['', 9, 14, .8], ['', 29, 36, 1], ['', 46, 54, 1], ['', 56, 64, 1.05], ['', 68, 76, 1]],
   // dónde está cada una en esta partida
   sitios() {
-    const r = azar(Mina.seg * 17 + 31), L = this.L = []; this.S.clear(); for (const [t, h0, h1, e] of this.LUGAR) for (let n = 0; n < 250; n++) {
+    const r = azar(Mina.seg * 17 + 31), L = this.L = []; this.S.clear(); for (let [t, h0, h1, e] of this.LUGAR) for (let n = 0; n < 250; n++) {
       const x = 2890 + r() * 220, z = -108 + r() * 216, k = Math.round(86 - h0 - r() * (h1 - h0)), y = k - 86; if (Mina.bil(Mina.v0, x, z) > -3 && Math.abs(y - Mina.base(x, z)) < 11 || L.some(q => Math.hypot(q.x - x, (q.k - k) * 1.4, q.z - z) < 38) || Mina.yac.some(q => Math.hypot(q.x - x, q.y - y, q.z - z) < 10)) continue;
-      const c = { t, x, z, k, y, C: new Map(), P: [], H: [], M: [] }; let a = r() * 6.3, X = x, Z = z, K = k; this.sala(c, X, Z, K, (6 + r() * 2) * e, (5 + r() * 2) * e, (4.2 + r() * 1.4) * e, t, r); const nS = 2 + Math.floor(r() * 2);
+      const gu = t === 'guarida'; if (gu) t = ''; const c = { t, guarida: gu, x, z, k, y, C: new Map(), P: [], H: [], M: [] }; let a = r() * 6.3, X = x, Z = z, K = k; this.sala(c, X, Z, K, (6 + r() * 2) * e, (5 + r() * 2) * e, (4.2 + r() * 1.4) * e, t, r); const nS = 2 + Math.floor(r() * 2);
       for (let s = 0; s < nS; s++) { a += 1 + r() * 1.6; const l = 13 + r() * 6, X1 = clamp(X + Math.sin(a) * l, 2876, 3124), Z1 = clamp(Z + Math.cos(a) * l, -122, 124), K1 = clamp(K + Math.round((r() - .5) * 9), 5, 84); this.paso1(c, X, Z, K, X1, Z1, K1, 1.5 + r() * .5); this.sala(c, X1, Z1, K1, 3.6 + r() * 2, 3.4 + r() * 2, 3 + r(), s === 1 ? t : '', r); if (r() < .6) { X = X1; Z = Z1; K = K1; } }
       for (const o of c.C.keys()) this.S.add(o); L.push(c); break;
     }
